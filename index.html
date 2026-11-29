@@ -168,10 +168,10 @@
         class="w-full h-full object-cover pointer-events-none"></video>
     </div>
 
-    <!-- Clean Right-Side & Edge Contrast Scrims (center coffee shot stays bright & unobstructed) -->
+    <!-- Clean Left-Side & Edge Contrast Scrims (center coffee shot stays bright & unobstructed) -->
     <div class="absolute inset-x-0 top-0 h-24 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/65 to-transparent">
     </div>
-    <div class="absolute inset-y-0 right-0 w-[92%] sm:w-[54%] pointer-events-none z-[2] bg-gradient-to-l from-[#09090B]/92 via-[#09090B]/60 to-transparent">
+    <div class="absolute inset-y-0 left-0 w-[92%] sm:w-[54%] pointer-events-none z-[2] bg-gradient-to-r from-[#09090B]/92 via-[#09090B]/60 to-transparent">
     </div>
     <div class="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-[2] bg-gradient-to-t from-[#09090B]/90 to-transparent">
     </div>
@@ -220,13 +220,13 @@
     <div id="hero-menu-dots" onclick="event.stopPropagation()"
       class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80"></div>
 
-    <!-- Right-Side Dynamic Menu Spotlight + Tap to Explore More Cue -->
+    <!-- Left-Side Dynamic Menu Spotlight + Tap to Explore More Cue -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-7 sm:pb-10 flex flex-col gap-5">
-      <div class="flex flex-col items-end text-right gap-4 pr-11 sm:pr-14">
+      <div class="flex flex-col items-start text-left gap-4 pr-11 sm:pr-0">
 
-        <!-- Dynamic Menu Item Display (Right-Hand Side, Taste-Only Copy) -->
-        <div id="hero-menu-stage" class="max-w-md sm:max-w-lg flex flex-col items-end text-right space-y-2.5">
-          <div class="flex flex-wrap items-center justify-end gap-2">
+        <!-- Dynamic Menu Item Display (Left-Hand Side Only, Taste-Only Copy) -->
+        <div id="hero-menu-stage" class="max-w-md sm:max-w-lg flex flex-col items-start text-left space-y-2.5">
+          <div class="flex flex-wrap items-center justify-start gap-2">
             <span id="hero-menu-badge"
               class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/90 border border-[#3F3F46] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
@@ -245,7 +245,7 @@
         </div>
 
         <!-- Tap to Explore More Pill + Prev / Next Controls -->
-        <div class="flex items-center justify-end gap-2">
+        <div class="flex items-center justify-start gap-2">
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(-1)" aria-label="Previous drink"
             class="tap-btn p-2.5 rounded-full bg-[#141416]/90 hover:bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
