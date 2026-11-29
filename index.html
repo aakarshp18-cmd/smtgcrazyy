@@ -331,8 +331,19 @@
   <!-- 4-DIGIT CO-FOUNDER PIN LOCK OVERLAY (ESHAAN & AAKARSH)                -->
   <!-- ===================================================================== -->
   <div id="pin-lock-overlay"
-    class="hidden fixed inset-0 z-50 bg-[#09090B] flex flex-col items-center justify-center px-4 py-6 overflow-y-auto">
+    class="hidden fixed inset-0 z-50 bg-[#09090B] flex flex-col items-center justify-center px-4 py-[max(1.25rem,env(safe-area-inset-top))] overflow-y-auto">
     <div class="w-full max-w-sm space-y-5">
+
+      <!-- Top Back to Landing Page Button -->
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="showOpeningPage()"
+          class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#E4E4E7]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
 
       <!-- Custom Geometric Coffee-Cup 'g' Brand Wordmark -->
       <div class="text-center space-y-2">
@@ -499,12 +510,12 @@
               <span>App</span>
             </button>
 
-            <button type="button" onclick="showOpeningPage()" title="Return to video showcase"
-              class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#D4D4D8]">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3" stroke-linecap="round" stroke-linejoin="round" />
+            <button type="button" onclick="showOpeningPage()" title="Back to landing page"
+              class="tap-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#D4D4D8]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span class="hidden sm:inline">Intro</span>
+              <span>Back</span>
             </button>
 
             <input type="date" id="top-shift-date" onchange="updateShiftDate(this.value)" aria-label="Shift Date"
