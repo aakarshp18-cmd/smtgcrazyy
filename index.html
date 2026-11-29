@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 
@@ -161,15 +162,17 @@
   <section id="opening-landing" onclick="stepOpeningMenu(1)"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
-    <!-- Full-Bleed Auto-Playing Coffee Showcase Video (jumps per item) -->
-    <video id="opening-video" src="Showcasing_iced_coffee_drinks_video_46dc7480.mp4" autoplay muted playsinline
-      webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover pointer-events-none"></video>
-
-    <!-- Cinematic Vignette & Contrast Scrim -->
-    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#09090B] via-[#09090B]/35 to-[#09090B]/75">
+    <!-- Full-Bleed Double-Buffered Coffee Showcase Videos (seamless zero-glitch crossfade) -->
+    <div class="absolute inset-0 bg-[#09090B] pointer-events-none overflow-hidden">
+      <video id="opening-video-a" src="Showcasing_iced_coffee_drinks_video_c33523c5.mp4" autoplay muted playsinline
+        webkit-playsinline preload="auto" style="will-change: opacity;"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 ease-out opacity-100 z-[1]"></video>
+      <video id="opening-video-b" muted playsinline webkit-playsinline preload="auto" style="will-change: opacity;"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 ease-out opacity-0 z-0"></video>
     </div>
-    <div
-      class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(9,9,11,0.75)_100%)]">
+
+    <!-- Clean Minimalist Contrast Scrim -->
+    <div class="absolute inset-0 pointer-events-none z-[2] bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/10 to-[#09090B]/45">
     </div>
 
     <!-- Top Brand Bar -->
@@ -214,7 +217,7 @@
 
     <!-- Right-Edge Interactive Menu Selector Dots -->
     <div id="hero-menu-dots" onclick="event.stopPropagation()"
-      class="fixed right-4 sm:right-7 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-2.5"></div>
+      class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/55 backdrop-blur-md border border-[#27272A]/80"></div>
 
     <!-- Bottom Dynamic Menu Spotlight + Tap to Explore More Cue -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col gap-5">
@@ -4202,47 +4205,213 @@
     // =========================================================================
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
+    const OPENING_VIDEO_SRC = 'Showcasing_iced_coffee_drinks_video_c33523c5.mp4';
+    const VIDEO_SEGMENT_MAP = {
+      menu_vanilla: { start: 0.0, end: 4.55 },
+      menu_americano: { start: 4.75, end: 6.60 },
+      menu_sf_vanilla: { start: 6.80, end: 8.60 },
+      menu_vietnamese: { start: 8.80, end: 10.50 },
+      menu_iced_mocha: { start: 10.75, end: 12.65 },
+      menu_biscoff: { start: 13.05, end: 14.95 }
+    };
+
     let isOpeningActive = true;
     let activeHeroMenuIdx = 0;
+    let activeVideoSlot = 'a';
     let openingVideoListenersBound = false;
     let openingVideoBlobUrl = null;
-    let activeSegmentBounds = { start: 0, end: 0 };
+    let activeSegmentBounds = { start: 0, end: 4.55 };
+    let openingTransitionSeq = 0;
+    let standbyPrearmTarget = null;
+    let standbyPrearmReady = false;
+    let isCrossfading = false;
+    let openingRafId = null;
 
-    function getVideoSegmentBounds(idx, total, duration) {
-      const safeDur = isFinite(duration) && duration > 0 ? duration : 0;
-      if (!safeDur || total <= 0) return { start: 0, end: 0 };
+    function getOpeningVideos() {
+      const a = document.getElementById('opening-video-a');
+      const b = document.getElementById('opening-video-b');
+      if (!a || !b) return { active: a || b, standby: null };
+      return activeVideoSlot === 'a'
+        ? { active: a, standby: b }
+        : { active: b, standby: a };
+    }
+
+    function getVideoSegmentBounds(idx, total, duration, itemId) {
+      const safeDur = isFinite(duration) && duration > 0 ? duration : 15.04;
+      if (itemId && VIDEO_SEGMENT_MAP[itemId]) {
+        const mapped = VIDEO_SEGMENT_MAP[itemId];
+        const start = Math.max(0, Math.min(safeDur - 0.2, mapped.start));
+        const end = Math.max(start + 0.2, Math.min(safeDur - 0.04, mapped.end));
+        return { start, end };
+      }
+      if (!safeDur || total <= 0) return { start: 0, end: 4.55 };
       const slice = safeDur / total;
       const start = Math.max(0, idx * slice);
-      const end = Math.min(safeDur, (idx + 1) * slice);
+      const end = Math.min(safeDur - 0.04, (idx + 1) * slice);
       return { start, end };
     }
 
-    function seekVideoToMenuSegment(idx, total) {
-      const video = document.getElementById('opening-video');
-      if (!video) return;
-      if (!isFinite(video.duration) || video.duration <= 0) return;
-
-      const bounds = getVideoSegmentBounds(idx, total, video.duration);
-      activeSegmentBounds = bounds;
-      try {
-        video.currentTime = bounds.start;
-      } catch (e) { }
-      video.play().catch(() => { });
+    function ensureStandbySource(videoEl) {
+      if (!videoEl) return Promise.resolve(false);
+      const desiredSrc = openingVideoBlobUrl || OPENING_VIDEO_SRC;
+      const currentAssigned = videoEl.dataset.assignedSrc || videoEl.getAttribute('src') || '';
+      if (currentAssigned === desiredSrc && videoEl.readyState >= 1) {
+        return Promise.resolve(true);
+      }
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(videoEl.readyState >= 1), 1500);
+        videoEl.addEventListener('loadeddata', () => finish(true), { once: true });
+        videoEl.addEventListener('error', () => finish(false), { once: true });
+        videoEl.dataset.assignedSrc = desiredSrc;
+        videoEl.src = desiredSrc;
+        videoEl.load();
+      });
     }
 
-    async function preloadShowcaseVideo(videoEl) {
-      if (!videoEl || openingVideoBlobUrl) return;
+    function seekVideoCleanly(videoEl, targetTime) {
+      if (!videoEl) return Promise.resolve(false);
+      return new Promise((resolve) => {
+        if (videoEl.readyState >= 2 && Math.abs(videoEl.currentTime - targetTime) < 0.04) {
+          resolve(true);
+          return;
+        }
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(true);
+        };
+        const timer = setTimeout(finish, 800);
+        videoEl.addEventListener('seeked', finish, { once: true });
+        try {
+          videoEl.currentTime = targetTime;
+        } catch (e) {
+          finish();
+        }
+      });
+    }
+
+    async function prearmStandbyLoop(bounds, seq) {
+      const { standby } = getOpeningVideos();
+      if (!standby || seq !== openingTransitionSeq || !isOpeningActive) return;
+      standbyPrearmReady = false;
+      standbyPrearmTarget = bounds.start;
+      standby.pause();
+      await ensureStandbySource(standby);
+      if (seq !== openingTransitionSeq || !isOpeningActive) return;
+      await seekVideoCleanly(standby, bounds.start);
+      if (seq !== openingTransitionSeq || !isOpeningActive) return;
+      standbyPrearmReady = true;
+    }
+
+    async function transitionToSegment(bounds, isLoop = false) {
+      const { active, standby } = getOpeningVideos();
+      if (!active) return;
+
+      activeSegmentBounds = bounds;
+      const seq = ++openingTransitionSeq;
+      standbyPrearmReady = false;
+
+      if (!standby) {
+        if (!active.seeking) {
+          try { active.currentTime = bounds.start; } catch (e) { }
+          active.play().catch(() => { });
+        }
+        return;
+      }
+
+      isCrossfading = true;
+
+      const alreadyWarm = isLoop
+        && standbyPrearmTarget !== null
+        && Math.abs(standbyPrearmTarget - bounds.start) < 0.04
+        && standby.readyState >= 2
+        && Math.abs(standby.currentTime - bounds.start) < 0.08;
+
+      if (!alreadyWarm) {
+        await ensureStandbySource(standby);
+        if (seq !== openingTransitionSeq || !isOpeningActive) {
+          isCrossfading = false;
+          return;
+        }
+        await seekVideoCleanly(standby, bounds.start);
+        if (seq !== openingTransitionSeq || !isOpeningActive) {
+          isCrossfading = false;
+          return;
+        }
+      }
+
+      standby.muted = true;
+      await standby.play().catch(() => { });
+      if (seq !== openingTransitionSeq || !isOpeningActive) {
+        standby.pause();
+        isCrossfading = false;
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        if (seq !== openingTransitionSeq || !isOpeningActive) return;
+        standby.classList.remove('opacity-0', 'z-0');
+        standby.classList.add('opacity-100', 'z-[1]');
+        active.classList.remove('opacity-100', 'z-[1]');
+        active.classList.add('opacity-0', 'z-0');
+        activeVideoSlot = activeVideoSlot === 'a' ? 'b' : 'a';
+
+        setTimeout(() => {
+          if (seq !== openingTransitionSeq) return;
+          active.pause();
+          isCrossfading = false;
+          prearmStandbyLoop(bounds, seq);
+        }, 320);
+      });
+    }
+
+    function seekVideoToMenuSegment(idx, total, itemId) {
+      const { active } = getOpeningVideos();
+      if (!active) return;
+      const dur = isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
+      const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
+      transitionToSegment(bounds, false);
+    }
+
+    function startOpeningLoopMonitor() {
+      if (openingRafId) cancelAnimationFrame(openingRafId);
+      const tick = () => {
+        if (!isOpeningActive) {
+          openingRafId = null;
+          return;
+        }
+        const { active } = getOpeningVideos();
+        if (active && !isCrossfading && !active.seeking && !active.paused && activeSegmentBounds.end > 0) {
+          if (active.currentTime >= activeSegmentBounds.end - 0.14) {
+            transitionToSegment(activeSegmentBounds, true);
+          }
+        }
+        openingRafId = requestAnimationFrame(tick);
+      };
+      openingRafId = requestAnimationFrame(tick);
+    }
+
+    async function preloadShowcaseVideo() {
+      if (openingVideoBlobUrl) return;
       try {
-        const res = await fetch('Showcasing_iced_coffee_drinks_video_46dc7480.mp4');
+        const res = await fetch(OPENING_VIDEO_SRC);
         if (!res.ok) return;
         const blob = await res.blob();
         openingVideoBlobUrl = URL.createObjectURL(blob);
-        const items = getShowcaseMenuItems();
-        videoEl.src = openingVideoBlobUrl;
-        videoEl.load();
-        videoEl.addEventListener('loadeddata', () => {
-          if (isOpeningActive) seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
-        }, { once: true });
+        // Never interrupt the visible active video — upgrade standby silently
+        const { standby } = getOpeningVideos();
+        if (standby && isOpeningActive && !isCrossfading) {
+          prearmStandbyLoop(activeSegmentBounds, openingTransitionSeq);
+        }
       } catch (e) { }
     }
 
@@ -4308,17 +4477,14 @@
       wrap.innerHTML = items.map((item, idx) => {
         const isActive = idx === activeIdx;
         return `
-          <button type="button" onclick="setOpeningMenuIndex(${idx})" class="group flex items-center gap-2 text-right" aria-label="${item.name}">
-            <span class="hidden md:inline-block text-[10px] font-semibold uppercase tracking-wider text-[#D4D4D8] ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition">
-              ${item.name}
-            </span>
-            <span class="${isActive ? 'w-2.5 h-6 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#3F3F46] hover:bg-[#A1A1AA]'} rounded-full transition-all"></span>
+          <button type="button" onclick="setOpeningMenuIndex(${idx})" title="${item.name}" class="p-0.5 flex items-center justify-center" aria-label="${item.name}">
+            <span class="${isActive ? 'w-2 h-5 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#71717A] hover:bg-[#D4D4D8]'} rounded-full transition-all duration-300"></span>
           </button>
         `;
       }).join('');
     }
 
-    function renderOpeningMenuShowcase(animate = true) {
+    function renderOpeningMenuShowcase(animate = true, seekVideo = true) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
 
@@ -4355,60 +4521,80 @@
         stage.classList.add('menu-swap-in');
       }
       renderHeroMenuDots(items, activeHeroMenuIdx);
-      seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
+
+      const { active } = getOpeningVideos();
+      const dur = active && isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
+      const bounds = getVideoSegmentBounds(activeHeroMenuIdx, items.length, dur, item.id);
+      if (seekVideo) {
+        seekVideoToMenuSegment(activeHeroMenuIdx, items.length, item.id);
+      } else {
+        activeSegmentBounds = bounds;
+        prearmStandbyLoop(bounds, openingTransitionSeq);
+      }
     }
 
     function stepOpeningMenu(delta = 1) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
       activeHeroMenuIdx = (activeHeroMenuIdx + delta + items.length) % items.length;
-      renderOpeningMenuShowcase(true);
+      renderOpeningMenuShowcase(true, true);
     }
 
     function setOpeningMenuIndex(index) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
       activeHeroMenuIdx = Math.max(0, Math.min(items.length - 1, index));
-      renderOpeningMenuShowcase(true);
+      renderOpeningMenuShowcase(true, true);
     }
 
     function initOpeningLanding() {
-      const video = document.getElementById('opening-video');
+      const { active, standby } = getOpeningVideos();
       const topCta = document.getElementById('opening-top-cta-label');
       if (topCta) topCta.textContent = isUnlocked ? 'Return to POS' : 'Enter POS';
 
-      if (video) {
-        video.muted = true;
+      if (active) {
+        active.muted = true;
         if (!openingVideoListenersBound) {
           openingVideoListenersBound = true;
-          video.addEventListener('loadedmetadata', () => {
-            if (isOpeningActive) {
-              const items = getShowcaseMenuItems();
-              seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
-            }
+          [active, standby].filter(Boolean).forEach((vid) => {
+            vid.muted = true;
+            vid.addEventListener('ended', () => {
+              const cur = getOpeningVideos().active;
+              if (!isOpeningActive || cur !== vid || isCrossfading) return;
+              transitionToSegment(activeSegmentBounds, true);
+            });
           });
-          video.addEventListener('timeupdate', () => {
-            if (!isOpeningActive || !activeSegmentBounds.end) return;
-            if (video.currentTime >= activeSegmentBounds.end - 0.05) {
-              video.currentTime = activeSegmentBounds.start;
-            }
-          });
-          video.addEventListener('ended', () => {
+          active.addEventListener('loadedmetadata', () => {
             if (!isOpeningActive) return;
-            video.currentTime = activeSegmentBounds.start || 0;
-            video.play().catch(() => { });
-          });
-          preloadShowcaseVideo(video);
+            const items = getShowcaseMenuItems();
+            const item = items[activeHeroMenuIdx];
+            activeSegmentBounds = getVideoSegmentBounds(
+              activeHeroMenuIdx,
+              items.length,
+              active.duration || 15.04,
+              item && item.id
+            );
+            prearmStandbyLoop(activeSegmentBounds, openingTransitionSeq);
+          }, { once: true });
+          preloadShowcaseVideo();
         }
-        video.play().catch(() => { });
+        active.play().catch(() => { });
       }
-      renderOpeningMenuShowcase(false);
+      startOpeningLoopMonitor();
+      renderOpeningMenuShowcase(false, activeHeroMenuIdx !== 0);
     }
 
     function enterAppFromOpening() {
       isOpeningActive = false;
-      const video = document.getElementById('opening-video');
-      if (video) video.pause();
+      openingTransitionSeq += 1;
+      isCrossfading = false;
+      if (openingRafId) {
+        cancelAnimationFrame(openingRafId);
+        openingRafId = null;
+      }
+      const { active, standby } = getOpeningVideos();
+      if (active) active.pause();
+      if (standby) standby.pause();
       document.getElementById('opening-landing').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       renderPinOverlay();
