@@ -162,16 +162,18 @@
 
     <!-- Full-Bleed Continuous Showcase Video (hardware-composited native loop + tap-to-jump) -->
     <div class="absolute inset-0 bg-[#09090B] pointer-events-none overflow-hidden">
-      <video id="opening-video" src="Showcasing_iced_coffee_drinks_video_c33523c5.mp4" autoplay loop muted playsinline
+      <video id="opening-video" src="Creating_coffee_video_sequence_b0c4a6a6.mp4" autoplay loop muted playsinline
         webkit-playsinline disableRemotePlayback preload="auto"
         style="transform: translate3d(0,0,0); backface-visibility: hidden;"
         class="w-full h-full object-cover pointer-events-none"></video>
     </div>
 
-    <!-- Clean Minimalist Contrast Scrim (keeps glass bright while bottom text is crystal clear) -->
-    <div class="absolute inset-x-0 top-0 h-28 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/70 to-transparent">
+    <!-- Clean Right-Side & Edge Contrast Scrims (center coffee shot stays bright & unobstructed) -->
+    <div class="absolute inset-x-0 top-0 h-24 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/65 to-transparent">
     </div>
-    <div class="absolute inset-x-0 bottom-0 h-[54%] pointer-events-none z-[2] bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/65 to-transparent">
+    <div class="absolute inset-y-0 right-0 w-[92%] sm:w-[54%] pointer-events-none z-[2] bg-gradient-to-l from-[#09090B]/92 via-[#09090B]/60 to-transparent">
+    </div>
+    <div class="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-[2] bg-gradient-to-t from-[#09090B]/90 to-transparent">
     </div>
 
     <!-- Top Brand Bar -->
@@ -218,13 +220,13 @@
     <div id="hero-menu-dots" onclick="event.stopPropagation()"
       class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80"></div>
 
-    <!-- Bottom Dynamic Menu Spotlight + Tap to Explore More Cue -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col gap-5">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+    <!-- Right-Side Dynamic Menu Spotlight + Tap to Explore More Cue -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-7 sm:pb-10 flex flex-col gap-5">
+      <div class="flex flex-col items-end text-right gap-4 pr-11 sm:pr-14">
 
-        <!-- Dynamic Menu Item Display (Changes smoothly with video or tap) -->
-        <div id="hero-menu-stage" class="max-w-3xl space-y-2 sm:space-y-2.5 pr-6 sm:pr-0">
-          <div class="flex flex-wrap items-center gap-2">
+        <!-- Dynamic Menu Item Display (Right-Hand Side, Taste-Only Copy) -->
+        <div id="hero-menu-stage" class="max-w-md sm:max-w-lg flex flex-col items-end text-right space-y-2.5">
+          <div class="flex flex-wrap items-center justify-end gap-2">
             <span id="hero-menu-badge"
               class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/90 border border-[#3F3F46] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
@@ -233,21 +235,17 @@
           </div>
 
           <h1 id="hero-menu-title"
-            class="text-2xl sm:text-[44px] font-extrabold tracking-tight text-[#FAFAFA] leading-[1.08]">
+            class="text-2xl sm:text-[42px] font-extrabold tracking-tight text-[#FAFAFA] leading-[1.08]">
             Iced Vanilla Latte
           </h1>
 
-          <p id="hero-menu-desc" class="text-sm sm:text-base text-[#E4E4E7] max-w-xl leading-relaxed">
-            Silky chilled milk swirled with Madagascar vanilla and rich espresso roast.
+          <p id="hero-menu-desc" class="text-sm sm:text-base text-[#E4E4E7] max-w-md leading-relaxed">
+            Creamy, velvety smooth, and lightly sweet with fragrant vanilla and a clean espresso finish.
           </p>
-
-          <div id="hero-menu-recipe" class="text-[11px] sm:text-xs font-medium text-[#A1A1AA] tracking-wide">
-            150 ml Milk • 35 ml Coffee Decoction • 25 ml Sugar &amp; Vanilla Syrup • 3 cube Ice Cubes
-          </div>
         </div>
 
         <!-- Tap to Explore More Pill + Prev / Next Controls -->
-        <div class="flex items-center gap-2 self-start md:self-end">
+        <div class="flex items-center justify-end gap-2">
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(-1)" aria-label="Previous drink"
             class="tap-btn p-2.5 rounded-full bg-[#141416]/90 hover:bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -4205,12 +4203,12 @@
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
     const VIDEO_SEGMENT_MAP = {
-      menu_vanilla: { start: 0.0, end: 4.80 },
-      menu_americano: { start: 4.85, end: 7.10 },
-      menu_sf_vanilla: { start: 7.15, end: 9.25 },
-      menu_vietnamese: { start: 9.30, end: 11.10 },
-      menu_iced_mocha: { start: 11.15, end: 13.10 },
-      menu_biscoff: { start: 13.15, end: 15.04 }
+      menu_vanilla: { start: 0.0, end: 4.05 },
+      menu_americano: { start: 4.10, end: 5.75 },
+      menu_sf_vanilla: { start: 5.80, end: 7.50 },
+      menu_vietnamese: { start: 7.55, end: 9.40 },
+      menu_iced_mocha: { start: 9.45, end: 11.30 },
+      menu_biscoff: { start: 11.35, end: 13.04 }
     };
 
     let isOpeningActive = true;
@@ -4223,14 +4221,14 @@
     let openingSyncTimer = null;
 
     function getVideoSegmentBounds(idx, total, duration, itemId) {
-      const safeDur = isFinite(duration) && duration > 0 ? duration : 15.04;
+      const safeDur = isFinite(duration) && duration > 0 ? duration : 13.04;
       if (itemId && VIDEO_SEGMENT_MAP[itemId]) {
         const mapped = VIDEO_SEGMENT_MAP[itemId];
         const start = Math.max(0, Math.min(safeDur - 0.25, mapped.start));
         const end = Math.max(start + 0.2, Math.min(safeDur, mapped.end));
         return { start, end };
       }
-      if (!safeDur || total <= 0) return { start: 0, end: 4.65 };
+      if (!safeDur || total <= 0) return { start: 0, end: 4.05 };
       const slice = safeDur / total;
       const start = Math.max(0, idx * slice);
       const end = Math.min(safeDur, (idx + 1) * slice);
@@ -4277,7 +4275,7 @@
     function seekVideoToMenuSegment(idx, total, itemId) {
       const video = document.getElementById('opening-video');
       if (!video) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 13.04;
       const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
       if (video.readyState < 1) {
         pendingSeekTarget = bounds.start;
@@ -4293,7 +4291,7 @@
       if (!video || video.seeking || video.paused) return;
       const items = getShowcaseMenuItems();
       if (!items.length) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 13.04;
       const timeIdx = resolveShowcaseIdxForTime(video.currentTime, items, dur);
       if (timeIdx !== activeHeroMenuIdx) {
         activeHeroMenuIdx = timeIdx;
@@ -4302,14 +4300,14 @@
     }
 
     const HERO_DRINK_DESCRIPTIONS = {
-      menu_americano: 'Bold double espresso poured over crystal ice for a clean, crisp finish.',
-      menu_vanilla: 'Silky chilled milk swirled with Madagascar vanilla and rich espresso roast.',
-      menu_sf_vanilla: 'Smooth vanilla aroma and creamy chilled milk with zero added sugar.',
-      menu_vietnamese: 'Intense dark roast balanced over ice with velvety sweetened condensed milk.',
-      menu_iced_mocha: 'Decadent cocoa and chocolate fudge folded into chilled espresso and milk.',
-      menu_biscoff: 'Warm caramelized Lotus Biscoff butter whipped with vanilla and cold espresso.',
-      menu_hot_mocha: 'Steamed milk, dark chocolate fudge, and fresh espresso — rich and comforting.',
-      menu_hot_choc: 'Velvety cocoa steamed into creamy milk and finished with light whipped cream.'
+      menu_americano: 'Crisp, bold, and super refreshing with pure roasted depth and zero heaviness.',
+      menu_vanilla: 'Creamy, velvety smooth, and lightly sweet with fragrant vanilla and a clean espresso finish.',
+      menu_sf_vanilla: 'Light, silky, and delicately aromatic with classic vanilla warmth and a clean sugar-free finish.',
+      menu_vietnamese: 'Rich, punchy, and caramelized with luscious sweet silkiness balancing an intense dark roast.',
+      menu_iced_mocha: 'Smooth dark chocolate richness meets bright espresso notes — indulgent, silky, and balanced.',
+      menu_biscoff: 'Toasted caramelized biscuit warmth with creamy spiced sweetness and a smooth coffee kick.',
+      menu_hot_mocha: 'Warm, velvety cocoa richness with bold espresso comfort in every sip.',
+      menu_hot_choc: 'Deep, cozy dark chocolate flavor with a creamy, comforting finish.'
     };
 
     function getShowcaseMenuItems() {
@@ -4334,27 +4332,12 @@
         return HERO_DRINK_DESCRIPTIONS[item.id];
       }
       if (item && item.category === 'Snacks') {
-        return 'Freshly prepped signature snack paired perfectly with our cold & hot pours.';
+        return 'Crisp, flavorful, and satisfying — the perfect companion to any cold brew.';
       }
       if (item && item.category === 'Hot') {
-        return 'Freshly steamed to order with balanced roast depth and velvety texture.';
+        return 'Warm, comforting, and full-bodied with velvety richness.';
       }
-      return 'Chilled craft pour calibrated fresh to order at SomethingCrazy Indiranagar.';
-    }
-
-    function formatDrinkRecipeLine(item) {
-      if (!item || !Array.isArray(item.recipe) || !item.recipe.length) {
-        return 'SomethingCrazy Indiranagar';
-      }
-      const parts = item.recipe
-        .filter(r => r.ingredientId !== 'ing_cups')
-        .slice(0, 4)
-        .map(r => {
-          const ing = getIngredientById(r.ingredientId);
-          return ing ? `${r.qty} ${ing.unit} ${ing.name}` : null;
-        })
-        .filter(Boolean);
-      return parts.length ? parts.join(' • ') : 'SomethingCrazy Indiranagar';
+      return 'Chilled, balanced, and refreshing with smooth roast flavor.';
     }
 
     function renderHeroMenuDots(items, activeIdx) {
@@ -4388,7 +4371,6 @@
       const catEl = document.getElementById('hero-menu-cat');
       const titleEl = document.getElementById('hero-menu-title');
       const descEl = document.getElementById('hero-menu-desc');
-      const recipeEl = document.getElementById('hero-menu-recipe');
       const nextEl = document.getElementById('tap-explore-next');
       const stage = document.getElementById('hero-menu-stage');
 
@@ -4398,7 +4380,6 @@
       if (catEl) catEl.textContent = `${padIdx} • ${item.category}${item.featured ? ' • Signature' : ''}`;
       if (titleEl) titleEl.textContent = item.name;
       if (descEl) descEl.textContent = getDrinkDescription(item);
-      if (recipeEl) recipeEl.textContent = formatDrinkRecipeLine(item);
       if (nextEl && nextItem) nextEl.textContent = `Next: ${nextItem.name}`;
 
       if (stage && animate) {
