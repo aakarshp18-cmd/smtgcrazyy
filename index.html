@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -8,7 +9,9 @@
   <!-- Typography: Inter (Geometric Sans) & JetBrains Mono (Tabular Numerals) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,68 +45,114 @@
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
-    html, body {
+
+    html,
+    body {
       background-color: #09090B;
       color: #FAFAFA;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
+
     .num {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
+
     .tap-btn {
       transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+
     .tap-btn:active {
       transform: scale(0.97);
     }
+
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
+
     input[type=number] {
       -moz-appearance: textfield;
     }
+
     @keyframes pinShake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20%,
+      60% {
+        transform: translateX(-6px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(6px);
+      }
     }
+
     .animate-shake {
       animation: pinShake 0.32s ease-in-out;
     }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: #09090B;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #27272A;
       border-radius: 9999px;
     }
+
     input[type="date"] {
       color-scheme: dark;
     }
+
     @keyframes scrollCueFloat {
-      0%, 100% { transform: translateY(0); opacity: 0.95; }
-      50% { transform: translateY(5px); opacity: 0.45; }
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.95;
+      }
+
+      50% {
+        transform: translateY(5px);
+        opacity: 0.45;
+      }
     }
+
     .animate-scroll-cue {
       animation: scrollCueFloat 1.8s ease-in-out infinite;
     }
+
     @keyframes menuSwapIn {
-      0% { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .menu-swap-in {
       animation: menuSwapIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
 
   <!-- ===================================================================== -->
@@ -113,40 +162,43 @@
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
     <!-- Full-Bleed Auto-Playing Coffee Showcase Video (jumps per item) -->
-    <video id="opening-video"
-      src="Showcasing_iced_coffee_drinks_video_46dc7480.mp4"
-      autoplay
-      muted
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      class="absolute inset-0 w-full h-full object-cover pointer-events-none"></video>
+    <video id="opening-video" src="Showcasing_iced_coffee_drinks_video_46dc7480.mp4" autoplay muted playsinline
+      webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover pointer-events-none"></video>
 
     <!-- Cinematic Vignette & Contrast Scrim -->
-    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#09090B] via-[#09090B]/35 to-[#09090B]/75"></div>
-    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(9,9,11,0.75)_100%)]"></div>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#09090B] via-[#09090B]/35 to-[#09090B]/75">
+    </div>
+    <div
+      class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(9,9,11,0.75)_100%)]">
+    </div>
 
     <!-- Top Brand Bar -->
-    <div class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between gap-3">
-      <div onclick="event.stopPropagation()" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A]">
-        <div class="inline-flex items-center gap-0.5 text-lg sm:text-xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none">
+    <div
+      class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between gap-3">
+      <div onclick="event.stopPropagation()"
+        class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A]">
+        <div
+          class="inline-flex items-center gap-0.5 text-lg sm:text-xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none">
           <span>smt</span>
-          <svg class="w-4 h-5 text-[#D4D4D8] inline-block -mt-0.5" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 7c0-2 1.5-2.5 1.5-4.5"/>
-            <path d="M18 6c0-2 1.5-2.5 1.5-4.5"/>
-            <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z"/>
-            <path d="M24 14.5h3a2.5 2.5 0 010 5h-3"/>
-            <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4"/>
+          <svg class="w-4 h-5 text-[#D4D4D8] inline-block -mt-0.5" viewBox="0 0 36 42" fill="none" stroke="currentColor"
+            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 7c0-2 1.5-2.5 1.5-4.5" />
+            <path d="M18 6c0-2 1.5-2.5 1.5-4.5" />
+            <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z" />
+            <path d="M24 14.5h3a2.5 2.5 0 010 5h-3" />
+            <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4" />
           </svg>
           <span>crazy</span>
         </div>
-        <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A1A1AA] border-l border-[#27272A] pl-2.5">
+        <span
+          class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A1A1AA] border-l border-[#27272A] pl-2.5">
           Indiranagar
         </span>
       </div>
 
       <div class="flex items-center gap-2">
-        <div onclick="event.stopPropagation()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A] text-[11px] num text-[#A1A1AA]">
+        <div onclick="event.stopPropagation()"
+          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A] text-[11px] num text-[#A1A1AA]">
           <span class="text-[#71717A] uppercase tracking-wider text-[10px]">Menu</span>
           <span id="hero-menu-counter" class="text-[#FAFAFA] font-bold">01 / 06</span>
         </div>
@@ -154,14 +206,15 @@
           class="tap-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-extrabold shadow-lg shadow-black/40">
           <span id="opening-top-cta-label">Enter POS</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
       </div>
     </div>
 
     <!-- Right-Edge Interactive Menu Selector Dots -->
-    <div id="hero-menu-dots" onclick="event.stopPropagation()" class="fixed right-4 sm:right-7 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-2.5"></div>
+    <div id="hero-menu-dots" onclick="event.stopPropagation()"
+      class="fixed right-4 sm:right-7 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-2.5"></div>
 
     <!-- Bottom Dynamic Menu Spotlight + Tap to Explore More Cue -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col gap-5">
@@ -170,22 +223,24 @@
         <!-- Dynamic Menu Item Display (Changes on Click / Tap) -->
         <div id="hero-menu-stage" class="max-w-2xl space-y-2.5 sm:space-y-3 pr-6 sm:pr-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="hero-menu-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/85 border border-[#3F3F46] backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
+            <span id="hero-menu-badge"
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/85 border border-[#3F3F46] backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
               <span id="hero-menu-cat">01 • Iced</span>
             </span>
           </div>
 
-          <h1 id="hero-menu-title" class="text-3xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
-            Iced Americano
+          <h1 id="hero-menu-title"
+            class="text-3xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
+            Iced Vanilla Latte
           </h1>
 
           <p id="hero-menu-desc" class="text-sm sm:text-base text-[#E4E4E7] max-w-lg leading-relaxed">
-            Bold double espresso poured over crystal ice for a clean, crisp finish.
+            Silky chilled milk swirled with Madagascar vanilla and rich espresso roast.
           </p>
 
           <div id="hero-menu-recipe" class="text-[11px] sm:text-xs font-medium text-[#A1A1AA] tracking-wide">
-            40 ml Coffee Decoction • 4 cube Ice Cubes
+            150 ml Milk • 35 ml Coffee Decoction • 25 ml Sugar &amp; Vanilla Syrup • 3 cube Ice Cubes
           </div>
         </div>
 
@@ -194,20 +249,23 @@
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(-1)" aria-label="Previous drink"
             class="tap-btn p-2.5 rounded-full bg-[#141416]/85 hover:bg-[#1C1C1F] border border-[#3F3F46] backdrop-blur-md text-[#E4E4E7]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
 
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(1)"
             class="tap-btn flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#141416]/85 hover:bg-[#1C1C1F] border border-[#3F3F46] backdrop-blur-md text-left">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[#3F3F46] bg-[#09090B]/90">
-              <svg class="w-3.5 h-3.5 text-[#FAFAFA] animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            <span
+              class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[#3F3F46] bg-[#09090B]/90">
+              <svg class="w-3.5 h-3.5 text-[#FAFAFA] animate-scroll-cue" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
             <div>
-              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#FAFAFA]">Tap to explore more</div>
-              <div id="tap-explore-next" class="text-[10px] text-[#A1A1AA]">Next: Iced Vanilla Latte</div>
+              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#FAFAFA]">Tap to explore
+                more</div>
+              <div id="tap-explore-next" class="text-[10px] text-[#A1A1AA]">Next: Iced Americano</div>
             </div>
           </button>
         </div>
@@ -227,19 +285,22 @@
   <!-- ===================================================================== -->
   <!-- 4-DIGIT CO-FOUNDER PIN LOCK OVERLAY (ESHAAN & AAKARSH)                -->
   <!-- ===================================================================== -->
-  <div id="pin-lock-overlay" class="hidden fixed inset-0 z-50 bg-[#09090B] flex flex-col items-center justify-center px-4 py-6 overflow-y-auto">
+  <div id="pin-lock-overlay"
+    class="hidden fixed inset-0 z-50 bg-[#09090B] flex flex-col items-center justify-center px-4 py-6 overflow-y-auto">
     <div class="w-full max-w-sm space-y-5">
 
       <!-- Custom Geometric Coffee-Cup 'g' Brand Wordmark -->
       <div class="text-center space-y-2">
-        <div class="inline-flex items-center justify-center gap-0.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FAFAFA] lowercase select-none">
+        <div
+          class="inline-flex items-center justify-center gap-0.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FAFAFA] lowercase select-none">
           <span>smt</span>
-          <svg class="w-8 h-9 text-[#D4D4D8] inline-block -mt-1" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 7c0-2 1.5-2.5 1.5-4.5"/>
-            <path d="M18 6c0-2 1.5-2.5 1.5-4.5"/>
-            <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z"/>
-            <path d="M24 14.5h3a2.5 2.5 0 010 5h-3"/>
-            <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4"/>
+          <svg class="w-8 h-9 text-[#D4D4D8] inline-block -mt-1" viewBox="0 0 36 42" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 7c0-2 1.5-2.5 1.5-4.5" />
+            <path d="M18 6c0-2 1.5-2.5 1.5-4.5" />
+            <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z" />
+            <path d="M24 14.5h3a2.5 2.5 0 010 5h-3" />
+            <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4" />
           </svg>
           <span>crazy</span>
         </div>
@@ -249,14 +310,17 @@
       </div>
 
       <!-- Security Banner -->
-      <div id="pin-setup-note" class="bg-[#141416] border border-[#27272A] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+      <div id="pin-setup-note"
+        class="bg-[#141416] border border-[#27272A] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
         <div class="text-[11px] leading-relaxed text-[#A1A1AA]">
           <span class="font-semibold text-[#FAFAFA]">Protected Co-Founder Access</span>
-          <span class="block text-[10px] text-[#71717A] mt-0.5">PIN verified on server • Live two-phone sync enabled for <span id="note-p1-name">Eshaan</span> &amp; <span id="note-p2-name">Aakarsh</span></span>
+          <span class="block text-[10px] text-[#71717A] mt-0.5">PIN verified on server • Live two-phone sync enabled for
+            <span id="note-p1-name">Eshaan</span> &amp; <span id="note-p2-name">Aakarsh</span></span>
         </div>
-        <button onclick="dismissPinNote()" aria-label="Dismiss note" class="tap-btn p-1 text-[#71717A] hover:text-[#FAFAFA]">
+        <button onclick="dismissPinNote()" aria-label="Dismiss note"
+          class="tap-btn p-1 text-[#71717A] hover:text-[#FAFAFA]">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
           </svg>
         </button>
       </div>
@@ -298,21 +362,34 @@
 
         <!-- Tactile Monochrome Numeric Keypad -->
         <div class="grid grid-cols-3 gap-2 pt-1">
-          <button type="button" onclick="pressPinDigit('1')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">1</button>
-          <button type="button" onclick="pressPinDigit('2')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">2</button>
-          <button type="button" onclick="pressPinDigit('3')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">3</button>
-          <button type="button" onclick="pressPinDigit('4')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">4</button>
-          <button type="button" onclick="pressPinDigit('5')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">5</button>
-          <button type="button" onclick="pressPinDigit('6')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">6</button>
-          <button type="button" onclick="pressPinDigit('7')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">7</button>
-          <button type="button" onclick="pressPinDigit('8')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">8</button>
-          <button type="button" onclick="pressPinDigit('9')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">9</button>
-          <button type="button" onclick="clearPinDigits()" class="tap-btn py-3.5 rounded-xl bg-[#09090B] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Clear</button>
-          <button type="button" onclick="pressPinDigit('0')" class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">0</button>
-          <button type="button" onclick="backspacePinDigit()" aria-label="Backspace" class="tap-btn py-3.5 rounded-xl bg-[#09090B] hover:bg-[#1C1C1F] border border-[#27272A] flex items-center justify-center text-[#A1A1AA] hover:text-[#FAFAFA]">
+          <button type="button" onclick="pressPinDigit('1')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">1</button>
+          <button type="button" onclick="pressPinDigit('2')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">2</button>
+          <button type="button" onclick="pressPinDigit('3')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">3</button>
+          <button type="button" onclick="pressPinDigit('4')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">4</button>
+          <button type="button" onclick="pressPinDigit('5')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">5</button>
+          <button type="button" onclick="pressPinDigit('6')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">6</button>
+          <button type="button" onclick="pressPinDigit('7')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">7</button>
+          <button type="button" onclick="pressPinDigit('8')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">8</button>
+          <button type="button" onclick="pressPinDigit('9')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">9</button>
+          <button type="button" onclick="clearPinDigits()"
+            class="tap-btn py-3.5 rounded-xl bg-[#09090B] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Clear</button>
+          <button type="button" onclick="pressPinDigit('0')"
+            class="tap-btn py-3.5 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] num text-lg font-bold text-[#FAFAFA]">0</button>
+          <button type="button" onclick="backspacePinDigit()" aria-label="Backspace"
+            class="tap-btn py-3.5 rounded-xl bg-[#09090B] hover:bg-[#1C1C1F] border border-[#27272A] flex items-center justify-center text-[#A1A1AA] hover:text-[#FAFAFA]">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2z" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M18 9l-6 6M12 9l6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2z" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M18 9l-6 6M12 9l6 6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
         </div>
@@ -329,844 +406,946 @@
   <!-- ===================================================================== -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col pb-24 lg:pb-10">
 
-  <!-- ===================================================================== -->
-  <!-- BRANDING HEADER & PERSISTENT 2x2 KPI SUMMARY BAR                      -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-[#09090B]/95 backdrop-blur-md border-b border-[#27272A]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-3 pb-3">
+    <!-- ===================================================================== -->
+    <!-- BRANDING HEADER & PERSISTENT 2x2 KPI SUMMARY BAR                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-[#09090B]/95 backdrop-blur-md border-b border-[#27272A]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-3 pb-3">
 
-      <!-- Row 1: Wordmark, Active Co-Founder Pill, Date, Sync Status, Settings, Lock -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
-        <div class="flex items-center gap-3">
-          <div>
-            <div class="inline-flex items-center gap-0.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none select-none">
-              <span>smt</span>
-              <svg class="w-5 h-6 text-[#D4D4D8] inline-block -mt-0.5" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 7c0-2 1.5-2.5 1.5-4.5"/>
-                <path d="M18 6c0-2 1.5-2.5 1.5-4.5"/>
-                <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z"/>
-                <path d="M24 14.5h3a2.5 2.5 0 010 5h-3"/>
-                <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4"/>
-              </svg>
-              <span>crazy</span>
-            </div>
-            <div class="text-[10px] font-semibold tracking-[0.18em] text-[#71717A] uppercase mt-1">
-              SomethingCrazy • Indiranagar Backend
-            </div>
-          </div>
-
-          <!-- Active Co-Founder Pill -->
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141416] border border-[#27272A] text-[11px]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#D4D4D8]"></span>
-            <span class="text-[#71717A]">Active:</span>
-            <span id="hdr-active-operator" class="font-bold text-[#FAFAFA]">Eshaan</span>
-          </div>
-        </div>
-
-        <!-- Right Controls: Intro, Shift Date, Sync Badge, Settings, Lock -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button type="button" onclick="showOpeningPage()" title="Return to scrollable video opening page"
-            class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#D4D4D8]">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="5 3 19 12 5 21 5 3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Intro</span>
-          </button>
-
-          <input type="date" id="top-shift-date" onchange="updateShiftDate(this.value)" aria-label="Shift Date"
-            class="num px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#27272A] text-xs font-semibold text-[#FAFAFA] focus:outline-none focus:border-[#A1A1AA]">
-
-          <!-- Sync Status Pill -->
-          <button onclick="openSettingsModal()" title="Configure live two-phone Firebase sync"
-            class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-[11px] font-semibold text-[#D4D4D8]">
-            <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#71717A]"></span>
-            <span id="sync-status-text">Local</span>
-          </button>
-
-          <!-- Settings Button -->
-          <button onclick="openSettingsModal()" class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#FAFAFA]">
-            <svg class="w-3.5 h-3.5 text-[#D4D4D8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
-            </svg>
-            <span>Settings</span>
-          </button>
-
-          <!-- Lock Button -->
-          <button onclick="lockScreen()" class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-bold">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0110 0v4"/>
-            </svg>
-            <span>Lock</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Row 2: Persistent 2x2 KPI Summary Bar -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <!-- KPI 1: Total Sales -->
-        <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
-          <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-            <span>Total Sales</span>
-            <span class="px-1.5 py-0.5 rounded bg-[#27272A] text-[10px] font-bold tracking-wider text-[#E4E4E7] uppercase">Revenue</span>
-          </div>
-          <div id="kpi-total-sales" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0</div>
-          <div class="flex flex-wrap gap-1 mt-1.5">
-            <span id="kpi-pill-eshaanupi" class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#E4E4E7]">Eshaan UPI ₹0</span>
-            <span id="kpi-pill-aakarshupi" class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#A1A1AA]">Aakarsh UPI ₹0</span>
-            <span id="kpi-pill-cash" class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#A1A1AA]">Cash ₹0</span>
-          </div>
-        </div>
-
-        <!-- KPI 2: Cups Sold & Avg Order Value -->
-        <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
-          <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-            <span>Cups Sold</span>
-            <span id="kpi-aov-pill" class="num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] text-[#E4E4E7] border border-[#3F3F46]">Avg ₹0.0</span>
-          </div>
-          <div class="flex items-baseline justify-between mt-0.5">
+        <!-- Row 1: Wordmark, Active Co-Founder Pill, Date, Sync Status, Settings, Lock -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+          <div class="flex items-center gap-3">
             <div>
-              <span id="kpi-cups-sold" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight">0</span>
-              <span class="text-[11px] text-[#71717A]">cups</span>
+              <div
+                class="inline-flex items-center gap-0.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none select-none">
+                <span>smt</span>
+                <svg class="w-5 h-6 text-[#D4D4D8] inline-block -mt-0.5" viewBox="0 0 36 42" fill="none"
+                  stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M13 7c0-2 1.5-2.5 1.5-4.5" />
+                  <path d="M18 6c0-2 1.5-2.5 1.5-4.5" />
+                  <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z" />
+                  <path d="M24 14.5h3a2.5 2.5 0 010 5h-3" />
+                  <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4" />
+                </svg>
+                <span>crazy</span>
+              </div>
+              <div class="text-[10px] font-semibold tracking-[0.18em] text-[#71717A] uppercase mt-1">
+                SomethingCrazy • Indiranagar Backend
+              </div>
             </div>
-            <span id="kpi-aov-status" class="text-[10px] font-semibold text-[#71717A]">Target ₹75–₹80</span>
-          </div>
-          <div class="mt-2 relative">
-            <div class="w-full h-1.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden">
-              <div id="kpi-aov-bar" class="h-full bg-[#D4D4D8] rounded-full transition-all duration-300" style="width: 0%"></div>
+
+            <!-- Active Co-Founder Pill -->
+            <div
+              class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141416] border border-[#27272A] text-[11px]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D4D4D8]"></span>
+              <span class="text-[#71717A]">Active:</span>
+              <span id="hdr-active-operator" class="font-bold text-[#FAFAFA]">Eshaan</span>
             </div>
-            <div class="absolute top-0 bottom-0 w-px bg-[#FAFAFA]/60" style="left: 93.75%" title="Target ₹75"></div>
           </div>
-        </div>
 
-        <!-- KPI 3: Money Spent Today -->
-        <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
-          <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-            <span>Money Spent Today</span>
-            <span id="kpi-lowstock-badge" class="hidden px-1.5 py-0.5 rounded bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA] text-[10px] font-bold">Low Stock</span>
-          </div>
-          <div id="kpi-total-spend" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0</div>
-          <div class="flex items-center gap-1.5 mt-1.5 text-[10px] font-medium text-[#A1A1AA] truncate">
-            <span id="kpi-eshaan-paid" class="num text-[#E4E4E7]">Eshaan paid ₹0</span>
-            <span class="text-[#71717A]">•</span>
-            <span id="kpi-aakarsh-paid" class="num">Aakarsh paid ₹0</span>
-          </div>
-        </div>
-
-        <!-- KPI 4: Net Profit & Margin -->
-        <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
-          <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-            <span>Net Profit & Margin</span>
-            <span id="kpi-margin-pill" class="num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] border border-[#3F3F46] text-[#E4E4E7]">0.0%</span>
-          </div>
-          <div id="kpi-net-profit" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0</div>
-          <div id="kpi-cofounder-preview" class="num text-[10px] font-medium text-[#A1A1AA] truncate mt-1.5">
-            Eshaan ₹0 • Aakarsh ₹0
-          </div>
-        </div>
-      </div>
-
-      <!-- Row 3: Desktop 5-Tab Navigation Bar -->
-      <nav class="hidden lg:grid grid-cols-5 gap-2 mt-3 pt-2.5 border-t border-[#27272A]" aria-label="Primary Navigation">
-        <button onclick="switchTab('pos')" data-tab="pos" class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
-          POS
-        </button>
-        <button onclick="switchTab('menu')" data-tab="menu" class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
-          Menu & Recipes
-        </button>
-        <button onclick="switchTab('inventory')" data-tab="inventory" class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition relative flex items-center justify-center gap-1.5">
-          <span>Stock</span>
-          <span id="desk-low-dot" class="hidden w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
-        </button>
-        <button onclick="switchTab('expenses')" data-tab="expenses" class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
-          Spend
-        </button>
-        <button onclick="switchTab('history')" data-tab="history" class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
-          Split
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- MAIN WORKSPACE CONTAINER                                              -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 space-y-5">
-
-    <!-- =================================================================== -->
-    <!-- TAB 1: POS (POINT OF SALE & MENU MIX)                               -->
-    <!-- =================================================================== -->
-    <section id="panel-pos" class="tab-panel space-y-4">
-
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-[#FAFAFA]">Payment Destination</h2>
-            <p class="text-xs text-[#A1A1AA]">Tapping + logs revenue to the selected account and deducts exact recipe stock</p>
-          </div>
-          <button id="undo-tap-btn" onclick="undoLastTap()" disabled
-            class="tap-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3F3F46] bg-[#1C1C1F] hover:bg-[#27272A] text-xs font-semibold text-[#E4E4E7] disabled:opacity-35">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 7v6h6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Undo Last</span>
-          </button>
-        </div>
-
-        <!-- 3-Way Payment Destination Buttons: Eshaan UPI, Aakarsh UPI, Cash -->
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="setPaymentMethod('eshaan_upi')" id="pay-opt-eshaan_upi" class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
-            <span id="pay-lbl-eshaan_upi" class="text-xs sm:text-sm font-bold">Eshaan UPI</span>
-            <span id="pay-sub-eshaan_upi" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
-          </button>
-          <button onclick="setPaymentMethod('aakarsh_upi')" id="pay-opt-aakarsh_upi" class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
-            <span id="pay-lbl-aakarsh_upi" class="text-xs sm:text-sm font-bold">Aakarsh UPI</span>
-            <span id="pay-sub-aakarsh_upi" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
-          </button>
-          <button onclick="setPaymentMethod('cash')" id="pay-opt-cash" class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
-            <span class="text-xs sm:text-sm font-bold">Cash</span>
-            <span id="pay-sub-cash" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
-          </button>
-        </div>
-
-        <!-- Category Filter Pills + Quick Link -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#27272A]">
-          <div id="pos-category-pills" class="flex flex-wrap items-center gap-1.5"></div>
-          <button onclick="switchTab('menu')" class="text-xs font-semibold text-[#D4D4D8] hover:text-[#FAFAFA] hover:underline">
-            Edit Menu & Recipes →
-          </button>
-        </div>
-      </div>
-
-      <!-- Responsive 2-Column Product Grid -->
-      <div id="pos-menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-      <!-- Live Menu Mix & Revenue Share Breakdown -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-[#FAFAFA]">Menu Mix & Revenue Share</h3>
-            <p class="text-xs text-[#A1A1AA]">Live unit sales, recipe ingredient cost, and gross profit contribution</p>
-          </div>
-          <span id="pos-mix-summary-badge" class="num text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">
-            0 sold • ₹0.00 recipe profit
-          </span>
-        </div>
-
-        <div id="pos-mix-bar" class="w-full h-2.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden flex">
-          <div class="w-full h-full"></div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-[#27272A] text-[#A1A1AA] font-semibold">
-                <th class="py-2 pr-2">Menu Item</th>
-                <th class="py-2 px-2 text-right">Sold</th>
-                <th class="py-2 px-2 text-right">Revenue</th>
-                <th class="py-2 px-2 text-right">Share</th>
-                <th class="py-2 px-2 text-right">Recipe Cost</th>
-                <th class="py-2 pl-2 text-right">Gross Profit</th>
-              </tr>
-            </thead>
-            <tbody id="pos-mix-tbody" class="divide-y divide-[#27272A]">
-              <tr>
-                <td colspan="6" class="py-4 text-center text-[#71717A]">No sales logged yet today.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 2: MENU & RECIPES EDITOR                                        -->
-    <!-- =================================================================== -->
-    <section id="panel-menu" class="tab-panel hidden space-y-4">
-
-      <!-- Add New Menu Item Form -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-bold text-[#FAFAFA]">Add New Menu Item</h2>
-          <p class="text-xs text-[#A1A1AA]">Add snacks (Butter Popcorn, Caramel Popcorn) or new drinks and configure exact recipe ingredients</p>
-        </div>
-
-        <form onsubmit="createNewMenuItemInline(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-          <div class="sm:col-span-4">
-            <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Item Name *</label>
-            <input type="text" id="inline-menu-name" required placeholder="e.g., Caramel Popcorn"
-              class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Selling Price (₹) *</label>
-            <input type="number" id="inline-menu-price" required min="1" step="1" placeholder="30"
-              class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Category</label>
-            <select id="inline-menu-category" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-medium text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
-              <option value="Iced">Iced</option>
-              <option value="Hot">Hot</option>
-              <option value="Snacks">Snacks</option>
-              <option value="Add-On">Add-On</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2 flex items-center gap-3 py-2">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-[#E4E4E7]">
-              <input type="checkbox" id="inline-menu-featured" class="accent-[#D4D4D8]">
-              <span>Starred</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-[#E4E4E7]">
-              <input type="checkbox" id="inline-menu-active" checked class="accent-[#D4D4D8]">
-              <span>POS</span>
-            </label>
-          </div>
-          <div class="sm:col-span-2">
-            <button type="submit" class="tap-btn w-full py-2 px-3 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
-              Add Item
+          <!-- Right Controls: Intro, Shift Date, Sync Badge, Settings, Lock -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button type="button" onclick="showOpeningPage()" title="Return to scrollable video opening page"
+              class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#D4D4D8]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Intro</span>
             </button>
-          </div>
-        </form>
-      </div>
 
-      <!-- Search & Category Filter Toolbar -->
-      <div class="flex flex-wrap items-center gap-2">
-        <input type="text" id="menu-search-input" oninput="renderMenuEditorTab()" placeholder="Search menu items..."
-          class="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg bg-[#141416] border border-[#27272A] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-        <select id="menu-cat-filter" onchange="renderMenuEditorTab()"
-          class="px-3 py-2 rounded-lg bg-[#141416] border border-[#27272A] text-xs sm:text-sm font-medium text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
-          <option value="All">All Categories</option>
-          <option value="Iced">Iced</option>
-          <option value="Hot">Hot</option>
-          <option value="Snacks">Snacks</option>
-          <option value="Add-On">Add-On</option>
-        </select>
-      </div>
+            <input type="date" id="top-shift-date" onchange="updateShiftDate(this.value)" aria-label="Shift Date"
+              class="num px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#27272A] text-xs font-semibold text-[#FAFAFA] focus:outline-none focus:border-[#A1A1AA]">
 
-      <!-- Menu Items List with Expandable Recipe Builder -->
-      <div id="menu-editor-list" class="space-y-3"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 3: STOCK (INVENTORY & UNIT COSTING)                             -->
-    <!-- =================================================================== -->
-    <section id="panel-inventory" class="tab-panel hidden space-y-4">
-
-      <!-- Add New Ingredient with Pack Price / Pack Size Live Unit-Cost Calculator -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-bold text-[#FAFAFA]">Add New Ingredient</h2>
-          <p class="text-xs text-[#A1A1AA]">Enter Pack Price (₹) ÷ Pack Size to auto-calculate exact Unit Cost (₹ per ml, g, set, or cube)</p>
-        </div>
-
-        <form onsubmit="createNewIngredientInline(event)" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Ingredient Name *</label>
-              <input type="text" id="ing-add-name" required placeholder="e.g., Kraft Popcorn Bags"
-                class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Unit *</label>
-              <select id="ing-add-unit" class="w-full px-2.5 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-medium text-[#FAFAFA]">
-                <option value="ml">ml</option>
-                <option value="g">g</option>
-                <option value="set">set</option>
-                <option value="cube">cube</option>
-                <option value="pc">pc</option>
-                <option value="packet">packet</option>
-                <option value="kg">kg</option>
-                <option value="L">L</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Pack Price (₹)</label>
-              <input type="number" id="ing-calc-price" min="0" step="0.01" placeholder="100" oninput="autoCalcInlineUnitCost()"
-                class="num w-full px-2.5 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Pack Size</label>
-              <input type="number" id="ing-calc-size" min="0.0001" step="0.01" placeholder="1500" oninput="autoCalcInlineUnitCost()"
-                class="num w-full px-2.5 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Unit Cost (₹) *</label>
-              <input type="number" id="ing-add-unitcost" required min="0" step="0.0001" placeholder="0.0667"
-                class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#A1A1AA] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Opening Stock *</label>
-              <input type="number" id="ing-add-opening" required min="0" step="0.01" value="0"
-                class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA]">
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Low-Stock Alert At *</label>
-              <input type="number" id="ing-add-low" required min="0" step="0.01" value="20"
-                class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA]">
-            </div>
-            <div class="col-span-2 sm:col-span-6 flex justify-end">
-              <button type="submit" class="tap-btn w-full sm:w-auto px-5 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
-                Add Ingredient
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Editable Stock Register Table -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl overflow-hidden">
-        <div class="px-4 py-3 border-b border-[#27272A] flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-[#FAFAFA]">Live Ingredient Stock Register</h3>
-            <p class="text-xs text-[#A1A1AA]">Edit Unit Cost or Opening Stock inline • Enter physical end-of-night count in Actual Left</p>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-[#1C1C1F] border-b border-[#27272A] text-[#A1A1AA] font-semibold whitespace-nowrap">
-                <th class="py-3 px-3">Ingredient Name</th>
-                <th class="py-3 px-2 text-right">Unit Cost</th>
-                <th class="py-3 px-2 text-right">Opening Stock</th>
-                <th class="py-3 px-2 text-right">Restocked</th>
-                <th class="py-3 px-2 text-right">Used Today</th>
-                <th class="py-3 px-2 text-right">System Left</th>
-                <th class="py-3 px-2 text-right">Actual Left</th>
-                <th class="py-3 px-2 text-right">Variance</th>
-                <th class="py-3 px-2 text-center">Status</th>
-                <th class="py-3 px-3 text-right">Del</th>
-              </tr>
-            </thead>
-            <tbody id="inventory-master-tbody" class="divide-y divide-[#27272A]"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 4: SPEND (DAILY EXPENSES & STOCK RESTOCKS)                      -->
-    <!-- =================================================================== -->
-    <section id="panel-expenses" class="tab-panel hidden space-y-4">
-
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-[#FAFAFA]">Log Daily Spend & Purchases</h2>
-            <p class="text-xs text-[#A1A1AA]">Record general stall supplies or restock tracked ingredients</p>
-          </div>
-
-          <!-- Dual-Mode Switcher -->
-          <div class="inline-flex rounded-lg bg-[#1C1C1F] p-1 border border-[#3F3F46]">
-            <button onclick="setExpenseMode('adhoc')" id="exp-mode-adhoc" class="tap-btn px-3 py-1.5 rounded-md text-xs font-bold transition">
-              General / Ad-Hoc Purchase
+            <!-- Sync Status Pill -->
+            <button onclick="openSettingsModal()" title="Configure live two-phone Firebase sync"
+              class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-[11px] font-semibold text-[#D4D4D8]">
+              <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#71717A]"></span>
+              <span id="sync-status-text">Local</span>
             </button>
-            <button onclick="setExpenseMode('restock')" id="exp-mode-restock" class="tap-btn px-3 py-1.5 rounded-md text-xs font-bold transition">
-              Inventory Stock Restock
+
+            <!-- Settings Button -->
+            <button onclick="openSettingsModal()"
+              class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-semibold text-[#FAFAFA]">
+              <svg class="w-3.5 h-3.5 text-[#D4D4D8]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </button>
+
+            <!-- Lock Button -->
+            <button onclick="lockScreen()"
+              class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-bold">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+              </svg>
+              <span>Lock</span>
             </button>
           </div>
         </div>
 
-        <!-- Co-Founder 'Paid By' Selector -->
-        <div class="flex items-center gap-2.5 bg-[#1C1C1F] border border-[#27272A] rounded-xl px-3 py-2">
-          <span class="text-xs font-semibold text-[#A1A1AA]">Paid By:</span>
-          <div class="inline-flex rounded-lg bg-[#141416] p-0.5 border border-[#3F3F46]">
-            <button type="button" onclick="setFormPaidBy('Eshaan')" id="paidby-btn-Eshaan" class="paidby-toggle-btn tap-btn px-4 py-1 rounded-md text-xs font-bold" data-paid="Eshaan">Eshaan</button>
-            <button type="button" onclick="setFormPaidBy('Aakarsh')" id="paidby-btn-Aakarsh" class="paidby-toggle-btn tap-btn px-4 py-1 rounded-md text-xs font-bold" data-paid="Aakarsh">Aakarsh</button>
+        <!-- Row 2: Persistent 2x2 KPI Summary Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <!-- KPI 1: Total Sales -->
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+            <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
+              <span>Total Sales</span>
+              <span
+                class="px-1.5 py-0.5 rounded bg-[#27272A] text-[10px] font-bold tracking-wider text-[#E4E4E7] uppercase">Revenue</span>
+            </div>
+            <div id="kpi-total-sales" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0
+            </div>
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              <span id="kpi-pill-eshaanupi"
+                class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#E4E4E7]">Eshaan
+                UPI ₹0</span>
+              <span id="kpi-pill-aakarshupi"
+                class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#A1A1AA]">Aakarsh
+                UPI ₹0</span>
+              <span id="kpi-pill-cash"
+                class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#A1A1AA]">Cash
+                ₹0</span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Cups Sold & Avg Order Value -->
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+            <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
+              <span>Cups Sold</span>
+              <span id="kpi-aov-pill"
+                class="num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] text-[#E4E4E7] border border-[#3F3F46]">Avg
+                ₹0.0</span>
+            </div>
+            <div class="flex items-baseline justify-between mt-0.5">
+              <div>
+                <span id="kpi-cups-sold" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight">0</span>
+                <span class="text-[11px] text-[#71717A]">cups</span>
+              </div>
+              <span id="kpi-aov-status" class="text-[10px] font-semibold text-[#71717A]">Target ₹75–₹80</span>
+            </div>
+            <div class="mt-2 relative">
+              <div class="w-full h-1.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden">
+                <div id="kpi-aov-bar" class="h-full bg-[#D4D4D8] rounded-full transition-all duration-300"
+                  style="width: 0%"></div>
+              </div>
+              <div class="absolute top-0 bottom-0 w-px bg-[#FAFAFA]/60" style="left: 93.75%" title="Target ₹75"></div>
+            </div>
+          </div>
+
+          <!-- KPI 3: Money Spent Today -->
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+            <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
+              <span>Money Spent Today</span>
+              <span id="kpi-lowstock-badge"
+                class="hidden px-1.5 py-0.5 rounded bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA] text-[10px] font-bold">Low
+                Stock</span>
+            </div>
+            <div id="kpi-total-spend" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0
+            </div>
+            <div class="flex items-center gap-1.5 mt-1.5 text-[10px] font-medium text-[#A1A1AA] truncate">
+              <span id="kpi-eshaan-paid" class="num text-[#E4E4E7]">Eshaan paid ₹0</span>
+              <span class="text-[#71717A]">•</span>
+              <span id="kpi-aakarsh-paid" class="num">Aakarsh paid ₹0</span>
+            </div>
+          </div>
+
+          <!-- KPI 4: Net Profit & Margin -->
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+            <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
+              <span>Net Profit & Margin</span>
+              <span id="kpi-margin-pill"
+                class="num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] border border-[#3F3F46] text-[#E4E4E7]">0.0%</span>
+            </div>
+            <div id="kpi-net-profit" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0
+            </div>
+            <div id="kpi-cofounder-preview" class="num text-[10px] font-medium text-[#A1A1AA] truncate mt-1.5">
+              Eshaan ₹0 • Aakarsh ₹0
+            </div>
           </div>
         </div>
 
-        <!-- MODE A: General / Ad-Hoc Purchase Form -->
-        <form id="form-exp-adhoc" onsubmit="submitAdhocExpense(event)" class="space-y-3">
-          <!-- One-Tap Quick Chips -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-medium text-[#71717A] mr-1">Quick Chips:</span>
-            <button type="button" onclick="applyAdhocChip('Glue', 'Supplies & Hardware', '1 pc')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Glue</button>
-            <button type="button" onclick="applyAdhocChip('Instant Coffee Packets', 'Ad-Hoc Ingredients', '10 packets')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Instant Coffee Packets</button>
-            <button type="button" onclick="applyAdhocChip('Napkins', 'Packaging', '1 pack')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Napkins</button>
-            <button type="button" onclick="applyAdhocChip('Garbage Bags', 'Supplies & Hardware', '1 roll')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Garbage Bags</button>
-            <button type="button" onclick="applyAdhocChip('Ice Bag', 'Ad-Hoc Ingredients', '1 kg bag')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Ice Bag</button>
-            <button type="button" onclick="applyAdhocChip('Straws', 'Packaging', '1 pack')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Straws</button>
-            <button type="button" onclick="applyAdhocChip('Cleaning Cloth', 'Supplies & Hardware', '1 pc')" class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Cleaning Cloth</button>
+        <!-- Row 3: Desktop 5-Tab Navigation Bar -->
+        <nav class="hidden lg:grid grid-cols-5 gap-2 mt-3 pt-2.5 border-t border-[#27272A]"
+          aria-label="Primary Navigation">
+          <button onclick="switchTab('pos')" data-tab="pos"
+            class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
+            POS
+          </button>
+          <button onclick="switchTab('menu')" data-tab="menu"
+            class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
+            Menu & Recipes
+          </button>
+          <button onclick="switchTab('inventory')" data-tab="inventory"
+            class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition relative flex items-center justify-center gap-1.5">
+            <span>Stock</span>
+            <span id="desk-low-dot" class="hidden w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
+          </button>
+          <button onclick="switchTab('expenses')" data-tab="expenses"
+            class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
+            Spend
+          </button>
+          <button onclick="switchTab('history')" data-tab="history"
+            class="tab-nav-btn tap-btn py-2 px-3 rounded-lg text-xs font-bold tracking-wide transition">
+            Split
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE CONTAINER                                              -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 space-y-5">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: POS (POINT OF SALE & MENU MIX)                               -->
+      <!-- =================================================================== -->
+      <section id="panel-pos" class="tab-panel space-y-4">
+
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[#FAFAFA]">Payment Destination</h2>
+              <p class="text-xs text-[#A1A1AA]">Tapping + logs revenue to the selected account and deducts exact recipe
+                stock</p>
+            </div>
+            <button id="undo-tap-btn" onclick="undoLastTap()" disabled
+              class="tap-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3F3F46] bg-[#1C1C1F] hover:bg-[#27272A] text-xs font-semibold text-[#E4E4E7] disabled:opacity-35">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7v6h6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Undo Last</span>
+            </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <!-- 3-Way Payment Destination Buttons: Eshaan UPI, Aakarsh UPI, Cash -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setPaymentMethod('eshaan_upi')" id="pay-opt-eshaan_upi"
+              class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
+              <span id="pay-lbl-eshaan_upi" class="text-xs sm:text-sm font-bold">Eshaan UPI</span>
+              <span id="pay-sub-eshaan_upi" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
+            </button>
+            <button onclick="setPaymentMethod('aakarsh_upi')" id="pay-opt-aakarsh_upi"
+              class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
+              <span id="pay-lbl-aakarsh_upi" class="text-xs sm:text-sm font-bold">Aakarsh UPI</span>
+              <span id="pay-sub-aakarsh_upi" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
+            </button>
+            <button onclick="setPaymentMethod('cash')" id="pay-opt-cash"
+              class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
+              <span class="text-xs sm:text-sm font-bold">Cash</span>
+              <span id="pay-sub-cash" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
+            </button>
+          </div>
+
+          <!-- Category Filter Pills + Quick Link -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#27272A]">
+            <div id="pos-category-pills" class="flex flex-wrap items-center gap-1.5"></div>
+            <button onclick="switchTab('menu')"
+              class="text-xs font-semibold text-[#D4D4D8] hover:text-[#FAFAFA] hover:underline">
+              Edit Menu & Recipes →
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive 2-Column Product Grid -->
+        <div id="pos-menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <!-- Live Menu Mix & Revenue Share Breakdown -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#FAFAFA]">Menu Mix & Revenue Share</h3>
+              <p class="text-xs text-[#A1A1AA]">Live unit sales, recipe ingredient cost, and gross profit contribution
+              </p>
+            </div>
+            <span id="pos-mix-summary-badge"
+              class="num text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">
+              0 sold • ₹0.00 recipe profit
+            </span>
+          </div>
+
+          <div id="pos-mix-bar"
+            class="w-full h-2.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden flex">
+            <div class="w-full h-full"></div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#27272A] text-[#A1A1AA] font-semibold">
+                  <th class="py-2 pr-2">Menu Item</th>
+                  <th class="py-2 px-2 text-right">Sold</th>
+                  <th class="py-2 px-2 text-right">Revenue</th>
+                  <th class="py-2 px-2 text-right">Share</th>
+                  <th class="py-2 px-2 text-right">Recipe Cost</th>
+                  <th class="py-2 pl-2 text-right">Gross Profit</th>
+                </tr>
+              </thead>
+              <tbody id="pos-mix-tbody" class="divide-y divide-[#27272A]">
+                <tr>
+                  <td colspan="6" class="py-4 text-center text-[#71717A]">No sales logged yet today.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: MENU & RECIPES EDITOR                                        -->
+      <!-- =================================================================== -->
+      <section id="panel-menu" class="tab-panel hidden space-y-4">
+
+        <!-- Add New Menu Item Form -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#FAFAFA]">Add New Menu Item</h2>
+            <p class="text-xs text-[#A1A1AA]">Add snacks (Butter Popcorn, Caramel Popcorn) or new drinks and configure
+              exact recipe ingredients</p>
+          </div>
+
+          <form onsubmit="createNewMenuItemInline(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
             <div class="sm:col-span-4">
               <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Item Name *</label>
-              <input type="text" id="adhoc-name" required placeholder="e.g., Glue / Instant Coffee Packets"
+              <input type="text" id="inline-menu-name" required placeholder="e.g., Caramel Popcorn"
                 class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Category</label>
-              <select id="adhoc-category" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA]">
-                <option value="Supplies & Hardware">Supplies & Hardware</option>
-                <option value="Ad-Hoc Ingredients">Ad-Hoc Ingredients</option>
-                <option value="Packaging">Packaging</option>
-                <option value="Transport & Misc">Transport & Misc</option>
-              </select>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Notes / Qty</label>
-              <input type="text" id="adhoc-note" placeholder="e.g., 2 pcs"
-                class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Amount Paid (₹) *</label>
-              <input type="number" id="adhoc-amount" required min="0.01" step="0.01" placeholder="30"
+              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Selling Price (₹) *</label>
+              <input type="number" id="inline-menu-price" required min="1" step="1" placeholder="30"
                 class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
             </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Category</label>
+              <select id="inline-menu-category"
+                class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-medium text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
+                <option value="Iced">Iced</option>
+                <option value="Hot">Hot</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Add-On">Add-On</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-3 py-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-[#E4E4E7]">
+                <input type="checkbox" id="inline-menu-featured" class="accent-[#D4D4D8]">
+                <span>Starred</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-[#E4E4E7]">
+                <input type="checkbox" id="inline-menu-active" checked class="accent-[#D4D4D8]">
+                <span>POS</span>
+              </label>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit"
+                class="tap-btn w-full py-2 px-3 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
+                Add Item
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search & Category Filter Toolbar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="menu-search-input" oninput="renderMenuEditorTab()" placeholder="Search menu items..."
+            class="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg bg-[#141416] border border-[#27272A] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
+          <select id="menu-cat-filter" onchange="renderMenuEditorTab()"
+            class="px-3 py-2 rounded-lg bg-[#141416] border border-[#27272A] text-xs sm:text-sm font-medium text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
+            <option value="All">All Categories</option>
+            <option value="Iced">Iced</option>
+            <option value="Hot">Hot</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Add-On">Add-On</option>
+          </select>
+        </div>
+
+        <!-- Menu Items List with Expandable Recipe Builder -->
+        <div id="menu-editor-list" class="space-y-3"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: STOCK (INVENTORY & UNIT COSTING)                             -->
+      <!-- =================================================================== -->
+      <section id="panel-inventory" class="tab-panel hidden space-y-4">
+
+        <!-- Add New Ingredient with Pack Price / Pack Size Live Unit-Cost Calculator -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#FAFAFA]">Add New Ingredient</h2>
+            <p class="text-xs text-[#A1A1AA]">Enter Pack Price (₹) ÷ Pack Size to auto-calculate exact Unit Cost (₹ per
+              ml, g, set, or cube)</p>
           </div>
 
-          <!-- Optional Toggle: Also Add to Tracked Inventory Stock -->
-          <div class="bg-[#1C1C1F] border border-[#3F3F46] rounded-xl p-3 space-y-2.5">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input type="checkbox" id="adhoc-track-inv-check" onchange="toggleAdhocTrackInv(this.checked)" class="accent-[#D4D4D8]">
-              <span class="text-xs font-semibold text-[#FAFAFA]">Also add to tracked inventory stock</span>
-            </label>
-
-            <div id="adhoc-track-inv-fields" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-[#27272A]">
-              <div class="sm:col-span-5">
-                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Target Stock Ingredient</label>
-                <select id="adhoc-inv-target" onchange="onAdhocInvTargetChange(this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs text-[#FAFAFA]"></select>
+          <form onsubmit="createNewIngredientInline(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Ingredient Name *</label>
+                <input type="text" id="ing-add-name" required placeholder="e.g., Kraft Popcorn Bags"
+                  class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
               </div>
-              <div id="adhoc-new-unit-wrap" class="sm:col-span-3">
-                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">New Unit</label>
-                <select id="adhoc-inv-unit" class="w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs text-[#FAFAFA]">
-                  <option value="pc">pc</option>
-                  <option value="packet">packet</option>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Unit *</label>
+                <select id="ing-add-unit"
+                  class="w-full px-2.5 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-medium text-[#FAFAFA]">
+                  <option value="ml">ml</option>
+                  <option value="g">g</option>
                   <option value="set">set</option>
                   <option value="cube">cube</option>
-                  <option value="g">g</option>
-                  <option value="ml">ml</option>
+                  <option value="pc">pc</option>
+                  <option value="packet">packet</option>
                   <option value="kg">kg</option>
                   <option value="L">L</option>
                 </select>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Qty Added</label>
-                <input type="number" id="adhoc-inv-qty" min="0.01" step="0.01" value="1"
-                  class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs font-bold text-[#FAFAFA]">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Pack Price (₹)</label>
+                <input type="number" id="ing-calc-price" min="0" step="0.01" placeholder="100"
+                  oninput="autoCalcInlineUnitCost()"
+                  class="num w-full px-2.5 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
               </div>
-              <div id="adhoc-new-low-wrap" class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Alert At</label>
-                <input type="number" id="adhoc-inv-low" min="0" step="1" value="5"
-                  class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs font-bold text-[#FAFAFA]">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Pack Size</label>
+                <input type="number" id="ing-calc-size" min="0.0001" step="0.01" placeholder="1500"
+                  oninput="autoCalcInlineUnitCost()"
+                  class="num w-full px-2.5 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Unit Cost (₹) *</label>
+                <input type="number" id="ing-add-unitcost" required min="0" step="0.0001" placeholder="0.0667"
+                  class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#A1A1AA] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
               </div>
             </div>
-          </div>
 
-          <div class="flex justify-end pt-1">
-            <button type="submit" class="tap-btn px-5 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
-              Log Purchase
-            </button>
-          </div>
-        </form>
-
-        <!-- MODE B: Inventory Stock Restock Form -->
-        <form id="form-exp-restock" onsubmit="submitRestockExpense(event)" class="hidden space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-6">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Select Ingredient *</label>
-              <select id="restock-ing-select" onchange="onRestockIngredientChange()" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-medium text-[#FAFAFA]"></select>
+            <div class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Opening Stock *</label>
+                <input type="number" id="ing-add-opening" required min="0" step="0.01" value="0"
+                  class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA]">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Low-Stock Alert At *</label>
+                <input type="number" id="ing-add-low" required min="0" step="0.01" value="20"
+                  class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA]">
+              </div>
+              <div class="col-span-2 sm:col-span-6 flex justify-end">
+                <button type="submit"
+                  class="tap-btn w-full sm:w-auto px-5 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
+                  Add Ingredient
+                </button>
+              </div>
             </div>
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Quantity Added (<span id="restock-unit-label">ml</span>) *</label>
-              <input type="number" id="restock-qty" required min="0.01" step="0.01" placeholder="1500" oninput="autoCalcRestockCost()"
-                class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Total Cost Paid (₹) *</label>
-              <input type="number" id="restock-amount" required min="0" step="0.01" placeholder="100"
-                class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#A1A1AA] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input type="checkbox" id="restock-update-unitcost" class="accent-[#D4D4D8]">
-              <span class="text-xs text-[#A1A1AA]">Update unit cost from this purchase (Total Paid ÷ Qty Added)</span>
-            </label>
-
-            <button type="submit" class="tap-btn px-5 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
-              Log Stock Restock
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Itemized Shift Expenses Table -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-bold text-[#FAFAFA]">Itemized Shift Expenses</h3>
-            <p class="text-xs text-[#A1A1AA]">Edit or delete any entry — stock-linked purchases adjust inventory automatically</p>
-          </div>
-          <span id="expense-ledger-count" class="num text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">0 items</span>
+          </form>
         </div>
 
-        <div id="expense-ledger-list" class="space-y-2"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 5: SPLIT (CO-FOUNDER SETTLEMENT & SHIFT HISTORY)                 -->
-    <!-- =================================================================== -->
-    <section id="panel-history" class="tab-panel hidden space-y-4">
-
-      <!-- Shift Work Arrangement Selector -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-bold text-[#FAFAFA]">Shift Work Arrangement</h2>
-          <p class="text-xs text-[#A1A1AA]">Out-of-pocket expenses are reimbursed 100% first • Remaining Net Profit splits by shift attendance</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <button onclick="setShiftMode('both')" data-splitmode="both" class="split-mode-card tap-btn p-3 rounded-xl border text-left transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider">Both Worked</span>
-              <span class="num text-xs font-bold px-2 py-0.5 rounded bg-[#27272A] text-[#E4E4E7]">50/50</span>
-            </div>
-            <div class="text-xs opacity-80 mt-1">50% Eshaan / 50% Aakarsh</div>
-          </button>
-
-          <button onclick="setShiftMode('eshaan_alone')" data-splitmode="eshaan_alone" class="split-mode-card tap-btn p-3 rounded-xl border text-left transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider">Eshaan Worked Alone</span>
-              <span class="num text-xs font-bold px-2 py-0.5 rounded bg-[#27272A] text-[#E4E4E7]">70/30</span>
-            </div>
-            <div class="text-xs opacity-80 mt-1">70% Eshaan / 30% Aakarsh</div>
-          </button>
-
-          <button onclick="setShiftMode('aakarsh_alone')" data-splitmode="aakarsh_alone" class="split-mode-card tap-btn p-3 rounded-xl border text-left transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider">Aakarsh Worked Alone</span>
-              <span class="num text-xs font-bold px-2 py-0.5 rounded bg-[#27272A] text-[#E4E4E7]">30/70</span>
-            </div>
-            <div class="text-xs opacity-80 mt-1">30% Eshaan / 70% Aakarsh</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Prominent Settlement Verdict Box -->
-      <div class="bg-[#1C1C1F] border border-[#A1A1AA] rounded-2xl p-4 sm:p-5 space-y-1.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#A1A1AA]">Settlement Verdict</span>
-          <span id="split-rule-badge" class="num text-xs font-bold px-2 py-0.5 rounded bg-[#141416] border border-[#3F3F46] text-[#FAFAFA]">50/50</span>
-        </div>
-        <div id="split-hero-headline" class="num text-xl sm:text-2xl font-extrabold text-[#FAFAFA]">
-          All Settled — ₹0.00 transfer needed
-        </div>
-        <p id="split-hero-detail" class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Collections held by Eshaan and Aakarsh match their expense reimbursements and profit entitlements.
-        </p>
-      </div>
-
-      <!-- Automated 6-Step Settlement Ledger -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] pb-2.5">
-          <h3 class="text-sm font-bold text-[#FAFAFA]">Automated Settlement Ledger</h3>
-          <!-- Configurable Cash Holder Toggle -->
-          <div class="flex items-center gap-2 text-xs">
-            <span class="text-[#A1A1AA] font-medium">Physical Cash Held By:</span>
-            <div class="inline-flex rounded-lg bg-[#1C1C1F] p-0.5 border border-[#3F3F46]">
-              <button type="button" onclick="setCashHolder('Eshaan')" id="cashholder-Eshaan" class="tap-btn px-2.5 py-1 rounded-md text-xs font-bold">Eshaan</button>
-              <button type="button" onclick="setCashHolder('Aakarsh')" id="cashholder-Aakarsh" class="tap-btn px-2.5 py-1 rounded-md text-xs font-bold">Aakarsh</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="space-y-3">
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
-              <div class="flex justify-between font-bold text-sm text-[#FAFAFA]">
-                <span>1. Total Sales</span>
-                <span id="ledger-total-sales" class="num">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span>Eshaan UPI + Aakarsh UPI + Cash</span>
-                <span id="ledger-sales-split-sub" class="num text-[11px] text-[#E4E4E7]">₹0 + ₹0 + ₹0</span>
-              </div>
-            </div>
-
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
-              <div class="flex justify-between font-bold text-sm text-[#E4E4E7]">
-                <span>2. Less Total Shift Expenses</span>
-                <span id="ledger-total-exp" class="num">− ₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span>Paid by Eshaan (Reimbursed 100%)</span>
-                <span id="ledger-exp-eshaan" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span>Paid by Aakarsh (Reimbursed 100%)</span>
-                <span id="ledger-exp-aakarsh" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
-              </div>
-            </div>
-
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
-              <div class="font-bold text-sm text-[#FAFAFA]">5. Money Currently Held</div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span id="ledger-held-eshaan-lbl">Eshaan Holds (Eshaan UPI + Cash)</span>
-                <span id="ledger-held-eshaan" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span id="ledger-held-aakarsh-lbl">Aakarsh Holds (Aakarsh UPI)</span>
-                <span id="ledger-held-aakarsh" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
-              </div>
+        <!-- Editable Stock Register Table -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[#27272A] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#FAFAFA]">Live Ingredient Stock Register</h3>
+              <p class="text-xs text-[#A1A1AA]">Edit Unit Cost or Opening Stock inline • Enter physical end-of-night
+                count in Actual Left</p>
             </div>
           </div>
 
-          <div class="space-y-3">
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
-              <div class="flex justify-between font-bold text-sm text-[#FAFAFA]">
-                <span>3. Net Profit Split</span>
-                <span id="ledger-net-profit" class="num">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span id="ledger-eshaan-pct-lbl">Eshaan's Profit Share (50%)</span>
-                <span id="ledger-profit-eshaan" class="num font-bold text-[#FAFAFA]">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span id="ledger-aakarsh-pct-lbl">Aakarsh's Profit Share (50%)</span>
-                <span id="ledger-profit-aakarsh" class="num font-bold text-[#FAFAFA]">₹0.00</span>
-              </div>
-            </div>
-
-            <div class="bg-[#1C1C1F] border border-[#3F3F46] rounded-xl p-3 space-y-1.5">
-              <div class="font-bold text-sm text-[#FAFAFA]">4. Total Entitlement (Expenses + Profit)</div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span>Eshaan (<span id="ledger-ent-eshaan-sub" class="num text-[11px]">₹0 + ₹0</span>)</span>
-                <span id="ledger-ent-eshaan" class="num font-bold text-[#E4E4E7]">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-[#A1A1AA]">
-                <span>Aakarsh (<span id="ledger-ent-aakarsh-sub" class="num text-[11px]">₹0 + ₹0</span>)</span>
-                <span id="ledger-ent-aakarsh" class="num font-bold text-[#E4E4E7]">₹0.00</span>
-              </div>
-            </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#1C1C1F] border-b border-[#27272A] text-[#A1A1AA] font-semibold whitespace-nowrap">
+                  <th class="py-3 px-3">Ingredient Name</th>
+                  <th class="py-3 px-2 text-right">Unit Cost</th>
+                  <th class="py-3 px-2 text-right">Opening Stock</th>
+                  <th class="py-3 px-2 text-right">Restocked</th>
+                  <th class="py-3 px-2 text-right">Used Today</th>
+                  <th class="py-3 px-2 text-right">System Left</th>
+                  <th class="py-3 px-2 text-right">Actual Left</th>
+                  <th class="py-3 px-2 text-right">Variance</th>
+                  <th class="py-3 px-2 text-center">Status</th>
+                  <th class="py-3 px-3 text-right">Del</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-master-tbody" class="divide-y divide-[#27272A]"></tbody>
+            </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Close & Save Shift, Cumulative Business Performance & Saved History -->
-      <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-[#FAFAFA]">Close Shift, Exports & Cumulative Performance</h3>
-            <p class="text-xs text-[#A1A1AA]">Archive shift with stock carryover, copy WhatsApp summary, or export CSV</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs text-[#A1A1AA]">Location:</span>
-            <input type="text" id="shift-location-input" value="Indiranagar" oninput="updateShiftLocation(this.value)"
-              class="px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA] w-32 focus:outline-none focus:border-[#D4D4D8]">
-          </div>
-        </div>
+      <!-- =================================================================== -->
+      <!-- TAB 4: SPEND (DAILY EXPENSES & STOCK RESTOCKS)                      -->
+      <!-- =================================================================== -->
+      <section id="panel-expenses" class="tab-panel hidden space-y-4">
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <button onclick="openActionModal('saveShift')" class="tap-btn py-2.5 px-4 rounded-xl bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
-            Close & Save Shift
-          </button>
-          <button onclick="copyWhatsAppSummary()" class="tap-btn py-2.5 px-4 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-[#E4E4E7] text-xs sm:text-sm font-bold">
-            Copy WhatsApp Shift Summary
-          </button>
-          <button onclick="exportShiftsCSV()" class="tap-btn py-2.5 px-4 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-[#FAFAFA] text-xs sm:text-sm font-bold">
-            Export CSV
-          </button>
-        </div>
-
-        <!-- Cumulative Business Performance Card -->
-        <div class="pt-3 border-t border-[#27272A] space-y-3">
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Cumulative Business Performance</span>
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#1C1C1F] px-3 py-1.5 rounded-lg border border-[#3F3F46]">
-              <input type="checkbox" id="baseline-40d-toggle" onchange="renderHistoryTab()" class="accent-[#D4D4D8]">
-              <span class="text-[11px] font-medium text-[#E4E4E7]">Include Prior 40-Day Cubbon Park Baseline (800 cups, ₹50,000 sales, ₹20,000 spend, ₹30,000 profit)</span>
-            </label>
+            <div>
+              <h2 class="text-sm font-bold text-[#FAFAFA]">Log Daily Spend & Purchases</h2>
+              <p class="text-xs text-[#A1A1AA]">Record general stall supplies or restock tracked ingredients</p>
+            </div>
+
+            <!-- Dual-Mode Switcher -->
+            <div class="inline-flex rounded-lg bg-[#1C1C1F] p-1 border border-[#3F3F46]">
+              <button onclick="setExpenseMode('adhoc')" id="exp-mode-adhoc"
+                class="tap-btn px-3 py-1.5 rounded-md text-xs font-bold transition">
+                General / Ad-Hoc Purchase
+              </button>
+              <button onclick="setExpenseMode('restock')" id="exp-mode-restock"
+                class="tap-btn px-3 py-1.5 rounded-md text-xs font-bold transition">
+                Inventory Stock Restock
+              </button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
-              <div class="text-[10px] font-medium text-[#A1A1AA]">Operating Days</div>
-              <div id="cum-shifts" class="num text-base font-bold text-[#FAFAFA] mt-0.5">0</div>
-            </div>
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
-              <div class="text-[10px] font-medium text-[#A1A1AA]">Cups Sold</div>
-              <div id="cum-cups" class="num text-base font-bold text-[#FAFAFA] mt-0.5">0</div>
-            </div>
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
-              <div class="text-[10px] font-medium text-[#A1A1AA]">Avg Cup Price</div>
-              <div id="cum-aov" class="num text-base font-bold text-[#E4E4E7] mt-0.5">₹0.0</div>
-            </div>
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
-              <div class="text-[10px] font-medium text-[#A1A1AA]">Total Sales</div>
-              <div id="cum-sales" class="num text-base font-bold text-[#FAFAFA] mt-0.5">₹0</div>
-            </div>
-            <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
-              <div class="text-[10px] font-medium text-[#A1A1AA]">Total Spend</div>
-              <div id="cum-spend" class="num text-base font-bold text-[#FAFAFA] mt-0.5">₹0</div>
-            </div>
-            <div class="bg-[#1C1C1F] border border-[#A1A1AA] rounded-xl p-2.5">
-              <div class="text-[10px] font-medium text-[#D4D4D8]">Net Profit</div>
-              <div id="cum-profit" class="num text-base font-bold text-[#FAFAFA] mt-0.5">₹0</div>
+          <!-- Co-Founder 'Paid By' Selector -->
+          <div class="flex items-center gap-2.5 bg-[#1C1C1F] border border-[#27272A] rounded-xl px-3 py-2">
+            <span class="text-xs font-semibold text-[#A1A1AA]">Paid By:</span>
+            <div class="inline-flex rounded-lg bg-[#141416] p-0.5 border border-[#3F3F46]">
+              <button type="button" onclick="setFormPaidBy('Eshaan')" id="paidby-btn-Eshaan"
+                class="paidby-toggle-btn tap-btn px-4 py-1 rounded-md text-xs font-bold"
+                data-paid="Eshaan">Eshaan</button>
+              <button type="button" onclick="setFormPaidBy('Aakarsh')" id="paidby-btn-Aakarsh"
+                class="paidby-toggle-btn tap-btn px-4 py-1 rounded-md text-xs font-bold"
+                data-paid="Aakarsh">Aakarsh</button>
             </div>
           </div>
+
+          <!-- MODE A: General / Ad-Hoc Purchase Form -->
+          <form id="form-exp-adhoc" onsubmit="submitAdhocExpense(event)" class="space-y-3">
+            <!-- One-Tap Quick Chips -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-medium text-[#71717A] mr-1">Quick Chips:</span>
+              <button type="button" onclick="applyAdhocChip('Glue', 'Supplies & Hardware', '1 pc')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Glue</button>
+              <button type="button"
+                onclick="applyAdhocChip('Instant Coffee Packets', 'Ad-Hoc Ingredients', '10 packets')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Instant
+                Coffee Packets</button>
+              <button type="button" onclick="applyAdhocChip('Napkins', 'Packaging', '1 pack')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Napkins</button>
+              <button type="button" onclick="applyAdhocChip('Garbage Bags', 'Supplies & Hardware', '1 roll')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Garbage
+                Bags</button>
+              <button type="button" onclick="applyAdhocChip('Ice Bag', 'Ad-Hoc Ingredients', '1 kg bag')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Ice
+                Bag</button>
+              <button type="button" onclick="applyAdhocChip('Straws', 'Packaging', '1 pack')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Straws</button>
+              <button type="button" onclick="applyAdhocChip('Cleaning Cloth', 'Supplies & Hardware', '1 pc')"
+                class="tap-btn px-2.5 py-1 rounded-md bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-medium text-[#E4E4E7]">Cleaning
+                Cloth</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Item Name *</label>
+                <input type="text" id="adhoc-name" required placeholder="e.g., Glue / Instant Coffee Packets"
+                  class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Category</label>
+                <select id="adhoc-category"
+                  class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA]">
+                  <option value="Supplies & Hardware">Supplies & Hardware</option>
+                  <option value="Ad-Hoc Ingredients">Ad-Hoc Ingredients</option>
+                  <option value="Packaging">Packaging</option>
+                  <option value="Transport & Misc">Transport & Misc</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Notes / Qty</label>
+                <input type="text" id="adhoc-note" placeholder="e.g., 2 pcs"
+                  class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Amount Paid (₹) *</label>
+                <input type="number" id="adhoc-amount" required min="0.01" step="0.01" placeholder="30"
+                  class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
+              </div>
+            </div>
+
+            <!-- Optional Toggle: Also Add to Tracked Inventory Stock -->
+            <div class="bg-[#1C1C1F] border border-[#3F3F46] rounded-xl p-3 space-y-2.5">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="adhoc-track-inv-check" onchange="toggleAdhocTrackInv(this.checked)"
+                  class="accent-[#D4D4D8]">
+                <span class="text-xs font-semibold text-[#FAFAFA]">Also add to tracked inventory stock</span>
+              </label>
+
+              <div id="adhoc-track-inv-fields"
+                class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-[#27272A]">
+                <div class="sm:col-span-5">
+                  <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Target Stock Ingredient</label>
+                  <select id="adhoc-inv-target" onchange="onAdhocInvTargetChange(this.value)"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs text-[#FAFAFA]"></select>
+                </div>
+                <div id="adhoc-new-unit-wrap" class="sm:col-span-3">
+                  <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">New Unit</label>
+                  <select id="adhoc-inv-unit"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs text-[#FAFAFA]">
+                    <option value="pc">pc</option>
+                    <option value="packet">packet</option>
+                    <option value="set">set</option>
+                    <option value="cube">cube</option>
+                    <option value="g">g</option>
+                    <option value="ml">ml</option>
+                    <option value="kg">kg</option>
+                    <option value="L">L</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Qty Added</label>
+                  <input type="number" id="adhoc-inv-qty" min="0.01" step="0.01" value="1"
+                    class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs font-bold text-[#FAFAFA]">
+                </div>
+                <div id="adhoc-new-low-wrap" class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Alert At</label>
+                  <input type="number" id="adhoc-inv-low" min="0" step="1" value="5"
+                    class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs font-bold text-[#FAFAFA]">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button type="submit"
+                class="tap-btn px-5 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
+                Log Purchase
+              </button>
+            </div>
+          </form>
+
+          <!-- MODE B: Inventory Stock Restock Form -->
+          <form id="form-exp-restock" onsubmit="submitRestockExpense(event)" class="hidden space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Select Ingredient *</label>
+                <select id="restock-ing-select" onchange="onRestockIngredientChange()"
+                  class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-medium text-[#FAFAFA]"></select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Quantity Added (<span
+                    id="restock-unit-label">ml</span>) *</label>
+                <input type="number" id="restock-qty" required min="0.01" step="0.01" placeholder="1500"
+                  oninput="autoCalcRestockCost()"
+                  class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-[#A1A1AA] mb-1">Total Cost Paid (₹) *</label>
+                <input type="number" id="restock-amount" required min="0" step="0.01" placeholder="100"
+                  class="num w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#A1A1AA] text-xs sm:text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="restock-update-unitcost" class="accent-[#D4D4D8]">
+                <span class="text-xs text-[#A1A1AA]">Update unit cost from this purchase (Total Paid ÷ Qty Added)</span>
+              </label>
+
+              <button type="submit"
+                class="tap-btn px-5 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
+                Log Stock Restock
+              </button>
+            </div>
+          </form>
         </div>
 
-        <!-- Saved Shift History Log -->
-        <div class="pt-3 border-t border-[#27272A] space-y-2">
+        <!-- Itemized Shift Expenses Table -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Saved Shift History</h4>
-            <span id="saved-shift-count" class="num text-xs font-medium text-[#71717A]">0 shifts</span>
+            <div>
+              <h3 class="text-sm font-bold text-[#FAFAFA]">Itemized Shift Expenses</h3>
+              <p class="text-xs text-[#A1A1AA]">Edit or delete any entry — stock-linked purchases adjust inventory
+                automatically</p>
+            </div>
+            <span id="expense-ledger-count"
+              class="num text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">0
+              items</span>
           </div>
-          <div id="saved-shifts-table-wrap" class="overflow-x-auto"></div>
+
+          <div id="expense-ledger-list" class="space-y-2"></div>
         </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 5: SPLIT (CO-FOUNDER SETTLEMENT & SHIFT HISTORY)                 -->
+      <!-- =================================================================== -->
+      <section id="panel-history" class="tab-panel hidden space-y-4">
+
+        <!-- Shift Work Arrangement Selector -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#FAFAFA]">Shift Work Arrangement</h2>
+            <p class="text-xs text-[#A1A1AA]">Out-of-pocket expenses are reimbursed 100% first • Remaining Net Profit
+              splits by shift attendance</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="setShiftMode('both')" data-splitmode="both"
+              class="split-mode-card tap-btn p-3 rounded-xl border text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider">Both Worked</span>
+                <span class="num text-xs font-bold px-2 py-0.5 rounded bg-[#27272A] text-[#E4E4E7]">50/50</span>
+              </div>
+              <div class="text-xs opacity-80 mt-1">50% Eshaan / 50% Aakarsh</div>
+            </button>
+
+            <button onclick="setShiftMode('eshaan_alone')" data-splitmode="eshaan_alone"
+              class="split-mode-card tap-btn p-3 rounded-xl border text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider">Eshaan Worked Alone</span>
+                <span class="num text-xs font-bold px-2 py-0.5 rounded bg-[#27272A] text-[#E4E4E7]">70/30</span>
+              </div>
+              <div class="text-xs opacity-80 mt-1">70% Eshaan / 30% Aakarsh</div>
+            </button>
+
+            <button onclick="setShiftMode('aakarsh_alone')" data-splitmode="aakarsh_alone"
+              class="split-mode-card tap-btn p-3 rounded-xl border text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider">Aakarsh Worked Alone</span>
+                <span class="num text-xs font-bold px-2 py-0.5 rounded bg-[#27272A] text-[#E4E4E7]">30/70</span>
+              </div>
+              <div class="text-xs opacity-80 mt-1">30% Eshaan / 70% Aakarsh</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prominent Settlement Verdict Box -->
+        <div class="bg-[#1C1C1F] border border-[#A1A1AA] rounded-2xl p-4 sm:p-5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#A1A1AA]">Settlement Verdict</span>
+            <span id="split-rule-badge"
+              class="num text-xs font-bold px-2 py-0.5 rounded bg-[#141416] border border-[#3F3F46] text-[#FAFAFA]">50/50</span>
+          </div>
+          <div id="split-hero-headline" class="num text-xl sm:text-2xl font-extrabold text-[#FAFAFA]">
+            All Settled — ₹0.00 transfer needed
+          </div>
+          <p id="split-hero-detail" class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+            Collections held by Eshaan and Aakarsh match their expense reimbursements and profit entitlements.
+          </p>
+        </div>
+
+        <!-- Automated 6-Step Settlement Ledger -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] pb-2.5">
+            <h3 class="text-sm font-bold text-[#FAFAFA]">Automated Settlement Ledger</h3>
+            <!-- Configurable Cash Holder Toggle -->
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-[#A1A1AA] font-medium">Physical Cash Held By:</span>
+              <div class="inline-flex rounded-lg bg-[#1C1C1F] p-0.5 border border-[#3F3F46]">
+                <button type="button" onclick="setCashHolder('Eshaan')" id="cashholder-Eshaan"
+                  class="tap-btn px-2.5 py-1 rounded-md text-xs font-bold">Eshaan</button>
+                <button type="button" onclick="setCashHolder('Aakarsh')" id="cashholder-Aakarsh"
+                  class="tap-btn px-2.5 py-1 rounded-md text-xs font-bold">Aakarsh</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="space-y-3">
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
+                <div class="flex justify-between font-bold text-sm text-[#FAFAFA]">
+                  <span>1. Total Sales</span>
+                  <span id="ledger-total-sales" class="num">₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span>Eshaan UPI + Aakarsh UPI + Cash</span>
+                  <span id="ledger-sales-split-sub" class="num text-[11px] text-[#E4E4E7]">₹0 + ₹0 + ₹0</span>
+                </div>
+              </div>
+
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
+                <div class="flex justify-between font-bold text-sm text-[#E4E4E7]">
+                  <span>2. Less Total Shift Expenses</span>
+                  <span id="ledger-total-exp" class="num">− ₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span>Paid by Eshaan (Reimbursed 100%)</span>
+                  <span id="ledger-exp-eshaan" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span>Paid by Aakarsh (Reimbursed 100%)</span>
+                  <span id="ledger-exp-aakarsh" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
+                </div>
+              </div>
+
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-sm text-[#FAFAFA]">5. Money Currently Held</div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span id="ledger-held-eshaan-lbl">Eshaan Holds (Eshaan UPI + Cash)</span>
+                  <span id="ledger-held-eshaan" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span id="ledger-held-aakarsh-lbl">Aakarsh Holds (Aakarsh UPI)</span>
+                  <span id="ledger-held-aakarsh" class="num font-semibold text-[#FAFAFA]">₹0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-3 space-y-1.5">
+                <div class="flex justify-between font-bold text-sm text-[#FAFAFA]">
+                  <span>3. Net Profit Split</span>
+                  <span id="ledger-net-profit" class="num">₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span id="ledger-eshaan-pct-lbl">Eshaan's Profit Share (50%)</span>
+                  <span id="ledger-profit-eshaan" class="num font-bold text-[#FAFAFA]">₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span id="ledger-aakarsh-pct-lbl">Aakarsh's Profit Share (50%)</span>
+                  <span id="ledger-profit-aakarsh" class="num font-bold text-[#FAFAFA]">₹0.00</span>
+                </div>
+              </div>
+
+              <div class="bg-[#1C1C1F] border border-[#3F3F46] rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-sm text-[#FAFAFA]">4. Total Entitlement (Expenses + Profit)</div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span>Eshaan (<span id="ledger-ent-eshaan-sub" class="num text-[11px]">₹0 + ₹0</span>)</span>
+                  <span id="ledger-ent-eshaan" class="num font-bold text-[#E4E4E7]">₹0.00</span>
+                </div>
+                <div class="flex justify-between text-[#A1A1AA]">
+                  <span>Aakarsh (<span id="ledger-ent-aakarsh-sub" class="num text-[11px]">₹0 + ₹0</span>)</span>
+                  <span id="ledger-ent-aakarsh" class="num font-bold text-[#E4E4E7]">₹0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Close & Save Shift, Cumulative Business Performance & Saved History -->
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#FAFAFA]">Close Shift, Exports & Cumulative Performance</h3>
+              <p class="text-xs text-[#A1A1AA]">Archive shift with stock carryover, copy WhatsApp summary, or export CSV
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-[#A1A1AA]">Location:</span>
+              <input type="text" id="shift-location-input" value="Indiranagar" oninput="updateShiftLocation(this.value)"
+                class="px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA] w-32 focus:outline-none focus:border-[#D4D4D8]">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="openActionModal('saveShift')"
+              class="tap-btn py-2.5 px-4 rounded-xl bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-bold">
+              Close & Save Shift
+            </button>
+            <button onclick="copyWhatsAppSummary()"
+              class="tap-btn py-2.5 px-4 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-[#E4E4E7] text-xs sm:text-sm font-bold">
+              Copy WhatsApp Shift Summary
+            </button>
+            <button onclick="exportShiftsCSV()"
+              class="tap-btn py-2.5 px-4 rounded-xl bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-[#FAFAFA] text-xs sm:text-sm font-bold">
+              Export CSV
+            </button>
+          </div>
+
+          <!-- Cumulative Business Performance Card -->
+          <div class="pt-3 border-t border-[#27272A] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Cumulative Business
+                Performance</span>
+              <label
+                class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#1C1C1F] px-3 py-1.5 rounded-lg border border-[#3F3F46]">
+                <input type="checkbox" id="baseline-40d-toggle" onchange="renderHistoryTab()" class="accent-[#D4D4D8]">
+                <span class="text-[11px] font-medium text-[#E4E4E7]">Include Prior 40-Day Cubbon Park Baseline (800
+                  cups, ₹50,000 sales, ₹20,000 spend, ₹30,000 profit)</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
+                <div class="text-[10px] font-medium text-[#A1A1AA]">Operating Days</div>
+                <div id="cum-shifts" class="num text-base font-bold text-[#FAFAFA] mt-0.5">0</div>
+              </div>
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
+                <div class="text-[10px] font-medium text-[#A1A1AA]">Cups Sold</div>
+                <div id="cum-cups" class="num text-base font-bold text-[#FAFAFA] mt-0.5">0</div>
+              </div>
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
+                <div class="text-[10px] font-medium text-[#A1A1AA]">Avg Cup Price</div>
+                <div id="cum-aov" class="num text-base font-bold text-[#E4E4E7] mt-0.5">₹0.0</div>
+              </div>
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
+                <div class="text-[10px] font-medium text-[#A1A1AA]">Total Sales</div>
+                <div id="cum-sales" class="num text-base font-bold text-[#FAFAFA] mt-0.5">₹0</div>
+              </div>
+              <div class="bg-[#1C1C1F] border border-[#27272A] rounded-xl p-2.5">
+                <div class="text-[10px] font-medium text-[#A1A1AA]">Total Spend</div>
+                <div id="cum-spend" class="num text-base font-bold text-[#FAFAFA] mt-0.5">₹0</div>
+              </div>
+              <div class="bg-[#1C1C1F] border border-[#A1A1AA] rounded-xl p-2.5">
+                <div class="text-[10px] font-medium text-[#D4D4D8]">Net Profit</div>
+                <div id="cum-profit" class="num text-base font-bold text-[#FAFAFA] mt-0.5">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved Shift History Log -->
+          <div class="pt-3 border-t border-[#27272A] space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Saved Shift History</h4>
+              <span id="saved-shift-count" class="num text-xs font-medium text-[#71717A]">0 shifts</span>
+            </div>
+            <div id="saved-shifts-table-wrap" class="overflow-x-auto"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MOBILE BOTTOM 5-TAB NAVIGATION BAR                                    -->
+    <!-- ===================================================================== -->
+    <nav
+      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#09090B]/95 backdrop-blur-md border-t border-[#27272A] px-2 py-2"
+      aria-label="Mobile Navigation">
+      <div class="grid grid-cols-5 gap-1">
+        <button onclick="switchTab('pos')" data-tab="pos"
+          class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
+          POS
+        </button>
+        <button onclick="switchTab('menu')" data-tab="menu"
+          class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
+          Menu
+        </button>
+        <button onclick="switchTab('inventory')" data-tab="inventory"
+          class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold relative">
+          <span>Stock</span>
+          <span id="mob-low-dot" class="hidden absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
+        </button>
+        <button onclick="switchTab('expenses')" data-tab="expenses"
+          class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
+          Spend
+        </button>
+        <button onclick="switchTab('history')" data-tab="history"
+          class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
+          Split
+        </button>
       </div>
-    </section>
-
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- MOBILE BOTTOM 5-TAB NAVIGATION BAR                                    -->
-  <!-- ===================================================================== -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#09090B]/95 backdrop-blur-md border-t border-[#27272A] px-2 py-2" aria-label="Mobile Navigation">
-    <div class="grid grid-cols-5 gap-1">
-      <button onclick="switchTab('pos')" data-tab="pos" class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
-        POS
-      </button>
-      <button onclick="switchTab('menu')" data-tab="menu" class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
-        Menu
-      </button>
-      <button onclick="switchTab('inventory')" data-tab="inventory" class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold relative">
-        <span>Stock</span>
-        <span id="mob-low-dot" class="hidden absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
-      </button>
-      <button onclick="switchTab('expenses')" data-tab="expenses" class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
-        Spend
-      </button>
-      <button onclick="switchTab('history')" data-tab="history" class="tab-nav-btn tap-btn py-2 px-1 rounded-lg text-[11px] font-bold">
-        Split
-      </button>
-    </div>
-  </nav>
+    </nav>
   </div><!-- /#app-shell -->
 
   <!-- ===================================================================== -->
   <!-- MODAL 1: SETTINGS (ESHAAN & AAKARSH PINS, FIREBASE URL, DEMO, JSON)   -->
   <!-- ===================================================================== -->
-  <div id="modal-settings" class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#141416] border border-[#27272A] rounded-2xl max-w-lg w-full p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+  <div id="modal-settings"
+    class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      class="bg-[#141416] border border-[#27272A] rounded-2xl max-w-lg w-full p-5 space-y-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-[#27272A] pb-3">
         <div>
           <h3 class="text-base font-bold text-[#FAFAFA]">Settings & Two-Phone Sync</h3>
-          <p class="text-xs text-[#A1A1AA]">Edit Eshaan's & Aakarsh's PINs, configure Firebase sync, load demo shift, or export JSON</p>
+          <p class="text-xs text-[#A1A1AA]">Edit Eshaan's & Aakarsh's PINs, configure Firebase sync, load demo shift, or
+            export JSON</p>
         </div>
         <button onclick="closeModal('modal-settings')" class="tap-btn p-1 text-[#71717A] hover:text-[#FAFAFA]">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
           </svg>
         </button>
       </div>
@@ -1183,7 +1362,8 @@
             </div>
             <div>
               <label class="block text-[10px] text-[#A1A1AA] mb-0.5">New 4-Digit PIN (Optional)</label>
-              <input type="password" id="set-p1-pin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="•••• (keep current)" autocomplete="new-password"
+              <input type="password" id="set-p1-pin" maxlength="4" pattern="\d{4}" inputmode="numeric"
+                placeholder="•••• (keep current)" autocomplete="new-password"
                 class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs font-bold text-[#FAFAFA] placeholder-[#71717A]">
             </div>
           </div>
@@ -1197,7 +1377,8 @@
             </div>
             <div>
               <label class="block text-[10px] text-[#A1A1AA] mb-0.5">New 4-Digit PIN (Optional)</label>
-              <input type="password" id="set-p2-pin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="•••• (keep current)" autocomplete="new-password"
+              <input type="password" id="set-p2-pin" maxlength="4" pattern="\d{4}" inputmode="numeric"
+                placeholder="•••• (keep current)" autocomplete="new-password"
                 class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs font-bold text-[#FAFAFA] placeholder-[#71717A]">
             </div>
           </div>
@@ -1206,16 +1387,20 @@
         <!-- Hidden Server-Side Cloud Backup (Never Exposed to Browsers) -->
         <div class="bg-[#1C1C1F] border border-[#3F3F46] rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-[11px] font-bold uppercase tracking-wider text-[#D4D4D8]">Cloud Backup API (Hidden on Server)</label>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#D4D4D8]">Cloud Backup API (Hidden on
+              Server)</label>
             <span id="settings-sync-badge" class="text-[10px] font-semibold text-[#A1A1AA]">Live Server Sync</span>
           </div>
-          <input type="password" id="set-firebase-url" placeholder="Enter new https://... RTDB URL to update (hidden)" autocomplete="off"
+          <input type="password" id="set-firebase-url" placeholder="Enter new https://... RTDB URL to update (hidden)"
+            autocomplete="off"
             class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
-          <input type="password" id="set-firebase-secret" placeholder="Optional DB Auth Secret / Token (hidden)" autocomplete="off"
+          <input type="password" id="set-firebase-secret" placeholder="Optional DB Auth Secret / Token (hidden)"
+            autocomplete="off"
             class="num w-full px-2.5 py-1.5 rounded-lg bg-[#141416] border border-[#3F3F46] text-xs text-[#FAFAFA] placeholder-[#71717A] focus:outline-none focus:border-[#D4D4D8]">
           <div class="flex items-center justify-between gap-2">
             <p class="text-[10px] text-[#71717A]">
-              Two-phone sync already runs live through your server. Cloud API URLs &amp; secrets stay strictly server-side and are never sent back to browsers.
+              Two-phone sync already runs live through your server. Cloud API URLs &amp; secrets stay strictly
+              server-side and are never sent back to browsers.
             </p>
             <button type="button" onclick="clearHiddenCloudConfig()"
               class="shrink-0 px-2 py-1 rounded bg-[#141416] hover:bg-[#27272A] border border-[#3F3F46] text-[10px] font-semibold text-[#A1A1AA] hover:text-[#FAFAFA]">
@@ -1225,7 +1410,8 @@
         </div>
 
         <div class="flex justify-end">
-          <button type="submit" class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-bold">
+          <button type="submit"
+            class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-bold">
             Save Settings
           </button>
         </div>
@@ -1235,10 +1421,12 @@
       <div class="pt-3 border-t border-[#27272A] space-y-2">
         <div class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Shift Utilities</div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="closeModal('modal-settings'); openActionModal('demo');" class="tap-btn py-2 px-3 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA]">
+          <button onclick="closeModal('modal-settings'); openActionModal('demo');"
+            class="tap-btn py-2 px-3 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA]">
             Load Demo Shift
           </button>
-          <button onclick="closeModal('modal-settings'); openActionModal('newShift');" class="tap-btn py-2 px-3 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#A1A1AA]">
+          <button onclick="closeModal('modal-settings'); openActionModal('newShift');"
+            class="tap-btn py-2 px-3 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#A1A1AA]">
             Reset Shift Data
           </button>
         </div>
@@ -1248,13 +1436,16 @@
       <div class="pt-3 border-t border-[#27272A] space-y-2.5">
         <div class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">JSON Backup & Restore</div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="downloadBackupJSON()" class="tap-btn px-3 py-1.5 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA]">
+          <button onclick="downloadBackupJSON()"
+            class="tap-btn px-3 py-1.5 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA]">
             Export .JSON
           </button>
-          <button onclick="copyBackupJSON()" class="tap-btn px-3 py-1.5 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA]">
+          <button onclick="copyBackupJSON()"
+            class="tap-btn px-3 py-1.5 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#FAFAFA]">
             Copy JSON
           </button>
-          <label class="tap-btn cursor-pointer px-3 py-1.5 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#E4E4E7]">
+          <label
+            class="tap-btn cursor-pointer px-3 py-1.5 rounded-lg bg-[#1C1C1F] hover:bg-[#27272A] border border-[#3F3F46] text-xs font-semibold text-[#E4E4E7]">
             Import .JSON
             <input type="file" accept=".json,application/json" onchange="uploadBackupJSON(event)" class="hidden">
           </label>
@@ -1262,7 +1453,8 @@
         <textarea id="backup-json-textarea" rows="3" placeholder="Paste JSON backup here to restore..."
           class="num w-full p-2.5 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-[11px] text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]"></textarea>
         <div class="flex justify-end">
-          <button onclick="restoreFromTextareaJSON()" class="tap-btn px-3.5 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#3F3F46] border border-[#A1A1AA] text-[#FAFAFA] text-xs font-bold">
+          <button onclick="restoreFromTextareaJSON()"
+            class="tap-btn px-3.5 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#3F3F46] border border-[#A1A1AA] text-[#FAFAFA] text-xs font-bold">
             Restore from Text
           </button>
         </div>
@@ -1273,13 +1465,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: INLINE EXPENSE EDIT                                          -->
   <!-- ===================================================================== -->
-  <div id="modal-edit-expense" class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-edit-expense"
+    class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#141416] border border-[#27272A] rounded-2xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-[#FAFAFA]">Edit Expense Entry</h3>
         <button onclick="closeModal('modal-edit-expense')" class="tap-btn p-1 text-[#71717A] hover:text-[#FAFAFA]">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
           </svg>
         </button>
       </div>
@@ -1295,7 +1488,8 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Category</label>
-            <select id="edit-exp-category" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA]">
+            <select id="edit-exp-category"
+              class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs sm:text-sm text-[#FAFAFA]">
               <option value="Inventory Restock">Inventory Restock</option>
               <option value="Supplies & Hardware">Supplies & Hardware</option>
               <option value="Ad-Hoc Ingredients">Ad-Hoc Ingredients</option>
@@ -1324,7 +1518,8 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-[#A1A1AA] mb-1">Paid By</label>
-            <select id="edit-exp-paidby" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-sm font-semibold text-[#FAFAFA]">
+            <select id="edit-exp-paidby"
+              class="w-full px-3 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-sm font-semibold text-[#FAFAFA]">
               <option value="Eshaan">Eshaan</option>
               <option value="Aakarsh">Aakarsh</option>
             </select>
@@ -1332,8 +1527,10 @@
         </div>
 
         <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-edit-expense')" class="tap-btn px-4 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs font-bold text-[#A1A1AA]">Cancel</button>
-          <button type="submit" class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] text-[#09090B] text-xs font-bold">Save Changes</button>
+          <button type="button" onclick="closeModal('modal-edit-expense')"
+            class="tap-btn px-4 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs font-bold text-[#A1A1AA]">Cancel</button>
+          <button type="submit" class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] text-[#09090B] text-xs font-bold">Save
+            Changes</button>
         </div>
       </form>
     </div>
@@ -1342,7 +1539,8 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: CONFIRMATION MODAL                                           -->
   <!-- ===================================================================== -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-confirm"
+    class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#141416] border border-[#27272A] rounded-2xl max-w-md w-full p-5 space-y-4">
       <h3 id="confirm-title" class="text-base font-bold text-[#FAFAFA]">Confirm Action</h3>
       <p id="confirm-desc" class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">Are you sure?</p>
@@ -1357,8 +1555,10 @@
       </div>
 
       <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeModal('modal-confirm')" class="tap-btn px-4 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs font-bold text-[#A1A1AA]">Cancel</button>
-        <button id="confirm-exec-btn" onclick="runConfirmedAction()" class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] text-[#09090B] text-xs font-bold">Confirm</button>
+        <button onclick="closeModal('modal-confirm')"
+          class="tap-btn px-4 py-2 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-xs font-bold text-[#A1A1AA]">Cancel</button>
+        <button id="confirm-exec-btn" onclick="runConfirmedAction()"
+          class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] text-[#09090B] text-xs font-bold">Confirm</button>
       </div>
     </div>
   </div>
@@ -1366,19 +1566,21 @@
   <!-- ===================================================================== -->
   <!-- MODAL 4: SAVED SHIFT SNAPSHOT VIEWER                                  -->
   <!-- ===================================================================== -->
-  <div id="modal-view-shift" class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-view-shift"
+    class="hidden fixed inset-0 z-40 bg-[#09090B]/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#141416] border border-[#27272A] rounded-2xl max-w-lg w-full p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h3 id="view-shift-title" class="text-base font-bold text-[#FAFAFA]">Shift Details</h3>
         <button onclick="closeModal('modal-view-shift')" class="tap-btn p-1 text-[#71717A] hover:text-[#FAFAFA]">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
           </svg>
         </button>
       </div>
       <div id="view-shift-body" class="text-xs space-y-2.5 max-h-[65vh] overflow-y-auto"></div>
       <div class="flex justify-end pt-1">
-        <button onclick="closeModal('modal-view-shift')" class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] text-[#09090B] text-xs font-bold">Done</button>
+        <button onclick="closeModal('modal-view-shift')"
+          class="tap-btn px-4 py-2 rounded-lg bg-[#D4D4D8] text-[#09090B] text-xs font-bold">Done</button>
       </div>
     </div>
   </div>
@@ -1386,8 +1588,10 @@
   <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION                                                    -->
   <!-- ===================================================================== -->
-  <div id="toast-box" class="pointer-events-none fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300">
-    <div id="toast-text" class="bg-[#1C1C1F] text-[#FAFAFA] border border-[#A1A1AA] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">
+  <div id="toast-box"
+    class="pointer-events-none fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toast-text"
+      class="bg-[#1C1C1F] text-[#FAFAFA] border border-[#A1A1AA] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">
       Saved
     </div>
   </div>
@@ -1420,21 +1624,6 @@
     function getDefaultMenu() {
       return [
         {
-          id: 'menu_americano',
-          name: 'Iced Americano',
-          price: 49,
-          category: 'Iced',
-          featured: false,
-          active: true,
-          soldCount: 0,
-          shade: '#52525B',
-          recipe: [
-            { ingredientId: 'ing_decoction', qty: 40 },
-            { ingredientId: 'ing_ice', qty: 4 },
-            { ingredientId: 'ing_cups', qty: 1 }
-          ]
-        },
-        {
           id: 'menu_vanilla',
           name: 'Iced Vanilla Latte',
           price: 59,
@@ -1448,6 +1637,21 @@
             { ingredientId: 'ing_decoction', qty: 35 },
             { ingredientId: 'ing_syrup', qty: 25 },
             { ingredientId: 'ing_ice', qty: 3 },
+            { ingredientId: 'ing_cups', qty: 1 }
+          ]
+        },
+        {
+          id: 'menu_americano',
+          name: 'Iced Americano',
+          price: 49,
+          category: 'Iced',
+          featured: false,
+          active: true,
+          soldCount: 0,
+          shade: '#52525B',
+          recipe: [
+            { ingredientId: 'ing_decoction', qty: 40 },
+            { ingredientId: 'ing_ice', qty: 4 },
             { ingredientId: 'ing_cups', qty: 1 }
           ]
         },
@@ -1693,7 +1897,7 @@
       state = merged;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      } catch (e) { }
       renderPinOverlay();
       renderAll();
     }
@@ -1778,7 +1982,7 @@
         try {
           const info = JSON.parse(evt.data);
           if (typeof info.onlineDevices === 'number') onlineDevicesCount = info.onlineDevices;
-        } catch (e) {}
+        } catch (e) { }
         setSyncBadge(serverUpstreamConfigured ? 'Cloud Sync' : 'Live Sync', true);
       });
 
@@ -1860,7 +2064,7 @@
       state.updatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeLocalState(state)));
-      } catch (e) {}
+      } catch (e) { }
       pushStateToServer(false);
     }
 
@@ -1968,7 +2172,7 @@
       }
       try {
         await fetch('/api/auth/logout', { method: 'POST' });
-      } catch (e) {}
+      } catch (e) { }
       setSyncBadge('Locked', false);
       document.getElementById('pin-error-msg').textContent = '';
       document.getElementById('pin-lock-overlay').classList.remove('hidden');
@@ -3122,7 +3326,7 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(evt) {
+      reader.onload = function (evt) {
         document.getElementById('backup-json-textarea').value = evt.target.result;
         restoreFromTextareaJSON();
       };
@@ -3397,11 +3601,10 @@
       const pillsWrap = document.getElementById('pos-category-pills');
       pillsWrap.innerHTML = cats.map(c => {
         const isSel = state.posCategoryFilter === c;
-        return `<button onclick="setPosCategoryFilter('${c}')" class="tap-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
-          isSel
-            ? 'bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA]'
-            : 'bg-[#1C1C1F] border border-[#3F3F46] text-[#A1A1AA] hover:text-[#FAFAFA]'
-        }">${c}</button>`;
+        return `<button onclick="setPosCategoryFilter('${c}')" class="tap-btn px-3 py-1 rounded-lg text-xs font-bold transition ${isSel
+          ? 'bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA]'
+          : 'bg-[#1C1C1F] border border-[#3F3F46] text-[#A1A1AA] hover:text-[#FAFAFA]'
+          }">${c}</button>`;
       }).join('');
 
       // 2-Column Product Grid
@@ -3546,13 +3749,13 @@
         const recipeRowsHtml = item.recipe.length === 0
           ? `<div class="text-xs text-[#71717A] py-2.5 text-center bg-[#141416] rounded-xl border border-dashed border-[#3F3F46]">No ingredients linked yet. Select an ingredient below to build the recipe.</div>`
           : item.recipe.map((line, idx) => {
-              const ing = getIngredientById(line.ingredientId);
-              const lineCost = ing ? (Number(line.qty) || 0) * (Number(ing.unitCost) || 0) : 0;
-              const optionsHtml = state.ingredients.map(opt =>
-                `<option value="${opt.id}" ${opt.id === line.ingredientId ? 'selected' : ''}>${opt.name} (${opt.unit})</option>`
-              ).join('');
+            const ing = getIngredientById(line.ingredientId);
+            const lineCost = ing ? (Number(line.qty) || 0) * (Number(ing.unitCost) || 0) : 0;
+            const optionsHtml = state.ingredients.map(opt =>
+              `<option value="${opt.id}" ${opt.id === line.ingredientId ? 'selected' : ''}>${opt.name} (${opt.unit})</option>`
+            ).join('');
 
-              return `
+            return `
                 <div class="grid grid-cols-12 gap-2 items-center bg-[#141416] border border-[#27272A] rounded-lg px-2.5 py-2">
                   <div class="col-span-6">
                     <select onchange="updateRecipeLine('${item.id}', ${idx}, 'ingredientId', this.value)"
@@ -3579,7 +3782,7 @@
                   </div>
                 </div>
               `;
-            }).join('');
+          }).join('');
 
         return `
           <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
@@ -4023,8 +4226,8 @@
       activeSegmentBounds = bounds;
       try {
         video.currentTime = bounds.start;
-      } catch (e) {}
-      video.play().catch(() => {});
+      } catch (e) { }
+      video.play().catch(() => { });
     }
 
     async function preloadShowcaseVideo(videoEl) {
@@ -4040,7 +4243,7 @@
         videoEl.addEventListener('loadeddata', () => {
           if (isOpeningActive) seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
         }, { once: true });
-      } catch (e) {}
+      } catch (e) { }
     }
 
     const HERO_DRINK_DESCRIPTIONS = {
@@ -4058,8 +4261,17 @@
       const source = (state && Array.isArray(state.menu) && state.menu.length)
         ? state.menu
         : getDefaultMenu();
-      const icedOnly = source.filter(m => m && m.active !== false && m.category === 'Iced');
-      return icedOnly.length ? icedOnly : getDefaultMenu().filter(m => m.category === 'Iced');
+      const filtered = source.filter(m => m && m.active !== false && m.category === 'Iced');
+      const icedOnly = filtered.length ? filtered : getDefaultMenu().filter(m => m.category === 'Iced');
+      const priorityIds = ['menu_vanilla', 'menu_americano'];
+      return [...icedOnly].sort((a, b) => {
+        const ai = priorityIds.indexOf(a.id);
+        const bi = priorityIds.indexOf(b.id);
+        if (ai !== -1 && bi !== -1) return ai - bi;
+        if (ai !== -1) return -1;
+        if (bi !== -1) return 1;
+        return 0;
+      });
     }
 
     function getDrinkDescription(item) {
@@ -4184,11 +4396,11 @@
           video.addEventListener('ended', () => {
             if (!isOpeningActive) return;
             video.currentTime = activeSegmentBounds.start || 0;
-            video.play().catch(() => {});
+            video.play().catch(() => { });
           });
           preloadShowcaseVideo(video);
         }
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       }
       renderOpeningMenuShowcase(false);
     }
@@ -4231,4 +4443,5 @@
     });
   </script>
 </body>
+
 </html>
