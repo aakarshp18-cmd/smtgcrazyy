@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smtgcrazy-pos
+    runtime: node
+    plan: free
+    buildCommand: "echo ready"
+    startCommand: "node server.js"
+    healthCheckPath: "/healthz"
+    envVars:
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ESHAAN_PIN
+        sync: false
+      - key: AAKARSH_PIN
+        sync: false
+      - key: FIREBASE_RTDB_URL
+        sync: false
+      - key: FIREBASE_AUTH_SECRET
+        sync: false
