@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smtgcrazy-v13';
+const CACHE_NAME = 'smtgcrazy-v14';
 const APP_SHELL = [
   '/',
   '/index.html',

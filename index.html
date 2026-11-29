@@ -188,16 +188,16 @@
   <section id="opening-landing" onclick="stepOpeningMenu(1)"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
-    <!-- Full-Bleed Continuous Showcase Video (hardware-composited native loop + tap-to-jump) -->
-    <div class="absolute inset-0 bg-[#09090B] pointer-events-none overflow-hidden">
+    <!-- Responsive Video Stage: Full-frame studio fit on mobile (<768px), full-bleed cover on desktop (md+) -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
       <video id="opening-video" src="WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4" autoplay loop muted playsinline
         webkit-playsinline disableRemotePlayback preload="auto"
         style="transform: translate3d(0,0,0); backface-visibility: hidden;"
-        class="w-full h-full object-cover pointer-events-none"></video>
+        class="w-full h-auto max-h-full aspect-video object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:h-full md:max-h-none md:aspect-auto md:object-cover md:[mask-image:none] pointer-events-none"></video>
     </div>
 
-    <!-- Subtle Top Vignette Only (keeps studio video bright and crisp) -->
-    <div class="absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
+    <!-- Subtle Desktop Top Vignette Only (keeps mobile studio canvas bright and seamless) -->
+    <div class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
     </div>
 
     <!-- Top Brand Bar -->
@@ -240,9 +240,9 @@
       </div>
     </div>
 
-    <!-- Right-Edge Interactive Menu Selector Dots -->
+    <!-- Right-Edge Interactive Menu Selector Dots (tucked cleanly below video on mobile, centered on desktop) -->
     <div id="hero-menu-dots" onclick="event.stopPropagation()"
-      class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80"></div>
+      class="fixed right-3 bottom-20 md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80"></div>
 
     <!-- Left-Side Dynamic Menu Spotlight + Tap to Explore More Cue -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
