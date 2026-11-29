@@ -112,12 +112,11 @@
   <section id="opening-landing" onclick="stepOpeningMenu(1)"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
-    <!-- Full-Bleed Auto-Playing Coffee Showcase Video -->
+    <!-- Full-Bleed Auto-Playing Coffee Showcase Video (jumps per item) -->
     <video id="opening-video"
       src="Showcasing_iced_coffee_drinks_video_46dc7480.mp4"
       autoplay
       muted
-      loop
       playsinline
       webkit-playsinline
       preload="auto"
@@ -175,9 +174,6 @@
               <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
               <span id="hero-menu-cat">01 • Iced</span>
             </span>
-            <span id="hero-menu-price" class="num px-3 py-1 rounded-full bg-[#FAFAFA] text-[#09090B] text-xs font-extrabold">
-              ₹49
-            </span>
           </div>
 
           <h1 id="hero-menu-title" class="text-3xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
@@ -211,7 +207,7 @@
             </span>
             <div>
               <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#FAFAFA]">Tap to explore more</div>
-              <div id="tap-explore-next" class="text-[10px] text-[#A1A1AA]">Next: Iced Vanilla Latte • ₹59</div>
+              <div id="tap-explore-next" class="text-[10px] text-[#A1A1AA]">Next: Iced Vanilla Latte</div>
             </div>
           </button>
         </div>
@@ -4005,6 +4001,47 @@
     // =========================================================================
     let isOpeningActive = true;
     let activeHeroMenuIdx = 0;
+    let openingVideoListenersBound = false;
+    let openingVideoBlobUrl = null;
+    let activeSegmentBounds = { start: 0, end: 0 };
+
+    function getVideoSegmentBounds(idx, total, duration) {
+      const safeDur = isFinite(duration) && duration > 0 ? duration : 0;
+      if (!safeDur || total <= 0) return { start: 0, end: 0 };
+      const slice = safeDur / total;
+      const start = Math.max(0, idx * slice);
+      const end = Math.min(safeDur, (idx + 1) * slice);
+      return { start, end };
+    }
+
+    function seekVideoToMenuSegment(idx, total) {
+      const video = document.getElementById('opening-video');
+      if (!video) return;
+      if (!isFinite(video.duration) || video.duration <= 0) return;
+
+      const bounds = getVideoSegmentBounds(idx, total, video.duration);
+      activeSegmentBounds = bounds;
+      try {
+        video.currentTime = bounds.start;
+      } catch (e) {}
+      video.play().catch(() => {});
+    }
+
+    async function preloadShowcaseVideo(videoEl) {
+      if (!videoEl || openingVideoBlobUrl) return;
+      try {
+        const res = await fetch('Showcasing_iced_coffee_drinks_video_46dc7480.mp4');
+        if (!res.ok) return;
+        const blob = await res.blob();
+        openingVideoBlobUrl = URL.createObjectURL(blob);
+        const items = getShowcaseMenuItems();
+        videoEl.src = openingVideoBlobUrl;
+        videoEl.load();
+        videoEl.addEventListener('loadeddata', () => {
+          if (isOpeningActive) seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
+        }, { once: true });
+      } catch (e) {}
+    }
 
     const HERO_DRINK_DESCRIPTIONS = {
       menu_americano: 'Bold double espresso poured over crystal ice for a clean, crisp finish.',
@@ -4085,7 +4122,6 @@
       const progLbl = document.getElementById('opening-menu-progress-label');
       const counter = document.getElementById('hero-menu-counter');
       const catEl = document.getElementById('hero-menu-cat');
-      const priceEl = document.getElementById('hero-menu-price');
       const titleEl = document.getElementById('hero-menu-title');
       const descEl = document.getElementById('hero-menu-desc');
       const recipeEl = document.getElementById('hero-menu-recipe');
@@ -4096,11 +4132,10 @@
       if (progLbl) progLbl.textContent = `${padIdx}/${padTotal}`;
       if (counter) counter.textContent = `${padIdx} / ${padTotal}`;
       if (catEl) catEl.textContent = `${padIdx} • ${item.category}${item.featured ? ' • Signature' : ''}`;
-      if (priceEl) priceEl.textContent = fmtINR(item.price);
       if (titleEl) titleEl.textContent = item.name;
       if (descEl) descEl.textContent = getDrinkDescription(item);
       if (recipeEl) recipeEl.textContent = formatDrinkRecipeLine(item);
-      if (nextEl && nextItem) nextEl.textContent = `Next: ${nextItem.name} • ${fmtINR(nextItem.price)}`;
+      if (nextEl && nextItem) nextEl.textContent = `Next: ${nextItem.name}`;
 
       if (stage && animate) {
         stage.classList.remove('menu-swap-in');
@@ -4108,14 +4143,13 @@
         stage.classList.add('menu-swap-in');
       }
       renderHeroMenuDots(items, activeHeroMenuIdx);
+      seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
     }
 
     function stepOpeningMenu(delta = 1) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
       activeHeroMenuIdx = (activeHeroMenuIdx + delta + items.length) % items.length;
-      const video = document.getElementById('opening-video');
-      if (video && video.paused) video.play().catch(() => {});
       renderOpeningMenuShowcase(true);
     }
 
@@ -4133,6 +4167,27 @@
 
       if (video) {
         video.muted = true;
+        if (!openingVideoListenersBound) {
+          openingVideoListenersBound = true;
+          video.addEventListener('loadedmetadata', () => {
+            if (isOpeningActive) {
+              const items = getShowcaseMenuItems();
+              seekVideoToMenuSegment(activeHeroMenuIdx, items.length);
+            }
+          });
+          video.addEventListener('timeupdate', () => {
+            if (!isOpeningActive || !activeSegmentBounds.end) return;
+            if (video.currentTime >= activeSegmentBounds.end - 0.05) {
+              video.currentTime = activeSegmentBounds.start;
+            }
+          });
+          video.addEventListener('ended', () => {
+            if (!isOpeningActive) return;
+            video.currentTime = activeSegmentBounds.start || 0;
+            video.play().catch(() => {});
+          });
+          preloadShowcaseVideo(video);
+        }
         video.play().catch(() => {});
       }
       renderOpeningMenuShowcase(false);
