@@ -4206,13 +4206,14 @@
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
     const OPENING_VIDEO_SRC = 'Showcasing_iced_coffee_drinks_video_c33523c5.mp4';
+    const ITEM_HOLD_PAUSE_MS = 1600;
     const VIDEO_SEGMENT_MAP = {
-      menu_vanilla: { start: 0.0, end: 4.55 },
-      menu_americano: { start: 4.75, end: 6.60 },
-      menu_sf_vanilla: { start: 6.80, end: 8.60 },
-      menu_vietnamese: { start: 8.80, end: 10.50 },
-      menu_iced_mocha: { start: 10.75, end: 12.65 },
-      menu_biscoff: { start: 13.05, end: 14.95 }
+      menu_vanilla: { start: 0.0, holdAt: 4.30, end: 4.65 },
+      menu_americano: { start: 4.70, holdAt: 6.35, end: 6.70 },
+      menu_sf_vanilla: { start: 6.75, holdAt: 8.35, end: 8.70 },
+      menu_vietnamese: { start: 8.75, holdAt: 10.30, end: 10.65 },
+      menu_iced_mocha: { start: 10.70, holdAt: 12.40, end: 12.75 },
+      menu_biscoff: { start: 12.90, holdAt: 14.70, end: 14.95 }
     };
 
     let isOpeningActive = true;
@@ -4220,12 +4221,23 @@
     let activeVideoSlot = 'a';
     let openingVideoListenersBound = false;
     let openingVideoBlobUrl = null;
-    let activeSegmentBounds = { start: 0, end: 4.55 };
+    let activeSegmentBounds = { start: 0, holdAt: 4.30, end: 4.65 };
     let openingTransitionSeq = 0;
     let standbyPrearmTarget = null;
     let standbyPrearmReady = false;
     let isCrossfading = false;
     let openingRafId = null;
+    let itemHoldTimer = null;
+    let isItemHolding = false;
+    let heldPauseIdx = -1;
+
+    function clearItemHoldPause() {
+      if (itemHoldTimer) {
+        clearTimeout(itemHoldTimer);
+        itemHoldTimer = null;
+      }
+      isItemHolding = false;
+    }
 
     function getOpeningVideos() {
       const a = document.getElementById('opening-video-a');
@@ -4240,15 +4252,28 @@
       const safeDur = isFinite(duration) && duration > 0 ? duration : 15.04;
       if (itemId && VIDEO_SEGMENT_MAP[itemId]) {
         const mapped = VIDEO_SEGMENT_MAP[itemId];
-        const start = Math.max(0, Math.min(safeDur - 0.2, mapped.start));
-        const end = Math.max(start + 0.2, Math.min(safeDur - 0.04, mapped.end));
-        return { start, end };
+        const start = Math.max(0, Math.min(safeDur - 0.3, mapped.start));
+        const end = Math.max(start + 0.25, Math.min(safeDur - 0.04, mapped.end));
+        const holdAt = Math.max(start + 0.15, Math.min(end - 0.12, mapped.holdAt));
+        return { start, holdAt, end };
       }
-      if (!safeDur || total <= 0) return { start: 0, end: 4.55 };
+      if (!safeDur || total <= 0) return { start: 0, holdAt: 4.30, end: 4.65 };
       const slice = safeDur / total;
       const start = Math.max(0, idx * slice);
       const end = Math.min(safeDur - 0.04, (idx + 1) * slice);
-      return { start, end };
+      const holdAt = Math.max(start + 0.15, end - 0.25);
+      return { start, holdAt, end };
+    }
+
+    function resolveShowcaseIdxForTime(currentTime, items, duration) {
+      if (!items.length) return 0;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const bounds = getVideoSegmentBounds(i, items.length, duration, items[i] && items[i].id);
+        if (currentTime >= bounds.start - 0.02) {
+          return i;
+        }
+      }
+      return 0;
     }
 
     function ensureStandbySource(videoEl) {
@@ -4299,23 +4324,26 @@
       });
     }
 
-    async function prearmStandbyLoop(bounds, seq) {
+    async function prearmStandbyReset(seq) {
       const { standby } = getOpeningVideos();
       if (!standby || seq !== openingTransitionSeq || !isOpeningActive) return;
+      const items = getShowcaseMenuItems();
+      const firstBounds = getVideoSegmentBounds(0, items.length, 15.04, items[0] && items[0].id);
       standbyPrearmReady = false;
-      standbyPrearmTarget = bounds.start;
+      standbyPrearmTarget = firstBounds.start;
       standby.pause();
       await ensureStandbySource(standby);
       if (seq !== openingTransitionSeq || !isOpeningActive) return;
-      await seekVideoCleanly(standby, bounds.start);
+      await seekVideoCleanly(standby, firstBounds.start);
       if (seq !== openingTransitionSeq || !isOpeningActive) return;
       standbyPrearmReady = true;
     }
 
-    async function transitionToSegment(bounds, isLoop = false) {
+    async function transitionToSegment(bounds, isLoopWrap = false) {
       const { active, standby } = getOpeningVideos();
       if (!active) return;
 
+      clearItemHoldPause();
       activeSegmentBounds = bounds;
       const seq = ++openingTransitionSeq;
       standbyPrearmReady = false;
@@ -4330,7 +4358,7 @@
 
       isCrossfading = true;
 
-      const alreadyWarm = isLoop
+      const alreadyWarm = isLoopWrap
         && standbyPrearmTarget !== null
         && Math.abs(standbyPrearmTarget - bounds.start) < 0.04
         && standby.readyState >= 2
@@ -4369,7 +4397,7 @@
           if (seq !== openingTransitionSeq) return;
           active.pause();
           isCrossfading = false;
-          prearmStandbyLoop(bounds, seq);
+          prearmStandbyReset(seq);
         }, 320);
       });
     }
@@ -4382,6 +4410,24 @@
       transitionToSegment(bounds, false);
     }
 
+    function triggerItemHoldPause(activeVideo, itemIdx) {
+      if (!activeVideo || isItemHolding || heldPauseIdx === itemIdx) return;
+      heldPauseIdx = itemIdx;
+      isItemHolding = true;
+      activeVideo.pause();
+      clearTimeout(itemHoldTimer);
+      const holdSeq = openingTransitionSeq;
+      itemHoldTimer = setTimeout(() => {
+        itemHoldTimer = null;
+        isItemHolding = false;
+        if (!isOpeningActive || isCrossfading || holdSeq !== openingTransitionSeq) return;
+        const cur = getOpeningVideos().active;
+        if (cur === activeVideo) {
+          cur.play().catch(() => { });
+        }
+      }, ITEM_HOLD_PAUSE_MS);
+    }
+
     function startOpeningLoopMonitor() {
       if (openingRafId) cancelAnimationFrame(openingRafId);
       const tick = () => {
@@ -4390,9 +4436,39 @@
           return;
         }
         const { active } = getOpeningVideos();
-        if (active && !isCrossfading && !active.seeking && !active.paused && activeSegmentBounds.end > 0) {
-          if (active.currentTime >= activeSegmentBounds.end - 0.14) {
-            transitionToSegment(activeSegmentBounds, true);
+        if (active && !isCrossfading && !isItemHolding && !active.seeking && !active.paused) {
+          const items = getShowcaseMenuItems();
+          if (items.length) {
+            const dur = isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
+            const lastItem = items[items.length - 1];
+            const lastBounds = getVideoSegmentBounds(items.length - 1, items.length, dur, lastItem && lastItem.id);
+
+            // Wrap seamlessly back to item 0 after the final item finishes
+            if (active.currentTime >= lastBounds.end - 0.05) {
+              activeHeroMenuIdx = 0;
+              heldPauseIdx = -1;
+              const firstBounds = getVideoSegmentBounds(0, items.length, dur, items[0] && items[0].id);
+              renderOpeningMenuUI(true);
+              transitionToSegment(firstBounds, true);
+              openingRafId = requestAnimationFrame(tick);
+              return;
+            }
+
+            // Keep UI synchronized as video moves continuously across drinks
+            const timeIdx = resolveShowcaseIdxForTime(active.currentTime, items, dur);
+            if (timeIdx !== activeHeroMenuIdx) {
+              activeHeroMenuIdx = timeIdx;
+              heldPauseIdx = -1;
+              renderOpeningMenuUI(true);
+            }
+
+            // Slight natural pause on each settled drink before continuing
+            const curItem = items[activeHeroMenuIdx];
+            const curBounds = getVideoSegmentBounds(activeHeroMenuIdx, items.length, dur, curItem && curItem.id);
+            activeSegmentBounds = curBounds;
+            if (heldPauseIdx !== activeHeroMenuIdx && active.currentTime >= curBounds.holdAt) {
+              triggerItemHoldPause(active, activeHeroMenuIdx);
+            }
           }
         }
         openingRafId = requestAnimationFrame(tick);
@@ -4410,7 +4486,7 @@
         // Never interrupt the visible active video — upgrade standby silently
         const { standby } = getOpeningVideos();
         if (standby && isOpeningActive && !isCrossfading) {
-          prearmStandbyLoop(activeSegmentBounds, openingTransitionSeq);
+          prearmStandbyReset(openingTransitionSeq);
         }
       } catch (e) { }
     }
@@ -4484,7 +4560,7 @@
       }).join('');
     }
 
-    function renderOpeningMenuShowcase(animate = true, seekVideo = true) {
+    function renderOpeningMenuUI(animate = true) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
 
@@ -4521,21 +4597,29 @@
         stage.classList.add('menu-swap-in');
       }
       renderHeroMenuDots(items, activeHeroMenuIdx);
+    }
 
+    function renderOpeningMenuShowcase(animate = true, seekVideo = true) {
+      renderOpeningMenuUI(animate);
+      const items = getShowcaseMenuItems();
+      if (!items.length) return;
+      const item = items[activeHeroMenuIdx];
       const { active } = getOpeningVideos();
       const dur = active && isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
       const bounds = getVideoSegmentBounds(activeHeroMenuIdx, items.length, dur, item.id);
       if (seekVideo) {
+        heldPauseIdx = -1;
         seekVideoToMenuSegment(activeHeroMenuIdx, items.length, item.id);
       } else {
         activeSegmentBounds = bounds;
-        prearmStandbyLoop(bounds, openingTransitionSeq);
+        prearmStandbyReset(openingTransitionSeq);
       }
     }
 
     function stepOpeningMenu(delta = 1) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
+      clearItemHoldPause();
       activeHeroMenuIdx = (activeHeroMenuIdx + delta + items.length) % items.length;
       renderOpeningMenuShowcase(true, true);
     }
@@ -4543,6 +4627,7 @@
     function setOpeningMenuIndex(index) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
+      clearItemHoldPause();
       activeHeroMenuIdx = Math.max(0, Math.min(items.length - 1, index));
       renderOpeningMenuShowcase(true, true);
     }
@@ -4551,6 +4636,9 @@
       const { active, standby } = getOpeningVideos();
       const topCta = document.getElementById('opening-top-cta-label');
       if (topCta) topCta.textContent = isUnlocked ? 'Return to POS' : 'Enter POS';
+
+      clearItemHoldPause();
+      heldPauseIdx = -1;
 
       if (active) {
         active.muted = true;
@@ -4561,7 +4649,12 @@
             vid.addEventListener('ended', () => {
               const cur = getOpeningVideos().active;
               if (!isOpeningActive || cur !== vid || isCrossfading) return;
-              transitionToSegment(activeSegmentBounds, true);
+              const items = getShowcaseMenuItems();
+              activeHeroMenuIdx = 0;
+              heldPauseIdx = -1;
+              renderOpeningMenuUI(true);
+              const firstBounds = getVideoSegmentBounds(0, items.length, vid.duration || 15.04, items[0] && items[0].id);
+              transitionToSegment(firstBounds, true);
             });
           });
           active.addEventListener('loadedmetadata', () => {
@@ -4574,7 +4667,7 @@
               active.duration || 15.04,
               item && item.id
             );
-            prearmStandbyLoop(activeSegmentBounds, openingTransitionSeq);
+            prearmStandbyReset(openingTransitionSeq);
           }, { once: true });
           preloadShowcaseVideo();
         }
@@ -4586,6 +4679,7 @@
 
     function enterAppFromOpening() {
       isOpeningActive = false;
+      clearItemHoldPause();
       openingTransitionSeq += 1;
       isCrossfading = false;
       if (openingRafId) {
