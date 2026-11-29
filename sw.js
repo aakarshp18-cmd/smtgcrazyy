@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smtgcrazy-v4';
+const CACHE_NAME = 'smtgcrazy-v5';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -31,11 +31,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache or intercept API, auth, or live SSE event routes
+  // Never cache or intercept API, auth, live SSE, or video/Range requests
   if (url.pathname.startsWith('/api/')) return;
-
-  // Let Range requests (MP4 streaming) hit network directly
-  if (req.headers.has('range')) return;
+  if (url.pathname.endsWith('.mp4') || url.pathname.endsWith('.webm') || req.headers.has('range')) return;
 
   event.respondWith(
     fetch(req)

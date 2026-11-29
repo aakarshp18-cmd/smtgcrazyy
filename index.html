@@ -162,10 +162,12 @@
   <section id="opening-landing" onclick="stepOpeningMenu(1)"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
-    <!-- Full-Bleed Continuous Showcase Video (native hardware loop + tap-to-jump) -->
+    <!-- Full-Bleed Continuous Showcase Video (hardware-composited native loop + tap-to-jump) -->
     <div class="absolute inset-0 bg-[#09090B] pointer-events-none overflow-hidden">
       <video id="opening-video" src="Showcasing_iced_coffee_drinks_video_c33523c5.mp4" autoplay loop muted playsinline
-        webkit-playsinline preload="auto" class="w-full h-full object-cover pointer-events-none"></video>
+        webkit-playsinline disableRemotePlayback preload="auto"
+        style="transform: translate3d(0,0,0); backface-visibility: hidden;"
+        class="w-full h-full object-cover pointer-events-none"></video>
     </div>
 
     <!-- Clean Minimalist Contrast Scrim -->
@@ -176,7 +178,7 @@
     <div
       class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between gap-3">
       <div onclick="event.stopPropagation()"
-        class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A]">
+        class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#09090B]/80 border border-[#27272A]">
         <div
           class="inline-flex items-center gap-0.5 text-lg sm:text-xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none">
           <span>smt</span>
@@ -198,7 +200,7 @@
 
       <div class="flex items-center gap-2">
         <div onclick="event.stopPropagation()"
-          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A] text-[11px] num text-[#A1A1AA]">
+          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/80 border border-[#27272A] text-[11px] num text-[#A1A1AA]">
           <span class="text-[#71717A] uppercase tracking-wider text-[10px]">Menu</span>
           <span id="hero-menu-counter" class="text-[#FAFAFA] font-bold">01 / 06</span>
         </div>
@@ -214,17 +216,17 @@
 
     <!-- Right-Edge Interactive Menu Selector Dots -->
     <div id="hero-menu-dots" onclick="event.stopPropagation()"
-      class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/55 backdrop-blur-md border border-[#27272A]/80"></div>
+      class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80"></div>
 
     <!-- Bottom Dynamic Menu Spotlight + Tap to Explore More Cue -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col gap-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
 
-        <!-- Dynamic Menu Item Display (Changes on Click / Tap) -->
+        <!-- Dynamic Menu Item Display (Changes smoothly with video or tap) -->
         <div id="hero-menu-stage" class="max-w-2xl space-y-2.5 sm:space-y-3 pr-6 sm:pr-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="hero-menu-badge"
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/85 border border-[#3F3F46] backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/90 border border-[#3F3F46] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
               <span id="hero-menu-cat">01 • Iced</span>
             </span>
@@ -247,14 +249,14 @@
         <!-- Tap to Explore More Pill + Prev / Next Controls -->
         <div class="flex items-center gap-2 self-start md:self-end">
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(-1)" aria-label="Previous drink"
-            class="tap-btn p-2.5 rounded-full bg-[#141416]/85 hover:bg-[#1C1C1F] border border-[#3F3F46] backdrop-blur-md text-[#E4E4E7]">
+            class="tap-btn p-2.5 rounded-full bg-[#141416]/90 hover:bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
 
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(1)"
-            class="tap-btn flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#141416]/85 hover:bg-[#1C1C1F] border border-[#3F3F46] backdrop-blur-md text-left">
+            class="tap-btn flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#141416]/90 hover:bg-[#1C1C1F] border border-[#3F3F46] text-left">
             <span
               class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[#3F3F46] bg-[#09090B]/90">
               <svg class="w-3.5 h-3.5 text-[#FAFAFA] animate-scroll-cue" viewBox="0 0 24 24" fill="none"
@@ -273,7 +275,7 @@
 
       <!-- Bottom Progress Bar -->
       <div class="flex items-center gap-3 pointer-events-none">
-        <div class="flex-1 h-1 bg-[#27272A]/80 rounded-full overflow-hidden backdrop-blur-sm">
+        <div class="flex-1 h-1 bg-[#27272A]/85 rounded-full overflow-hidden">
           <div id="opening-scroll-bar" class="h-full bg-[#FAFAFA] w-0 rounded-full transition-all duration-300"></div>
         </div>
         <span id="opening-menu-progress-label" class="num text-[11px] font-bold text-[#D4D4D8] w-12 text-right">01/06</span>
@@ -4214,9 +4216,10 @@
     let isOpeningActive = true;
     let activeHeroMenuIdx = 0;
     let openingVideoListenersBound = false;
-    let openingRafId = null;
     let isManualSeeking = false;
+    let manualSeekSeq = 0;
     let manualSeekTimer = null;
+    let pendingSeekTarget = null;
 
     function getVideoSegmentBounds(idx, total, duration, itemId) {
       const safeDur = isFinite(duration) && duration > 0 ? duration : 15.04;
@@ -4237,28 +4240,31 @@
       if (!items.length) return 0;
       for (let i = items.length - 1; i >= 0; i--) {
         const bounds = getVideoSegmentBounds(i, items.length, duration, items[i] && items[i].id);
-        if (currentTime >= bounds.start - 0.02) {
+        if (currentTime >= bounds.start - 0.04) {
           return i;
         }
       }
       return 0;
     }
 
-    function seekVideoToMenuSegment(idx, total, itemId) {
-      const video = document.getElementById('opening-video');
-      if (!video) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
-      const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
-
+    function applyVideoSeek(video, targetTime) {
+      if (Math.abs(video.currentTime - targetTime) < 0.05) {
+        isManualSeeking = false;
+        if (video.paused) video.play().catch(() => { });
+        return;
+      }
+      const seq = ++manualSeekSeq;
       isManualSeeking = true;
       if (manualSeekTimer) clearTimeout(manualSeekTimer);
       manualSeekTimer = setTimeout(() => {
-        isManualSeeking = false;
-        manualSeekTimer = null;
+        if (seq === manualSeekSeq) {
+          isManualSeeking = false;
+          manualSeekTimer = null;
+        }
       }, 900);
 
       try {
-        video.currentTime = bounds.start;
+        video.currentTime = targetTime;
       } catch (e) {
         isManualSeeking = false;
       }
@@ -4267,28 +4273,31 @@
       }
     }
 
-    function startOpeningLoopMonitor() {
-      if (openingRafId) cancelAnimationFrame(openingRafId);
-      const tick = () => {
-        if (!isOpeningActive) {
-          openingRafId = null;
-          return;
-        }
-        const video = document.getElementById('opening-video');
-        if (video && !isManualSeeking && !video.seeking && !video.paused) {
-          const items = getShowcaseMenuItems();
-          if (items.length) {
-            const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
-            const timeIdx = resolveShowcaseIdxForTime(video.currentTime, items, dur);
-            if (timeIdx !== activeHeroMenuIdx) {
-              activeHeroMenuIdx = timeIdx;
-              renderOpeningMenuUI(true);
-            }
-          }
-        }
-        openingRafId = requestAnimationFrame(tick);
-      };
-      openingRafId = requestAnimationFrame(tick);
+    function seekVideoToMenuSegment(idx, total, itemId) {
+      const video = document.getElementById('opening-video');
+      if (!video) return;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
+      const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
+      if (video.readyState < 1) {
+        pendingSeekTarget = bounds.start;
+        return;
+      }
+      pendingSeekTarget = null;
+      applyVideoSeek(video, bounds.start);
+    }
+
+    function syncShowcaseToVideoTime() {
+      if (!isOpeningActive || isManualSeeking) return;
+      const video = document.getElementById('opening-video');
+      if (!video || video.seeking || video.paused) return;
+      const items = getShowcaseMenuItems();
+      if (!items.length) return;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
+      const timeIdx = resolveShowcaseIdxForTime(video.currentTime, items, dur);
+      if (timeIdx !== activeHeroMenuIdx) {
+        activeHeroMenuIdx = timeIdx;
+        renderOpeningMenuUI(true);
+      }
     }
 
     const HERO_DRINK_DESCRIPTIONS = {
@@ -4393,8 +4402,9 @@
 
       if (stage && animate) {
         stage.classList.remove('menu-swap-in');
-        void stage.offsetWidth;
-        stage.classList.add('menu-swap-in');
+        requestAnimationFrame(() => {
+          stage.classList.add('menu-swap-in');
+        });
       }
       renderHeroMenuDots(items, activeHeroMenuIdx);
     }
@@ -4433,6 +4443,14 @@
         video.loop = true;
         if (!openingVideoListenersBound) {
           openingVideoListenersBound = true;
+          video.addEventListener('loadedmetadata', () => {
+            if (pendingSeekTarget !== null && isOpeningActive) {
+              const target = pendingSeekTarget;
+              pendingSeekTarget = null;
+              applyVideoSeek(video, target);
+            }
+          });
+          video.addEventListener('timeupdate', syncShowcaseToVideoTime);
           video.addEventListener('seeked', () => {
             isManualSeeking = false;
             if (manualSeekTimer) {
@@ -4440,23 +4458,24 @@
               manualSeekTimer = null;
             }
           });
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isOpeningActive && video.paused) {
+              video.play().catch(() => { });
+            }
+          });
         }
         video.play().catch(() => { });
       }
-      startOpeningLoopMonitor();
       renderOpeningMenuShowcase(false, false);
     }
 
     function enterAppFromOpening() {
       isOpeningActive = false;
       isManualSeeking = false;
+      pendingSeekTarget = null;
       if (manualSeekTimer) {
         clearTimeout(manualSeekTimer);
         manualSeekTimer = null;
-      }
-      if (openingRafId) {
-        cancelAnimationFrame(openingRafId);
-        openingRafId = null;
       }
       const video = document.getElementById('opening-video');
       if (video) video.pause();
