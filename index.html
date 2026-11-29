@@ -88,71 +88,150 @@
     input[type="date"] {
       color-scheme: dark;
     }
+    @keyframes scrollCueFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.95; }
+      50% { transform: translateY(5px); opacity: 0.45; }
+    }
+    .animate-scroll-cue {
+      animation: scrollCueFloat 1.8s ease-in-out infinite;
+    }
+    @keyframes menuSwapIn {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .menu-swap-in {
+      animation: menuSwapIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
 
   <!-- ===================================================================== -->
-  <!-- NON-SCROLLABLE LOADING HERO OPENING PAGE (ICED VANILLA LATTE VIDEO)   -->
+  <!-- SCROLLABLE VIDEO OPENING PAGE & LIVE CHANGING MENU SHOWCASE           -->
   <!-- ===================================================================== -->
-  <section id="opening-landing" class="fixed inset-0 z-40 w-screen h-screen overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none flex flex-col justify-between">
+  <section id="opening-landing" class="relative w-full bg-[#09090B] text-[#FAFAFA] select-none">
 
-    <!-- Full-Bleed Auto-Playing Hero Video -->
-    <video id="opening-video"
-      src="Iced_vanilla_latte_coffee_video_86fd2d07.mp4"
-      autoplay
-      muted
-      loop
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      class="absolute inset-0 w-full h-full object-cover"></video>
-
-    <!-- Cinematic Vignette & Contrast Scrim -->
-    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-[#09090B]/75"></div>
-    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(9,9,11,0.75)_100%)]"></div>
-
-    <!-- Top Brand Bar -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-5 flex items-center justify-between gap-3">
-      <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#09090B]/65 backdrop-blur-md border border-[#27272A]">
-        <div class="inline-flex items-center gap-0.5 text-lg sm:text-xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none">
-          <span>smt</span>
-          <svg class="w-4 h-5 text-[#D4D4D8] inline-block -mt-0.5" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 7c0-2 1.5-2.5 1.5-4.5"/>
-            <path d="M18 6c0-2 1.5-2.5 1.5-4.5"/>
-            <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z"/>
-            <path d="M24 14.5h3a2.5 2.5 0 010 5h-3"/>
-            <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4"/>
-          </svg>
-          <span>crazy</span>
+    <!-- Fixed Minimalist Top Bar -->
+    <div class="fixed top-0 inset-x-0 z-40 pointer-events-none">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between gap-3">
+        <div class="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A]">
+          <div class="inline-flex items-center gap-0.5 text-lg sm:text-xl font-extrabold tracking-tight text-[#FAFAFA] lowercase leading-none">
+            <span>smt</span>
+            <svg class="w-4 h-5 text-[#D4D4D8] inline-block -mt-0.5" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 7c0-2 1.5-2.5 1.5-4.5"/>
+              <path d="M18 6c0-2 1.5-2.5 1.5-4.5"/>
+              <path d="M7 13h17v6a8.5 8.5 0 01-17 0v-6z"/>
+              <path d="M24 14.5h3a2.5 2.5 0 010 5h-3"/>
+              <path d="M24 19v11a6.5 6.5 0 01-13 0c0-2.5 2-4 5-4h4"/>
+            </svg>
+            <span>crazy</span>
+          </div>
+          <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A1A1AA] border-l border-[#27272A] pl-2.5">
+            Indiranagar
+          </span>
         </div>
-        <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A1A1AA] border-l border-[#27272A] pl-2.5">
-          Indiranagar
-        </span>
-      </div>
 
-      <button type="button" onclick="enterAppFromOpening()"
-        class="tap-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-extrabold shadow-lg shadow-black/40">
-        <span id="opening-top-cta-label">Enter POS</span>
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
+        <div class="pointer-events-auto flex items-center gap-2">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A] text-[11px] num text-[#A1A1AA]">
+            <span class="text-[#71717A] uppercase tracking-wider text-[10px]">Menu</span>
+            <span id="hero-menu-counter" class="text-[#FAFAFA] font-bold">01 / 06</span>
+          </div>
+          <button type="button" onclick="enterAppFromOpening()"
+            class="tap-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-extrabold shadow-lg shadow-black/40">
+            <span id="opening-top-cta-label">Enter POS</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Bottom Hero Title -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col justify-end">
-      <div class="max-w-xl space-y-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/80 border border-[#3F3F46] backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
-          <span>SomethingCrazy • Signature Pour</span>
+    <!-- Scroll Track Driving the Dynamic Menu Showcase -->
+    <div id="menu-scroll-track" class="relative w-full h-[520vh]">
+      <div class="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#09090B] flex flex-col justify-end">
+
+        <!-- Full-Bleed Auto-Playing Coffee Showcase Video -->
+        <video id="opening-video"
+          src="Showcasing_iced_coffee_drinks_video_46dc7480.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          class="absolute inset-0 w-full h-full object-cover"></video>
+
+        <!-- Cinematic Vignette & Contrast Scrim -->
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#09090B] via-[#09090B]/35 to-[#09090B]/75"></div>
+        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(9,9,11,0.75)_100%)]"></div>
+
+        <!-- Right-Edge Interactive Menu Chapter Dots -->
+        <div id="hero-menu-dots" class="fixed right-4 sm:right-7 top-1/2 -translate-y-1/2 z-30 flex flex-col items-end gap-2.5"></div>
+
+        <!-- Bottom Dynamic Menu Spotlight + Scroll to Explore Cue -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-10 sm:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+
+          <!-- Dynamic Menu Item Display (Changes as You Scroll) -->
+          <div id="hero-menu-stage" class="max-w-2xl space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="hero-menu-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/85 border border-[#3F3F46] backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
+                <span id="hero-menu-cat">01 • Iced</span>
+              </span>
+              <span id="hero-menu-price" class="num px-3 py-1 rounded-full bg-[#FAFAFA] text-[#09090B] text-xs font-extrabold">
+                ₹49
+              </span>
+            </div>
+
+            <h1 id="hero-menu-title" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
+              Iced Americano
+            </h1>
+
+            <p id="hero-menu-desc" class="text-sm sm:text-base text-[#D4D4D8] max-w-lg leading-relaxed">
+              40 ml Coffee Decoction • 4 cube Ice Cubes • Chilled Indiranagar craft.
+            </p>
+
+            <!-- End-of-Scroll Quick Actions -->
+            <div id="hero-menu-end-actions" class="hidden pt-2 flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="enterAppFromOpening()"
+                class="tap-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-extrabold">
+                <span>Open POS &amp; Backend</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" onclick="scrollOpeningMenuTo(0)"
+                class="tap-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141416]/80 hover:bg-[#1C1C1F] border border-[#3F3F46] text-xs font-bold text-[#E4E4E7] backdrop-blur-md">
+                <span>Back to Top ↑</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scroll to Explore Cue -->
+          <div id="scroll-explore-cue" class="flex items-center gap-3 self-start md:self-end px-4 py-2.5 rounded-full bg-[#141416]/80 border border-[#27272A] backdrop-blur-md transition-opacity duration-300">
+            <span class="inline-flex items-center justify-center w-6 h-8 rounded-full border border-[#3F3F46] bg-[#09090B]/80">
+              <svg class="w-3.5 h-3.5 text-[#FAFAFA] animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="text-left">
+              <div id="scroll-explore-label" class="text-xs font-bold uppercase tracking-[0.18em] text-[#FAFAFA]">Scroll to explore</div>
+              <div id="scroll-explore-sub" class="text-[10px] text-[#A1A1AA]">Discover our cold &amp; craft menu</div>
+            </div>
+          </div>
         </div>
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
-          Iced Vanilla Latte.
-        </h1>
-        <p class="text-sm sm:text-base text-[#D4D4D8] max-w-md leading-relaxed">
-          Double-shot espresso, Madagascar vanilla &amp; chilled Indiranagar precision — powering live POS, recipe stock, and co-founder split.
-        </p>
+
+        <!-- Bottom Scroll Progress Bar -->
+        <div class="fixed bottom-0 inset-x-0 z-30 px-4 sm:px-8 pb-3.5 pointer-events-none">
+          <div class="max-w-6xl mx-auto flex items-center gap-3">
+            <div class="flex-1 h-1 bg-[#27272A]/80 rounded-full overflow-hidden backdrop-blur-sm">
+              <div id="opening-scroll-bar" class="h-full bg-[#FAFAFA] w-0 rounded-full transition-all duration-100"></div>
+            </div>
+            <span id="opening-menu-progress-label" class="num text-[11px] font-bold text-[#D4D4D8] w-12 text-right">01/06</span>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -3931,19 +4010,144 @@
     }
 
     // =========================================================================
-    // 8. HERO OPENING PAGE CONTROLLER
+    // 8. SCROLLABLE OPENING PAGE & DYNAMIC MENU SHOWCASE
     // =========================================================================
     let isOpeningActive = true;
+    let activeHeroMenuIdx = -1;
+    let openingScrollRaf = false;
+
+    function getShowcaseMenuItems() {
+      const source = (state && Array.isArray(state.menu) && state.menu.length)
+        ? state.menu
+        : getDefaultMenu();
+      const filtered = source.filter(m => m && m.active !== false && m.category !== 'Add-On');
+      return filtered.length ? filtered : getDefaultMenu();
+    }
+
+    function formatDrinkRecipeLine(item) {
+      if (!item || !Array.isArray(item.recipe) || !item.recipe.length) {
+        return 'Crafted fresh to order • SomethingCrazy Indiranagar.';
+      }
+      const parts = item.recipe
+        .filter(r => r.ingredientId !== 'ing_cups')
+        .slice(0, 4)
+        .map(r => {
+          const ing = getIngredientById(r.ingredientId);
+          return ing ? `${r.qty} ${ing.unit} ${ing.name}` : null;
+        })
+        .filter(Boolean);
+      return parts.length ? `${parts.join(' • ')}` : 'Crafted fresh to order • SomethingCrazy Indiranagar.';
+    }
+
+    function renderHeroMenuDots(items, activeIdx) {
+      const wrap = document.getElementById('hero-menu-dots');
+      if (!wrap) return;
+      wrap.innerHTML = items.map((item, idx) => {
+        const isActive = idx === activeIdx;
+        return `
+          <button type="button" onclick="scrollOpeningMenuTo(${idx})" class="group flex items-center gap-2 text-right" aria-label="${item.name}">
+            <span class="hidden md:inline-block text-[10px] font-semibold uppercase tracking-wider text-[#D4D4D8] ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition">
+              ${item.name}
+            </span>
+            <span class="${isActive ? 'w-2.5 h-6 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#3F3F46] hover:bg-[#A1A1AA]'} rounded-full transition-all"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateOpeningMenuByScroll() {
+      openingScrollRaf = false;
+      if (!isOpeningActive) return;
+
+      const track = document.getElementById('menu-scroll-track');
+      if (!track) return;
+
+      const items = getShowcaseMenuItems();
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, (window.scrollY - track.offsetTop) / maxScroll));
+      const idx = Math.min(items.length - 1, Math.floor(progress * items.length));
+
+      const bar = document.getElementById('opening-scroll-bar');
+      const progLbl = document.getElementById('opening-menu-progress-label');
+      const counter = document.getElementById('hero-menu-counter');
+      const padTotal = String(items.length).padStart(2, '0');
+      const padIdx = String(idx + 1).padStart(2, '0');
+
+      if (bar) bar.style.width = `${Math.round(progress * 100)}%`;
+      if (progLbl) progLbl.textContent = `${padIdx}/${padTotal}`;
+      if (counter) counter.textContent = `${padIdx} / ${padTotal}`;
+
+      const cue = document.getElementById('scroll-explore-cue');
+      const cueLbl = document.getElementById('scroll-explore-label');
+      const cueSub = document.getElementById('scroll-explore-sub');
+      const endActions = document.getElementById('hero-menu-end-actions');
+      const isLast = idx >= items.length - 1;
+
+      if (cue && cueLbl && cueSub) {
+        if (isLast) {
+          cue.classList.add('opacity-0', 'pointer-events-none');
+        } else {
+          cue.classList.remove('opacity-0', 'pointer-events-none');
+          cueLbl.textContent = 'Scroll to explore';
+          const nextItem = items[idx + 1];
+          cueSub.textContent = nextItem ? `Next: ${nextItem.name} (₹${nextItem.price})` : 'Discover our cold & craft menu';
+        }
+      }
+      if (endActions) {
+        if (isLast) endActions.classList.remove('hidden');
+        else endActions.classList.add('hidden');
+      }
+
+      if (idx !== activeHeroMenuIdx) {
+        activeHeroMenuIdx = idx;
+        const item = items[idx];
+        const stage = document.getElementById('hero-menu-stage');
+        const catEl = document.getElementById('hero-menu-cat');
+        const priceEl = document.getElementById('hero-menu-price');
+        const titleEl = document.getElementById('hero-menu-title');
+        const descEl = document.getElementById('hero-menu-desc');
+
+        if (catEl) catEl.textContent = `${padIdx} • ${item.category}${item.featured ? ' • Signature' : ''}`;
+        if (priceEl) priceEl.textContent = fmtINR(item.price);
+        if (titleEl) titleEl.textContent = item.name;
+        if (descEl) descEl.textContent = formatDrinkRecipeLine(item);
+
+        if (stage) {
+          stage.classList.remove('menu-swap-in');
+          void stage.offsetWidth;
+          stage.classList.add('menu-swap-in');
+        }
+        renderHeroMenuDots(items, idx);
+      }
+    }
+
+    function onOpeningScroll() {
+      if (!isOpeningActive || openingScrollRaf) return;
+      openingScrollRaf = true;
+      requestAnimationFrame(updateOpeningMenuByScroll);
+    }
+
+    function scrollOpeningMenuTo(index) {
+      const track = document.getElementById('menu-scroll-track');
+      if (!track) return;
+      const items = getShowcaseMenuItems();
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const frac = items.length <= 1 ? 0 : (index + 0.05) / items.length;
+      const clampedFrac = index >= items.length - 1 ? 1 : Math.min(1, Math.max(0, index === 0 ? 0 : frac));
+      window.scrollTo({ top: track.offsetTop + clampedFrac * maxScroll, behavior: 'smooth' });
+    }
 
     function initOpeningLanding() {
       const video = document.getElementById('opening-video');
       const topCta = document.getElementById('opening-top-cta-label');
       if (topCta) topCta.textContent = isUnlocked ? 'Return to POS' : 'Enter POS';
 
+      activeHeroMenuIdx = -1;
       if (video) {
         video.muted = true;
         video.play().catch(() => {});
       }
+      updateOpeningMenuByScroll();
     }
 
     function enterAppFromOpening() {
@@ -3952,6 +4156,7 @@
       if (video) video.pause();
       document.getElementById('opening-landing').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
       renderPinOverlay();
       renderAll();
     }
@@ -3961,8 +4166,12 @@
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('pin-lock-overlay').classList.add('hidden');
       document.getElementById('opening-landing').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
       initOpeningLanding();
     }
+
+    window.addEventListener('scroll', onOpeningScroll, { passive: true });
+    window.addEventListener('resize', onOpeningScroll, { passive: true });
 
     window.addEventListener('DOMContentLoaded', () => {
       initOpeningLanding();
