@@ -74,13 +74,29 @@
       }
     }
 
-    html,
+    html {
+      background-color: #09090B;
+      color: #FAFAFA;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       background-color: #09090B;
       color: #FAFAFA;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: auto;
       overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     .num {
@@ -185,7 +201,7 @@
   <!-- ===================================================================== -->
   <!-- TAP / CLICK-TO-EXPLORE OPENING PAGE & LIVE MENU SHOWCASE              -->
   <!-- ===================================================================== -->
-  <section id="opening-landing" onclick="stepOpeningMenu(1)"
+  <section id="opening-landing" onclick="stepOpeningMenu(1)" style="touch-action: none;"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
     <!-- Responsive Video Stage: Full-frame studio fit on mobile (<768px), full-bleed cover on desktop (md+) -->
@@ -270,7 +286,11 @@
           </p>
         </div>
 
-        <!-- Tap to Explore More Pill + Prev / Next Controls -->
+        <!-- Mobile Scrollable Interactive Drink Picker Strip (Thumb-Friendly, hidden on desktop) -->
+        <div id="hero-menu-pills" onclick="event.stopPropagation()" style="touch-action: pan-x;"
+          class="w-full max-w-full overflow-x-auto no-scrollbar flex md:hidden items-center gap-1.5 py-0.5 pr-4"></div>
+
+        <!-- Swipe / Tap to Explore More Pill + Prev / Next Controls -->
         <div class="flex items-center justify-start gap-2">
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(-1)" aria-label="Previous drink"
             class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
@@ -289,8 +309,7 @@
               </svg>
             </span>
             <div>
-              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#FAFAFA]">Tap to explore
-                more</div>
+              <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#FAFAFA]">Swipe or tap to explore</div>
               <div id="tap-explore-next" class="text-[10px] text-[#D4D4D8]">Next: Iced Americano</div>
             </div>
           </button>
@@ -4394,15 +4413,37 @@
 
     function renderHeroMenuDots(items, activeIdx) {
       const wrap = document.getElementById('hero-menu-dots');
-      if (!wrap) return;
-      wrap.innerHTML = items.map((item, idx) => {
-        const isActive = idx === activeIdx;
-        return `
-          <button type="button" onclick="setOpeningMenuIndex(${idx})" title="${item.name}" class="p-0.5 flex items-center justify-center" aria-label="${item.name}">
-            <span class="${isActive ? 'w-2 h-5 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#71717A] hover:bg-[#D4D4D8]'} rounded-full transition-all duration-300"></span>
-          </button>
-        `;
-      }).join('');
+      if (wrap) {
+        wrap.innerHTML = items.map((item, idx) => {
+          const isActive = idx === activeIdx;
+          return `
+            <button type="button" onclick="setOpeningMenuIndex(${idx})" title="${item.name}" class="p-0.5 flex items-center justify-center" aria-label="${item.name}">
+              <span class="${isActive ? 'w-2 h-5 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#71717A] hover:bg-[#D4D4D8]'} rounded-full transition-all duration-300"></span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const pills = document.getElementById('hero-menu-pills');
+      if (pills) {
+        pills.innerHTML = items.map((item, idx) => {
+          const isActive = idx === activeIdx;
+          const shortLabel = item.name.replace(/^Iced\s+/i, '');
+          return `
+            <button type="button" onclick="setOpeningMenuIndex(${idx})" data-pill-idx="${idx}"
+              class="tap-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all ${isActive
+                ? 'bg-[#231A14] text-[#FAFAFA] shadow-md'
+                : 'bg-[#231A14]/10 hover:bg-[#231A14]/20 text-[#231A14] border border-[#231A14]/15'}">
+              ${String(idx + 1).padStart(2, '0')} ${shortLabel}
+            </button>
+          `;
+        }).join('');
+        const activeBtn = pills.querySelector(`[data-pill-idx="${activeIdx}"]`);
+        if (activeBtn) {
+          const targetLeft = activeBtn.offsetLeft - (pills.clientWidth - activeBtn.clientWidth) / 2;
+          pills.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
     }
 
     function renderOpeningMenuUI(animate = true) {
@@ -4468,19 +4509,37 @@
       const landing = document.getElementById('opening-landing');
       if (!landing || landing.dataset.swipeBound) return;
       landing.dataset.swipeBound = '1';
-      let sx = 0, sy = 0;
+      let sx = 0, sy = 0, startedInPills = false;
       landing.addEventListener('touchstart', (e) => {
         if (!e.touches || !e.touches.length) return;
         sx = e.touches[0].clientX;
         sy = e.touches[0].clientY;
+        startedInPills = Boolean(e.target && e.target.closest && e.target.closest('#hero-menu-pills'));
       }, { passive: true });
       landing.addEventListener('touchend', (e) => {
-        if (!isOpeningActive || !e.changedTouches || !e.changedTouches.length) return;
+        if (!isOpeningActive || startedInPills || !e.changedTouches || !e.changedTouches.length) return;
         const dx = e.changedTouches[0].clientX - sx;
         const dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        if (absY >= 28 && absY >= absX) {
+          lastSwipeAt = Date.now();
+          stepOpeningMenu(dy < 0 ? 1 : -1, true);
+        } else if (absX >= 34 && absX > absY) {
           lastSwipeAt = Date.now();
           stepOpeningMenu(dx < 0 ? 1 : -1, true);
+        }
+      }, { passive: true });
+      let lastWheelAt = 0;
+      landing.addEventListener('wheel', (e) => {
+        if (!isOpeningActive) return;
+        if (e.target && e.target.closest && e.target.closest('#hero-menu-pills')) return;
+        const now = Date.now();
+        if (now - lastWheelAt < 340) return;
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (Math.abs(delta) > 16) {
+          lastWheelAt = now;
+          stepOpeningMenu(delta > 0 ? 1 : -1, true);
         }
       }, { passive: true });
     }
