@@ -148,7 +148,7 @@
       <div class="flex items-center gap-2">
         <div onclick="event.stopPropagation()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/70 backdrop-blur-md border border-[#27272A] text-[11px] num text-[#A1A1AA]">
           <span class="text-[#71717A] uppercase tracking-wider text-[10px]">Menu</span>
-          <span id="hero-menu-counter" class="text-[#FAFAFA] font-bold">01 / 07</span>
+          <span id="hero-menu-counter" class="text-[#FAFAFA] font-bold">01 / 06</span>
         </div>
         <button type="button" onclick="event.stopPropagation(); enterAppFromOpening()"
           class="tap-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-extrabold shadow-lg shadow-black/40">
@@ -218,7 +218,7 @@
         <div class="flex-1 h-1 bg-[#27272A]/80 rounded-full overflow-hidden backdrop-blur-sm">
           <div id="opening-scroll-bar" class="h-full bg-[#FAFAFA] w-0 rounded-full transition-all duration-300"></div>
         </div>
-        <span id="opening-menu-progress-label" class="num text-[11px] font-bold text-[#D4D4D8] w-12 text-right">01/07</span>
+        <span id="opening-menu-progress-label" class="num text-[11px] font-bold text-[#D4D4D8] w-12 text-right">01/06</span>
       </div>
     </div>
 
@@ -4058,8 +4058,8 @@
       const source = (state && Array.isArray(state.menu) && state.menu.length)
         ? state.menu
         : getDefaultMenu();
-      const filtered = source.filter(m => m && m.active !== false && m.category !== 'Add-On');
-      return filtered.length ? filtered : getDefaultMenu();
+      const icedOnly = source.filter(m => m && m.active !== false && m.category === 'Iced');
+      return icedOnly.length ? icedOnly : getDefaultMenu().filter(m => m.category === 'Iced');
     }
 
     function getDrinkDescription(item) {
