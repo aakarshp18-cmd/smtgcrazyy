@@ -162,7 +162,7 @@
 
     <!-- Full-Bleed Continuous Showcase Video (hardware-composited native loop + tap-to-jump) -->
     <div class="absolute inset-0 bg-[#09090B] pointer-events-none overflow-hidden">
-      <video id="opening-video" src="Creating_coffee_video_sequence_b0c4a6a6.mp4" autoplay loop muted playsinline
+      <video id="opening-video" src="WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4" autoplay loop muted playsinline
         webkit-playsinline disableRemotePlayback preload="auto"
         style="transform: translate3d(0,0,0); backface-visibility: hidden;"
         class="w-full h-full object-cover pointer-events-none"></video>
@@ -4203,12 +4203,12 @@
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
     const VIDEO_SEGMENT_MAP = {
-      menu_vanilla: { start: 0.0, end: 4.05 },
-      menu_americano: { start: 4.10, end: 5.75 },
-      menu_sf_vanilla: { start: 5.80, end: 7.50 },
-      menu_vietnamese: { start: 7.55, end: 9.40 },
-      menu_iced_mocha: { start: 9.45, end: 11.30 },
-      menu_biscoff: { start: 11.35, end: 13.04 }
+      menu_vanilla: { start: 0.0, end: 3.10 },
+      menu_americano: { start: 3.15, end: 4.75 },
+      menu_sf_vanilla: { start: 4.80, end: 6.15 },
+      menu_vietnamese: { start: 6.20, end: 7.95 },
+      menu_iced_mocha: { start: 8.00, end: 9.65 },
+      menu_biscoff: { start: 9.70, end: 14.93 }
     };
 
     let isOpeningActive = true;
@@ -4221,14 +4221,14 @@
     let openingSyncTimer = null;
 
     function getVideoSegmentBounds(idx, total, duration, itemId) {
-      const safeDur = isFinite(duration) && duration > 0 ? duration : 13.04;
+      const safeDur = isFinite(duration) && duration > 0 ? duration : 14.93;
       if (itemId && VIDEO_SEGMENT_MAP[itemId]) {
         const mapped = VIDEO_SEGMENT_MAP[itemId];
         const start = Math.max(0, Math.min(safeDur - 0.25, mapped.start));
         const end = Math.max(start + 0.2, Math.min(safeDur, mapped.end));
         return { start, end };
       }
-      if (!safeDur || total <= 0) return { start: 0, end: 4.05 };
+      if (!safeDur || total <= 0) return { start: 0, end: 3.10 };
       const slice = safeDur / total;
       const start = Math.max(0, idx * slice);
       const end = Math.min(safeDur, (idx + 1) * slice);
@@ -4275,7 +4275,7 @@
     function seekVideoToMenuSegment(idx, total, itemId) {
       const video = document.getElementById('opening-video');
       if (!video) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 13.04;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 14.93;
       const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
       if (video.readyState < 1) {
         pendingSeekTarget = bounds.start;
@@ -4291,7 +4291,7 @@
       if (!video || video.seeking || video.paused) return;
       const items = getShowcaseMenuItems();
       if (!items.length) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 13.04;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 14.93;
       const timeIdx = resolveShowcaseIdxForTime(video.currentTime, items, dur);
       if (timeIdx !== activeHeroMenuIdx) {
         activeHeroMenuIdx = timeIdx;
