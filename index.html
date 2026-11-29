@@ -162,13 +162,10 @@
   <section id="opening-landing" onclick="stepOpeningMenu(1)"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
-    <!-- Full-Bleed Double-Buffered Coffee Showcase Videos (seamless zero-glitch crossfade) -->
+    <!-- Full-Bleed Continuous Showcase Video (native hardware loop + tap-to-jump) -->
     <div class="absolute inset-0 bg-[#09090B] pointer-events-none overflow-hidden">
-      <video id="opening-video-a" src="Showcasing_iced_coffee_drinks_video_c33523c5.mp4" autoplay muted playsinline
-        webkit-playsinline preload="auto" style="will-change: opacity;"
-        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 ease-out opacity-100 z-[1]"></video>
-      <video id="opening-video-b" muted playsinline webkit-playsinline preload="auto" style="will-change: opacity;"
-        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 ease-out opacity-0 z-0"></video>
+      <video id="opening-video" src="Showcasing_iced_coffee_drinks_video_c33523c5.mp4" autoplay loop muted playsinline
+        webkit-playsinline preload="auto" class="w-full h-full object-cover pointer-events-none"></video>
     </div>
 
     <!-- Clean Minimalist Contrast Scrim -->
@@ -4205,64 +4202,35 @@
     // =========================================================================
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
-    const OPENING_VIDEO_SRC = 'Showcasing_iced_coffee_drinks_video_c33523c5.mp4';
-    const ITEM_HOLD_PAUSE_MS = 1600;
     const VIDEO_SEGMENT_MAP = {
-      menu_vanilla: { start: 0.0, holdAt: 4.30, end: 4.65 },
-      menu_americano: { start: 4.70, holdAt: 6.35, end: 6.70 },
-      menu_sf_vanilla: { start: 6.75, holdAt: 8.35, end: 8.70 },
-      menu_vietnamese: { start: 8.75, holdAt: 10.30, end: 10.65 },
-      menu_iced_mocha: { start: 10.70, holdAt: 12.40, end: 12.75 },
-      menu_biscoff: { start: 12.90, holdAt: 14.70, end: 14.95 }
+      menu_vanilla: { start: 0.0, end: 4.65 },
+      menu_americano: { start: 4.70, end: 6.70 },
+      menu_sf_vanilla: { start: 6.75, end: 8.70 },
+      menu_vietnamese: { start: 8.75, end: 10.65 },
+      menu_iced_mocha: { start: 10.70, end: 12.75 },
+      menu_biscoff: { start: 12.90, end: 15.04 }
     };
 
     let isOpeningActive = true;
     let activeHeroMenuIdx = 0;
-    let activeVideoSlot = 'a';
     let openingVideoListenersBound = false;
-    let openingVideoBlobUrl = null;
-    let activeSegmentBounds = { start: 0, holdAt: 4.30, end: 4.65 };
-    let openingTransitionSeq = 0;
-    let standbyPrearmTarget = null;
-    let standbyPrearmReady = false;
-    let isCrossfading = false;
     let openingRafId = null;
-    let itemHoldTimer = null;
-    let isItemHolding = false;
-    let heldPauseIdx = -1;
-
-    function clearItemHoldPause() {
-      if (itemHoldTimer) {
-        clearTimeout(itemHoldTimer);
-        itemHoldTimer = null;
-      }
-      isItemHolding = false;
-    }
-
-    function getOpeningVideos() {
-      const a = document.getElementById('opening-video-a');
-      const b = document.getElementById('opening-video-b');
-      if (!a || !b) return { active: a || b, standby: null };
-      return activeVideoSlot === 'a'
-        ? { active: a, standby: b }
-        : { active: b, standby: a };
-    }
+    let isManualSeeking = false;
+    let manualSeekTimer = null;
 
     function getVideoSegmentBounds(idx, total, duration, itemId) {
       const safeDur = isFinite(duration) && duration > 0 ? duration : 15.04;
       if (itemId && VIDEO_SEGMENT_MAP[itemId]) {
         const mapped = VIDEO_SEGMENT_MAP[itemId];
-        const start = Math.max(0, Math.min(safeDur - 0.3, mapped.start));
-        const end = Math.max(start + 0.25, Math.min(safeDur - 0.04, mapped.end));
-        const holdAt = Math.max(start + 0.15, Math.min(end - 0.12, mapped.holdAt));
-        return { start, holdAt, end };
+        const start = Math.max(0, Math.min(safeDur - 0.25, mapped.start));
+        const end = Math.max(start + 0.2, Math.min(safeDur, mapped.end));
+        return { start, end };
       }
-      if (!safeDur || total <= 0) return { start: 0, holdAt: 4.30, end: 4.65 };
+      if (!safeDur || total <= 0) return { start: 0, end: 4.65 };
       const slice = safeDur / total;
       const start = Math.max(0, idx * slice);
-      const end = Math.min(safeDur - 0.04, (idx + 1) * slice);
-      const holdAt = Math.max(start + 0.15, end - 0.25);
-      return { start, holdAt, end };
+      const end = Math.min(safeDur, (idx + 1) * slice);
+      return { start, end };
     }
 
     function resolveShowcaseIdxForTime(currentTime, items, duration) {
@@ -4276,156 +4244,27 @@
       return 0;
     }
 
-    function ensureStandbySource(videoEl) {
-      if (!videoEl) return Promise.resolve(false);
-      const desiredSrc = openingVideoBlobUrl || OPENING_VIDEO_SRC;
-      const currentAssigned = videoEl.dataset.assignedSrc || videoEl.getAttribute('src') || '';
-      if (currentAssigned === desiredSrc && videoEl.readyState >= 1) {
-        return Promise.resolve(true);
-      }
-      return new Promise((resolve) => {
-        let done = false;
-        const finish = (ok) => {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          resolve(ok);
-        };
-        const timer = setTimeout(() => finish(videoEl.readyState >= 1), 1500);
-        videoEl.addEventListener('loadeddata', () => finish(true), { once: true });
-        videoEl.addEventListener('error', () => finish(false), { once: true });
-        videoEl.dataset.assignedSrc = desiredSrc;
-        videoEl.src = desiredSrc;
-        videoEl.load();
-      });
-    }
-
-    function seekVideoCleanly(videoEl, targetTime) {
-      if (!videoEl) return Promise.resolve(false);
-      return new Promise((resolve) => {
-        if (videoEl.readyState >= 2 && Math.abs(videoEl.currentTime - targetTime) < 0.04) {
-          resolve(true);
-          return;
-        }
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          resolve(true);
-        };
-        const timer = setTimeout(finish, 800);
-        videoEl.addEventListener('seeked', finish, { once: true });
-        try {
-          videoEl.currentTime = targetTime;
-        } catch (e) {
-          finish();
-        }
-      });
-    }
-
-    async function prearmStandbyReset(seq) {
-      const { standby } = getOpeningVideos();
-      if (!standby || seq !== openingTransitionSeq || !isOpeningActive) return;
-      const items = getShowcaseMenuItems();
-      const firstBounds = getVideoSegmentBounds(0, items.length, 15.04, items[0] && items[0].id);
-      standbyPrearmReady = false;
-      standbyPrearmTarget = firstBounds.start;
-      standby.pause();
-      await ensureStandbySource(standby);
-      if (seq !== openingTransitionSeq || !isOpeningActive) return;
-      await seekVideoCleanly(standby, firstBounds.start);
-      if (seq !== openingTransitionSeq || !isOpeningActive) return;
-      standbyPrearmReady = true;
-    }
-
-    async function transitionToSegment(bounds, isLoopWrap = false) {
-      const { active, standby } = getOpeningVideos();
-      if (!active) return;
-
-      clearItemHoldPause();
-      activeSegmentBounds = bounds;
-      const seq = ++openingTransitionSeq;
-      standbyPrearmReady = false;
-
-      if (!standby) {
-        if (!active.seeking) {
-          try { active.currentTime = bounds.start; } catch (e) { }
-          active.play().catch(() => { });
-        }
-        return;
-      }
-
-      isCrossfading = true;
-
-      const alreadyWarm = isLoopWrap
-        && standbyPrearmTarget !== null
-        && Math.abs(standbyPrearmTarget - bounds.start) < 0.04
-        && standby.readyState >= 2
-        && Math.abs(standby.currentTime - bounds.start) < 0.08;
-
-      if (!alreadyWarm) {
-        await ensureStandbySource(standby);
-        if (seq !== openingTransitionSeq || !isOpeningActive) {
-          isCrossfading = false;
-          return;
-        }
-        await seekVideoCleanly(standby, bounds.start);
-        if (seq !== openingTransitionSeq || !isOpeningActive) {
-          isCrossfading = false;
-          return;
-        }
-      }
-
-      standby.muted = true;
-      await standby.play().catch(() => { });
-      if (seq !== openingTransitionSeq || !isOpeningActive) {
-        standby.pause();
-        isCrossfading = false;
-        return;
-      }
-
-      requestAnimationFrame(() => {
-        if (seq !== openingTransitionSeq || !isOpeningActive) return;
-        standby.classList.remove('opacity-0', 'z-0');
-        standby.classList.add('opacity-100', 'z-[1]');
-        active.classList.remove('opacity-100', 'z-[1]');
-        active.classList.add('opacity-0', 'z-0');
-        activeVideoSlot = activeVideoSlot === 'a' ? 'b' : 'a';
-
-        setTimeout(() => {
-          if (seq !== openingTransitionSeq) return;
-          active.pause();
-          isCrossfading = false;
-          prearmStandbyReset(seq);
-        }, 320);
-      });
-    }
-
     function seekVideoToMenuSegment(idx, total, itemId) {
-      const { active } = getOpeningVideos();
-      if (!active) return;
-      const dur = isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
+      const video = document.getElementById('opening-video');
+      if (!video) return;
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
       const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
-      transitionToSegment(bounds, false);
-    }
 
-    function triggerItemHoldPause(activeVideo, itemIdx) {
-      if (!activeVideo || isItemHolding || heldPauseIdx === itemIdx) return;
-      heldPauseIdx = itemIdx;
-      isItemHolding = true;
-      activeVideo.pause();
-      clearTimeout(itemHoldTimer);
-      const holdSeq = openingTransitionSeq;
-      itemHoldTimer = setTimeout(() => {
-        itemHoldTimer = null;
-        isItemHolding = false;
-        if (!isOpeningActive || isCrossfading || holdSeq !== openingTransitionSeq) return;
-        const cur = getOpeningVideos().active;
-        if (cur === activeVideo) {
-          cur.play().catch(() => { });
-        }
-      }, ITEM_HOLD_PAUSE_MS);
+      isManualSeeking = true;
+      if (manualSeekTimer) clearTimeout(manualSeekTimer);
+      manualSeekTimer = setTimeout(() => {
+        isManualSeeking = false;
+        manualSeekTimer = null;
+      }, 900);
+
+      try {
+        video.currentTime = bounds.start;
+      } catch (e) {
+        isManualSeeking = false;
+      }
+      if (video.paused) {
+        video.play().catch(() => { });
+      }
     }
 
     function startOpeningLoopMonitor() {
@@ -4435,60 +4274,21 @@
           openingRafId = null;
           return;
         }
-        const { active } = getOpeningVideos();
-        if (active && !isCrossfading && !isItemHolding && !active.seeking && !active.paused) {
+        const video = document.getElementById('opening-video');
+        if (video && !isManualSeeking && !video.seeking && !video.paused) {
           const items = getShowcaseMenuItems();
           if (items.length) {
-            const dur = isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
-            const lastItem = items[items.length - 1];
-            const lastBounds = getVideoSegmentBounds(items.length - 1, items.length, dur, lastItem && lastItem.id);
-
-            // Wrap seamlessly back to item 0 after the final item finishes
-            if (active.currentTime >= lastBounds.end - 0.05) {
-              activeHeroMenuIdx = 0;
-              heldPauseIdx = -1;
-              const firstBounds = getVideoSegmentBounds(0, items.length, dur, items[0] && items[0].id);
-              renderOpeningMenuUI(true);
-              transitionToSegment(firstBounds, true);
-              openingRafId = requestAnimationFrame(tick);
-              return;
-            }
-
-            // Keep UI synchronized as video moves continuously across drinks
-            const timeIdx = resolveShowcaseIdxForTime(active.currentTime, items, dur);
+            const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 15.04;
+            const timeIdx = resolveShowcaseIdxForTime(video.currentTime, items, dur);
             if (timeIdx !== activeHeroMenuIdx) {
               activeHeroMenuIdx = timeIdx;
-              heldPauseIdx = -1;
               renderOpeningMenuUI(true);
-            }
-
-            // Slight natural pause on each settled drink before continuing
-            const curItem = items[activeHeroMenuIdx];
-            const curBounds = getVideoSegmentBounds(activeHeroMenuIdx, items.length, dur, curItem && curItem.id);
-            activeSegmentBounds = curBounds;
-            if (heldPauseIdx !== activeHeroMenuIdx && active.currentTime >= curBounds.holdAt) {
-              triggerItemHoldPause(active, activeHeroMenuIdx);
             }
           }
         }
         openingRafId = requestAnimationFrame(tick);
       };
       openingRafId = requestAnimationFrame(tick);
-    }
-
-    async function preloadShowcaseVideo() {
-      if (openingVideoBlobUrl) return;
-      try {
-        const res = await fetch(OPENING_VIDEO_SRC);
-        if (!res.ok) return;
-        const blob = await res.blob();
-        openingVideoBlobUrl = URL.createObjectURL(blob);
-        // Never interrupt the visible active video — upgrade standby silently
-        const { standby } = getOpeningVideos();
-        if (standby && isOpeningActive && !isCrossfading) {
-          prearmStandbyReset(openingTransitionSeq);
-        }
-      } catch (e) { }
     }
 
     const HERO_DRINK_DESCRIPTIONS = {
@@ -4601,25 +4401,17 @@
 
     function renderOpeningMenuShowcase(animate = true, seekVideo = true) {
       renderOpeningMenuUI(animate);
-      const items = getShowcaseMenuItems();
-      if (!items.length) return;
-      const item = items[activeHeroMenuIdx];
-      const { active } = getOpeningVideos();
-      const dur = active && isFinite(active.duration) && active.duration > 0 ? active.duration : 15.04;
-      const bounds = getVideoSegmentBounds(activeHeroMenuIdx, items.length, dur, item.id);
       if (seekVideo) {
-        heldPauseIdx = -1;
-        seekVideoToMenuSegment(activeHeroMenuIdx, items.length, item.id);
-      } else {
-        activeSegmentBounds = bounds;
-        prearmStandbyReset(openingTransitionSeq);
+        const items = getShowcaseMenuItems();
+        if (!items.length) return;
+        const item = items[activeHeroMenuIdx];
+        seekVideoToMenuSegment(activeHeroMenuIdx, items.length, item && item.id);
       }
     }
 
     function stepOpeningMenu(delta = 1) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
-      clearItemHoldPause();
       activeHeroMenuIdx = (activeHeroMenuIdx + delta + items.length) % items.length;
       renderOpeningMenuShowcase(true, true);
     }
@@ -4627,68 +4419,47 @@
     function setOpeningMenuIndex(index) {
       const items = getShowcaseMenuItems();
       if (!items.length) return;
-      clearItemHoldPause();
       activeHeroMenuIdx = Math.max(0, Math.min(items.length - 1, index));
       renderOpeningMenuShowcase(true, true);
     }
 
     function initOpeningLanding() {
-      const { active, standby } = getOpeningVideos();
+      const video = document.getElementById('opening-video');
       const topCta = document.getElementById('opening-top-cta-label');
       if (topCta) topCta.textContent = isUnlocked ? 'Return to POS' : 'Enter POS';
 
-      clearItemHoldPause();
-      heldPauseIdx = -1;
-
-      if (active) {
-        active.muted = true;
+      if (video) {
+        video.muted = true;
+        video.loop = true;
         if (!openingVideoListenersBound) {
           openingVideoListenersBound = true;
-          [active, standby].filter(Boolean).forEach((vid) => {
-            vid.muted = true;
-            vid.addEventListener('ended', () => {
-              const cur = getOpeningVideos().active;
-              if (!isOpeningActive || cur !== vid || isCrossfading) return;
-              const items = getShowcaseMenuItems();
-              activeHeroMenuIdx = 0;
-              heldPauseIdx = -1;
-              renderOpeningMenuUI(true);
-              const firstBounds = getVideoSegmentBounds(0, items.length, vid.duration || 15.04, items[0] && items[0].id);
-              transitionToSegment(firstBounds, true);
-            });
+          video.addEventListener('seeked', () => {
+            isManualSeeking = false;
+            if (manualSeekTimer) {
+              clearTimeout(manualSeekTimer);
+              manualSeekTimer = null;
+            }
           });
-          active.addEventListener('loadedmetadata', () => {
-            if (!isOpeningActive) return;
-            const items = getShowcaseMenuItems();
-            const item = items[activeHeroMenuIdx];
-            activeSegmentBounds = getVideoSegmentBounds(
-              activeHeroMenuIdx,
-              items.length,
-              active.duration || 15.04,
-              item && item.id
-            );
-            prearmStandbyReset(openingTransitionSeq);
-          }, { once: true });
-          preloadShowcaseVideo();
         }
-        active.play().catch(() => { });
+        video.play().catch(() => { });
       }
       startOpeningLoopMonitor();
-      renderOpeningMenuShowcase(false, activeHeroMenuIdx !== 0);
+      renderOpeningMenuShowcase(false, false);
     }
 
     function enterAppFromOpening() {
       isOpeningActive = false;
-      clearItemHoldPause();
-      openingTransitionSeq += 1;
-      isCrossfading = false;
+      isManualSeeking = false;
+      if (manualSeekTimer) {
+        clearTimeout(manualSeekTimer);
+        manualSeekTimer = null;
+      }
       if (openingRafId) {
         cancelAnimationFrame(openingRafId);
         openingRafId = null;
       }
-      const { active, standby } = getOpeningVideos();
-      if (active) active.pause();
-      if (standby) standby.pause();
+      const video = document.getElementById('opening-video');
+      if (video) video.pause();
       document.getElementById('opening-landing').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       renderPinOverlay();
