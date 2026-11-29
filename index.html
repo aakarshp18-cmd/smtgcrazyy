@@ -132,19 +132,19 @@
       </div>
 
       <button type="button" onclick="enterAppFromOpening()"
-        class="tap-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141416]/80 hover:bg-[#1C1C1F] border border-[#3F3F46] backdrop-blur-md text-xs font-bold text-[#FAFAFA]">
-        <span id="opening-top-cta-label">Skip to POS</span>
+        class="tap-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs font-extrabold shadow-lg shadow-black/40">
+        <span id="opening-top-cta-label">Enter POS</span>
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
     </div>
 
-    <!-- Bottom Hero Title + Loading Status + Enter CTA -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <!-- Bottom Hero Title -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-12 flex flex-col justify-end">
       <div class="max-w-xl space-y-3">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/80 border border-[#3F3F46] backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
-          <span id="hero-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#D4D4D8] animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
           <span>SomethingCrazy • Signature Pour</span>
         </div>
         <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
@@ -153,24 +153,6 @@
         <p class="text-sm sm:text-base text-[#D4D4D8] max-w-md leading-relaxed">
           Double-shot espresso, Madagascar vanilla &amp; chilled Indiranagar precision — powering live POS, recipe stock, and co-founder split.
         </p>
-      </div>
-
-      <!-- Loading Card & Enter POS Button -->
-      <div class="w-full md:w-80 bg-[#141416]/85 backdrop-blur-md border border-[#27272A] rounded-2xl p-4 space-y-3 shadow-2xl shadow-black/60">
-        <div class="flex items-center justify-between text-xs">
-          <span id="hero-loading-status" class="font-semibold text-[#D4D4D8]">Preparing shift workspace…</span>
-          <span id="hero-loading-pct" class="num font-bold text-[#FAFAFA]">0%</span>
-        </div>
-        <div class="w-full h-1.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden">
-          <div id="hero-loading-bar" class="h-full bg-[#FAFAFA] w-0 rounded-full transition-all duration-150"></div>
-        </div>
-        <button type="button" onclick="enterAppFromOpening()"
-          class="tap-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] text-xs sm:text-sm font-extrabold">
-          <span id="opening-main-cta-label">Enter POS &amp; Backend</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
       </div>
     </div>
 
@@ -3949,74 +3931,23 @@
     }
 
     // =========================================================================
-    // 8. LOADING HERO OPENING PAGE CONTROLLER
+    // 8. HERO OPENING PAGE CONTROLLER
     // =========================================================================
     let isOpeningActive = true;
-    let heroLoadInterval = null;
-    let heroLoadProgress = 0;
-
-    function updateHeroLoadingUI(pct, ready) {
-      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-      const bar = document.getElementById('hero-loading-bar');
-      const pctEl = document.getElementById('hero-loading-pct');
-      const statusEl = document.getElementById('hero-loading-status');
-      const dotEl = document.getElementById('hero-status-dot');
-
-      if (bar) bar.style.width = `${clamped}%`;
-      if (pctEl) pctEl.textContent = `${clamped}%`;
-      if (statusEl) {
-        if (ready || clamped >= 100) {
-          statusEl.textContent = 'Shift workspace ready';
-        } else if (clamped >= 60) {
-          statusEl.textContent = 'Loading recipes & stock…';
-        } else {
-          statusEl.textContent = 'Preparing shift workspace…';
-        }
-      }
-      if (dotEl && (ready || clamped >= 100)) {
-        dotEl.className = 'w-1.5 h-1.5 rounded-full bg-[#FAFAFA]';
-      }
-    }
-
-    function startHeroLoadingSequence(video) {
-      if (heroLoadInterval) clearInterval(heroLoadInterval);
-      heroLoadProgress = 0;
-      updateHeroLoadingUI(0, false);
-
-      heroLoadInterval = setInterval(() => {
-        const videoReady = video && video.readyState >= 3;
-        const step = videoReady ? 14 : 6;
-        const cap = videoReady ? 100 : 88;
-        heroLoadProgress = Math.min(cap, heroLoadProgress + step);
-        updateHeroLoadingUI(heroLoadProgress, heroLoadProgress >= 100);
-
-        if (heroLoadProgress >= 100) {
-          clearInterval(heroLoadInterval);
-          heroLoadInterval = null;
-        }
-      }, 90);
-    }
 
     function initOpeningLanding() {
       const video = document.getElementById('opening-video');
       const topCta = document.getElementById('opening-top-cta-label');
-      const mainCta = document.getElementById('opening-main-cta-label');
-      if (topCta) topCta.textContent = isUnlocked ? 'Return to POS' : 'Skip to POS';
-      if (mainCta) mainCta.textContent = isUnlocked ? 'Return to POS' : 'Enter POS & Backend';
+      if (topCta) topCta.textContent = isUnlocked ? 'Return to POS' : 'Enter POS';
 
       if (video) {
         video.muted = true;
         video.play().catch(() => {});
       }
-      startHeroLoadingSequence(video);
     }
 
     function enterAppFromOpening() {
       isOpeningActive = false;
-      if (heroLoadInterval) {
-        clearInterval(heroLoadInterval);
-        heroLoadInterval = null;
-      }
       const video = document.getElementById('opening-video');
       if (video) video.pause();
       document.getElementById('opening-landing').classList.add('hidden');
