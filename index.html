@@ -138,18 +138,16 @@
 
     @keyframes menuSwapIn {
       0% {
-        opacity: 0;
-        transform: translateY(14px);
+        opacity: 0.72;
       }
 
       100% {
         opacity: 1;
-        transform: translateY(0);
       }
     }
 
     .menu-swap-in {
-      animation: menuSwapIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: menuSwapIn 0.22s ease-out forwards;
     }
   </style>
 </head>
@@ -170,8 +168,10 @@
         class="w-full h-full object-cover pointer-events-none"></video>
     </div>
 
-    <!-- Clean Minimalist Contrast Scrim -->
-    <div class="absolute inset-0 pointer-events-none z-[2] bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/10 to-[#09090B]/45">
+    <!-- Clean Minimalist Contrast Scrim (keeps glass bright while bottom text is crystal clear) -->
+    <div class="absolute inset-x-0 top-0 h-28 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/70 to-transparent">
+    </div>
+    <div class="absolute inset-x-0 bottom-0 h-[54%] pointer-events-none z-[2] bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/65 to-transparent">
     </div>
 
     <!-- Top Brand Bar -->
@@ -223,7 +223,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
 
         <!-- Dynamic Menu Item Display (Changes smoothly with video or tap) -->
-        <div id="hero-menu-stage" class="max-w-2xl space-y-2.5 sm:space-y-3 pr-6 sm:pr-0">
+        <div id="hero-menu-stage" class="max-w-3xl space-y-2 sm:space-y-2.5 pr-6 sm:pr-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="hero-menu-badge"
               class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416]/90 border border-[#3F3F46] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4D4D8]">
@@ -233,11 +233,11 @@
           </div>
 
           <h1 id="hero-menu-title"
-            class="text-3xl sm:text-6xl font-extrabold tracking-tight text-[#FAFAFA] leading-[1.02]">
+            class="text-2xl sm:text-[44px] font-extrabold tracking-tight text-[#FAFAFA] leading-[1.08]">
             Iced Vanilla Latte
           </h1>
 
-          <p id="hero-menu-desc" class="text-sm sm:text-base text-[#E4E4E7] max-w-lg leading-relaxed">
+          <p id="hero-menu-desc" class="text-sm sm:text-base text-[#E4E4E7] max-w-xl leading-relaxed">
             Silky chilled milk swirled with Madagascar vanilla and rich espresso roast.
           </p>
 
@@ -4205,12 +4205,12 @@
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
     const VIDEO_SEGMENT_MAP = {
-      menu_vanilla: { start: 0.0, end: 4.65 },
-      menu_americano: { start: 4.70, end: 6.70 },
-      menu_sf_vanilla: { start: 6.75, end: 8.70 },
-      menu_vietnamese: { start: 8.75, end: 10.65 },
-      menu_iced_mocha: { start: 10.70, end: 12.75 },
-      menu_biscoff: { start: 12.90, end: 15.04 }
+      menu_vanilla: { start: 0.0, end: 4.80 },
+      menu_americano: { start: 4.85, end: 7.10 },
+      menu_sf_vanilla: { start: 7.15, end: 9.25 },
+      menu_vietnamese: { start: 9.30, end: 11.10 },
+      menu_iced_mocha: { start: 11.15, end: 13.10 },
+      menu_biscoff: { start: 13.15, end: 15.04 }
     };
 
     let isOpeningActive = true;
@@ -4220,6 +4220,7 @@
     let manualSeekSeq = 0;
     let manualSeekTimer = null;
     let pendingSeekTarget = null;
+    let openingSyncTimer = null;
 
     function getVideoSegmentBounds(idx, total, duration, itemId) {
       const safeDur = isFinite(duration) && duration > 0 ? duration : 15.04;
@@ -4466,6 +4467,8 @@
         }
         video.play().catch(() => { });
       }
+      if (openingSyncTimer) clearInterval(openingSyncTimer);
+      openingSyncTimer = setInterval(syncShowcaseToVideoTime, 125);
       renderOpeningMenuShowcase(false, false);
     }
 
@@ -4473,6 +4476,10 @@
       isOpeningActive = false;
       isManualSeeking = false;
       pendingSeekTarget = null;
+      if (openingSyncTimer) {
+        clearInterval(openingSyncTimer);
+        openingSyncTimer = null;
+      }
       if (manualSeekTimer) {
         clearTimeout(manualSeekTimer);
         manualSeekTimer = null;
