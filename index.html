@@ -249,9 +249,9 @@
       </div>
     </div>
 
-    <!-- Desktop Fixed Left Edge Page Navigation Dots (Iced • Hot • Co-Founders • About Us) -->
+    <!-- Desktop Fixed Right Edge Page Navigation Dots (Iced • Hot • Co-Founders • About Us) -->
     <nav id="side-page-nav-dots" onclick="event.stopPropagation()" aria-label="Section navigation"
-      class="hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-2.5 px-2 py-3 rounded-full bg-[#09090B]/75 backdrop-blur-md border border-[#27272A]/85 shadow-xl shadow-black/20">
+      class="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-2.5 px-2 py-3 rounded-full bg-[#09090B]/75 backdrop-blur-md border border-[#27272A]/85 shadow-xl shadow-black/20">
     </nav>
 
     <!-- =================================================================== -->
@@ -273,7 +273,7 @@
       </div>
 
       <div id="hero-menu-dots-iced" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
+        class="absolute right-3 bottom-20 md:right-5 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
       </div>
 
       <div
@@ -355,7 +355,7 @@
       </div>
 
       <div id="hero-menu-dots-hot" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
+        class="absolute right-3 bottom-20 md:right-5 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
       </div>
 
       <div
@@ -4686,7 +4686,7 @@
             <button type="button" onclick="scrollToOpeningSection('${sec.key}')" aria-label="Jump to ${sec.label}" title="${sec.label}"
               class="group relative p-1 flex items-center justify-center focus:outline-none">
               <span class="${isActive ? 'w-2 h-6 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#A1A1AA]/65 group-hover:bg-[#FAFAFA]'} rounded-full transition-all duration-300"></span>
-              <span class="pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-full bg-[#09090B]/90 border border-[#27272A] text-[10px] font-bold uppercase tracking-[0.14em] text-[#FAFAFA] whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+              <span class="pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-full bg-[#09090B]/90 border border-[#27272A] text-[10px] font-bold uppercase tracking-[0.14em] text-[#FAFAFA] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
                 ${sec.label}
               </span>
             </button>
