@@ -1,11 +1,15 @@
-const CACHE_NAME = 'smtgcrazy-v20';
+const CACHE_NAME = 'smtgcrazy-v24';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/icon-192.png',
   '/icon-512.png',
-  '/icon.svg'
+  '/icon.svg',
+  '/three.min.js',
+  '/founder-aakarsh.png',
+  '/founder-eshan.png',
+  '/founders-banner.png'
 ];
 
 self.addEventListener('install', (event) => {

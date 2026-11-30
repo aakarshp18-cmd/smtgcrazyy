@@ -200,7 +200,7 @@
 <body class="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
 
   <!-- ===================================================================== -->
-  <!-- SMOOTH 2-SECTION SHOWCASE (ICED DRINKS -> MOUSE SCROLL -> HOT DRINKS) -->
+  <!-- SMOOTH 4-SECTION SHOWCASE (ICED -> HOT -> CO-FOUNDERS -> ABOUT US)   -->
   <!-- ===================================================================== -->
   <div id="opening-landing" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;"
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden no-scrollbar bg-[#09090B] text-[#FAFAFA] select-none">
@@ -394,7 +394,7 @@
             </button>
 
             <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C4B40] pl-1">
-              Scroll up for Iced Drinks
+              Scroll for Co-Founders
             </span>
           </div>
         </div>
@@ -406,6 +406,163 @@
           </div>
           <span id="opening-menu-progress-label-hot"
             class="num text-[11px] font-bold text-[#18181B] w-11 text-right">01/02</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: CO-FOUNDERS (INTERACTIVE THREE.JS PARTICLE SCATTER)      -->
+    <!-- =================================================================== -->
+    <section id="section-founders"
+      class="relative w-full h-[100dvh] shrink-0 overflow-hidden bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col">
+
+      <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          class="absolute -left-24 top-1/4 w-[38rem] h-[38rem] rounded-full bg-[#D9B89C]/20 blur-[120px]"></div>
+        <div
+          class="absolute -right-24 top-1/4 w-[38rem] h-[38rem] rounded-full bg-[#E5D3B3]/30 blur-[130px]"></div>
+        <div
+          class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#EBE3D5] via-[#EBE3D5]/55 to-transparent"></div>
+      </div>
+
+      <!-- Compact Section Header (Clears Fixed Top Brand Bar) -->
+      <div
+        class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-[max(4.4rem,calc(env(safe-area-inset-top)+3.6rem))] sm:pt-20 text-center space-y-1.5 pointer-events-none shrink-0">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#231A14]/8 border border-[#231A14]/15 text-[10px] font-bold uppercase tracking-[0.22em] text-[#5C4B40]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
+          <span>Co-Founders • Interactive Showcase</span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight text-[#231A14] leading-tight">
+          Aakarsh P &amp; Eshan Kalyankar
+        </h2>
+        <p class="text-[11px] sm:text-xs text-[#5C4B40] font-semibold">
+          Move cursor or drag across portraits to scatter &amp; reform particles
+        </p>
+      </div>
+
+      <!-- Interactive Three.js WebGL Particle Stage (Left: Aakarsh P, Right: Eshan Kalyankar) -->
+      <div id="founders-stage" class="relative flex-1 w-full min-h-0 overflow-hidden">
+        <canvas id="founders-particles-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
+
+        <!-- Bottom Left / Right Founder Labels + Scroll Down to About Us Cue -->
+        <div
+          class="relative z-10 h-full max-w-6xl w-full mx-auto px-3 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-7 flex flex-col justify-end pointer-events-none">
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-8 items-end">
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="px-3.5 sm:px-5 py-2 rounded-2xl bg-[#FBF9F4]/85 backdrop-blur-md border border-[#231A14]/15 shadow-lg shadow-[#231A14]/10">
+                <div class="text-xs sm:text-base font-extrabold tracking-tight text-[#231A14]">Aakarsh P</div>
+                <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7A4E2D] mt-0.5">
+                  Co-Founder
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center text-center">
+              <div
+                class="px-3.5 sm:px-5 py-2 rounded-2xl bg-[#FBF9F4]/85 backdrop-blur-md border border-[#231A14]/15 shadow-lg shadow-[#231A14]/10">
+                <div class="text-xs sm:text-base font-extrabold tracking-tight text-[#231A14]">Eshan Kalyankar</div>
+                <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C4B40] mt-0.5">
+                  Co-Founder
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-2.5">
+            <button type="button" onclick="scrollToOpeningSection('about')"
+              class="pointer-events-auto tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#231A14] hover:bg-[#3A2C22] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5F2EB] shadow-md shadow-[#231A14]/20">
+              <span>Scroll for About Us</span>
+              <svg class="w-3 h-3 animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: ABOUT US (HD BANNER PHOTO OF BOTH — NO SCATTER)          -->
+    <!-- =================================================================== -->
+    <section id="section-about"
+      class="relative w-full h-[100dvh] shrink-0 overflow-y-auto overflow-x-hidden no-scrollbar bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col justify-center">
+
+      <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          class="absolute -left-24 top-1/4 w-[36rem] h-[36rem] rounded-full bg-[#D9B89C]/25 blur-[125px]"></div>
+        <div
+          class="absolute -right-24 bottom-1/4 w-[36rem] h-[36rem] rounded-full bg-[#E5D3B3]/35 blur-[130px]"></div>
+      </div>
+
+      <div
+        class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-[max(4.4rem,calc(env(safe-area-inset-top)+3.5rem))] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:py-16 my-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center">
+
+          <!-- Left Column: Crisp HD Cutout Photo of Founders Holding smtCrazy Banner -->
+          <div class="lg:col-span-6 flex flex-col items-center justify-center">
+            <img src="/founders-banner.png" alt="Aakarsh and Eshan holding the smtCrazy Crafting Coffee banner"
+              loading="eager" decoding="async"
+              class="w-full max-w-[340px] sm:max-w-[460px] lg:max-w-full max-h-[30dvh] sm:max-h-[40dvh] lg:max-h-[68dvh] h-auto object-contain select-none drop-shadow-[0_18px_36px_rgba(35,26,20,0.22)]" />
+            <div class="mt-2 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C4B40]">
+              <span>Aakarsh P</span>
+              <span class="text-[#9E6B43]">•</span>
+              <span>Eshan Kalyankar</span>
+            </div>
+          </div>
+
+          <!-- Right Column: About Us Editorial Story -->
+          <div class="lg:col-span-6 flex flex-col items-start text-left space-y-2.5 sm:space-y-3.5">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#231A14]/8 border border-[#231A14]/15 text-[10px] font-bold uppercase tracking-[0.22em] text-[#5C4B40]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
+              <span>About Us</span>
+            </div>
+
+            <h2 class="text-lg sm:text-3xl font-extrabold tracking-tight text-[#231A14] leading-snug">
+              Two friends. One random idea. A whole lot of coffee.
+            </h2>
+
+            <div class="space-y-2 sm:space-y-3 text-xs sm:text-[15px] text-[#3D3028] font-medium leading-relaxed">
+              <p>
+                SMTGCRAZY started with a simple thought — what if we built something of our own?
+              </p>
+              <p>
+                After our first startup idea didn't quite work out, a random holiday during the break between our 4th and 5th semesters turned into the start of something unexpected.
+              </p>
+              <p>
+                It began with conversations, crazy ideas and a little courage to try something different. What was supposed to be a small side hustle slowly became SMTGCRAZY.
+              </p>
+              <p>
+                Built by Aakarsh and Eshan, this little venture is a reflection of our friendship, our love for creating things and our willingness to figure it all out along the way.
+              </p>
+              <p>
+                We're still learning, experimenting and growing, one cup at a time.
+              </p>
+            </div>
+
+            <p class="pt-0.5 text-xs sm:text-base font-extrabold text-[#231A14]">
+              A small beginning, a shared dream, and coffee brewed with heart. ☕
+            </p>
+
+            <div class="pt-1.5 flex flex-wrap items-center gap-2">
+              <button type="button" onclick="scrollToOpeningSection('founders')"
+                class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#231A14]/8 hover:bg-[#231A14]/15 border border-[#231A14]/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231A14]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Co-Founders</span>
+              </button>
+              <button type="button" onclick="scrollToOpeningSection('iced')"
+                class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#231A14] hover:bg-[#3A2C22] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F2EB]">
+                <span>Back to Top</span>
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -1725,6 +1882,7 @@
   <!-- ===================================================================== -->
   <!-- APPLICATION LOGIC & PERSISTENCE ENGINE                                -->
   <!-- ===================================================================== -->
+  <script src="/three.min.js"></script>
   <script>
     const STORAGE_KEY = 'smtgcrazy_backend_v4_eshaan_aakarsh';
     const SESSION_OP_KEY = 'smtgcrazy_unlocked_cofounder';
@@ -4494,6 +4652,14 @@
       const counter = document.getElementById('hero-menu-counter');
       if (!counter) return;
       const key = visibleOpeningSection;
+      if (key === 'founders') {
+        counter.textContent = 'Co-Founders';
+        return;
+      }
+      if (key === 'about') {
+        counter.textContent = 'About Us';
+        return;
+      }
       const items = getShowcaseMenuItems(key);
       if (!items.length) return;
       const idx = OPENING_SECTIONS[key].activeIdx;
@@ -4604,11 +4770,14 @@
       scrollAnimRaf = requestAnimationFrame(frame);
     }
 
+    const OPENING_SECTION_ORDER = ['iced', 'hot', 'founders', 'about'];
+
     function scrollToOpeningSection(sectionKey) {
       const landing = document.getElementById('opening-landing');
       if (!landing) return;
       const sectionH = landing.clientHeight || window.innerHeight;
-      smoothScrollLandingTo(sectionKey === 'hot' ? sectionH : 0, 680);
+      const idx = Math.max(0, OPENING_SECTION_ORDER.indexOf(sectionKey));
+      smoothScrollLandingTo(idx * sectionH, 680);
     }
 
     function setupSmoothOpeningScroll() {
@@ -4618,29 +4787,38 @@
 
       landing.addEventListener('scroll', () => {
         const sectionH = landing.clientHeight || window.innerHeight;
-        const nextSection = landing.scrollTop >= sectionH * 0.5 ? 'hot' : 'iced';
+        const idx = Math.max(0, Math.min(OPENING_SECTION_ORDER.length - 1, Math.round(landing.scrollTop / sectionH)));
+        const nextSection = OPENING_SECTION_ORDER[idx];
         if (nextSection !== visibleOpeningSection) {
           visibleOpeningSection = nextSection;
           updateTopMenuCounter();
         }
+        updateFoundersParticlesLoopState();
       }, { passive: true });
 
-      // Smooth 1-gesture mouse wheel glide between Iced Drinks and Hot Drinks
+      // Smooth 1-gesture mouse wheel glide across Iced -> Hot -> Co-Founders -> About Us
       let lastWheelNavAt = 0;
       landing.addEventListener('wheel', (e) => {
         if (!isOpeningActive) return;
         if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
         if (Math.abs(e.deltaY) < 8) return;
+        const aboutSec = document.getElementById('section-about');
+        if (visibleOpeningSection === 'about' && aboutSec && aboutSec.scrollHeight > aboutSec.clientHeight + 8) {
+          if ((e.deltaY < 0 && aboutSec.scrollTop > 2) || (e.deltaY > 0 && aboutSec.scrollTop + aboutSec.clientHeight < aboutSec.scrollHeight - 2)) {
+            return;
+          }
+        }
         e.preventDefault();
         const now = Date.now();
         if (now - lastWheelNavAt < 720) return;
         const sectionH = landing.clientHeight || window.innerHeight;
-        if (e.deltaY > 0 && landing.scrollTop < sectionH - 20) {
+        const currentIdx = Math.max(0, Math.min(OPENING_SECTION_ORDER.length - 1, Math.round(landing.scrollTop / sectionH)));
+        if (e.deltaY > 0 && currentIdx < OPENING_SECTION_ORDER.length - 1) {
           lastWheelNavAt = now;
-          smoothScrollLandingTo(sectionH, 680);
-        } else if (e.deltaY < 0 && landing.scrollTop > 20) {
+          smoothScrollLandingTo((currentIdx + 1) * sectionH, 680);
+        } else if (e.deltaY < 0 && currentIdx > 0) {
           lastWheelNavAt = now;
-          smoothScrollLandingTo(0, 680);
+          smoothScrollLandingTo((currentIdx - 1) * sectionH, 680);
         }
       }, { passive: false });
 
@@ -4656,16 +4834,19 @@
 
       landing.addEventListener('touchend', (e) => {
         if (!isOpeningActive) return;
-        if (e.target && e.target.closest && (e.target.closest('#hero-menu-pills-iced') || e.target.closest('#hero-menu-pills-hot'))) return;
+        if (e.target && e.target.closest && (
+          e.target.closest('#hero-menu-pills-iced') ||
+          e.target.closest('#hero-menu-pills-hot') ||
+          e.target.closest('#founders-particles-canvas')
+        )) return;
         if (touchEndTimer) clearTimeout(touchEndTimer);
         touchEndTimer = setTimeout(() => {
           const sectionH = landing.clientHeight || window.innerHeight;
           const pos = landing.scrollTop;
-          if (pos > 16 && pos < sectionH - 16) {
-            const target = visibleOpeningSection === 'iced'
-              ? (pos > sectionH * 0.18 ? sectionH : 0)
-              : (pos < sectionH * 0.82 ? 0 : sectionH);
-            smoothScrollLandingTo(target, 420);
+          const nearestIdx = Math.max(0, Math.min(OPENING_SECTION_ORDER.length - 1, Math.round(pos / sectionH)));
+          const nearestTop = nearestIdx * sectionH;
+          if (Math.abs(pos - nearestTop) > 16) {
+            smoothScrollLandingTo(nearestTop, 420);
           }
         }, 90);
       }, { passive: true });
@@ -4755,6 +4936,7 @@
               if (vid && vid.paused) vid.play().catch(() => { });
             });
           }
+          updateFoundersParticlesLoopState();
         });
       }
 
@@ -4762,6 +4944,8 @@
       openingSyncTimer = setInterval(syncAllShowcaseVideos, 125);
       renderCollectionUI('iced', false);
       renderCollectionUI('hot', false);
+      initFoundersParticles();
+      updateFoundersParticlesLoopState();
     }
 
     function enterAppFromOpening() {
@@ -4785,6 +4969,7 @@
         const video = document.getElementById(sec.videoId);
         if (video) video.pause();
       });
+      updateFoundersParticlesLoopState();
       document.getElementById('opening-landing').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       renderPinOverlay();
@@ -4799,20 +4984,686 @@
       initOpeningLanding();
     }
 
+    // =========================================================================
+    // 9. CO-FOUNDERS: THREE.JS WEBGL INTERACTIVE PARTICLE SCATTER ENGINE
+    // =========================================================================
+    const COFFEE_GLOW_PALETTE = [
+      [0.776, 0.490, 0.243], // Warm Caramel (rich against off-white)
+      [0.647, 0.482, 0.286], // Roasted Latte Cream / Biscuit
+      [0.710, 0.537, 0.180], // Muted Gold
+      [0.247, 0.149, 0.094]  // Deep Espresso Brown
+    ];
+
+    const FOUNDERS_VERTEX_SHADER = `
+      attribute vec3 aOrigColor;
+      attribute vec3 aToneColor;
+      attribute float aSize;
+      attribute float aEnergy;
+      attribute vec2 aVel;
+      attribute float aAmbient;
+
+      uniform float uPixelRatio;
+      uniform float uPointScale;
+      uniform float uTime;
+
+      varying vec3 vOrigColor;
+      varying vec3 vToneColor;
+      varying float vEnergy;
+      varying vec2 vVelDir;
+      varying float vSpeed;
+      varying float vAmbient;
+
+      void main() {
+        vOrigColor = aOrigColor;
+        vToneColor = aToneColor;
+        vEnergy = aEnergy;
+        vAmbient = aAmbient;
+
+        float spd = length(aVel);
+        vSpeed = spd;
+        vVelDir = spd > 0.001 ? (aVel / spd) : vec2(1.0, 0.0);
+
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+
+        float breathe = 1.0 + 0.06 * sin(uTime * 1.8 + position.x * 2.1 + position.y * 1.7);
+        float stretch = 1.0 + min(spd * 0.24, 1.45) + aEnergy * 0.42;
+        float distAtten = 10.0 / max(1.0, -mvPosition.z);
+        gl_PointSize = clamp(aSize * uPointScale * uPixelRatio * distAtten * breathe * stretch, 1.5, 42.0);
+      }
+    `;
+
+    const FOUNDERS_FRAGMENT_SHADER = `
+      varying vec3 vOrigColor;
+      varying vec3 vToneColor;
+      varying float vEnergy;
+      varying vec2 vVelDir;
+      varying float vSpeed;
+      varying float vAmbient;
+
+      void main() {
+        vec2 uv = gl_PointCoord - vec2(0.5);
+
+        float stretchAmt = min(vSpeed * 0.20, 0.72);
+        vec2 dir = vec2(vVelDir.x, -vVelDir.y);
+        vec2 perp = vec2(-dir.y, dir.x);
+        float along = dot(uv, dir);
+        float across = dot(uv, perp);
+
+        float tailStretch = along < 0.0 ? (1.0 + stretchAmt * 1.65) : (1.0 + stretchAmt * 0.45);
+        vec2 warped = vec2(along / tailStretch, across * (1.0 + stretchAmt * 0.45));
+        float distSq = dot(warped, warped);
+
+        if (distSq > 0.25) discard;
+
+        float core = exp(-distSq * 14.0);
+        float halo = smoothstep(0.25, 0.01, distSq) * (0.24 + 0.30 * vEnergy);
+        float intensity = clamp(core + halo, 0.0, 1.0);
+
+        float toneBlend = mix(0.03, 0.54, clamp(vEnergy * 1.15, 0.0, 1.0));
+        if (vAmbient > 0.5) {
+          toneBlend = 0.94;
+          intensity *= 0.42;
+        }
+
+        vec3 color = mix(vOrigColor, vToneColor, toneBlend);
+        gl_FragColor = vec4(color, intensity);
+      }
+    `;
+
+    const foundersParticleState = {
+      initialized: false,
+      loading: false,
+      running: false,
+      rafId: null,
+      renderer: null,
+      scene: null,
+      camera: null,
+      clouds: [],
+      stageW: 1,
+      stageH: 1,
+      worldW: 8,
+      worldH: 6,
+      lastTime: 0,
+      pointer: {
+        active: false,
+        wx: 0,
+        wy: 0,
+        targetWx: 0,
+        targetWy: 0,
+        vx: 0,
+        vy: 0,
+        speed: 0,
+        hoverStrength: 0
+      }
+    };
+
+    function getFoundersPortraitLayout() {
+      const worldW = foundersParticleState.worldW;
+      const worldH = foundersParticleState.worldH;
+      const imgAspect = 935 / 1024;
+      const isNarrow = foundersParticleState.stageW < 640;
+
+      const maxHByHeight = worldH * (isNarrow ? 0.62 : 0.72);
+      const maxHByWidth = (worldW * 0.43) / imgAspect;
+      const portraitH = Math.min(maxHByHeight, maxHByWidth);
+      const portraitW = portraitH * imgAspect;
+      const centerOffsetX = Math.max(portraitW * 0.56, worldW * 0.235);
+      const centerY = worldH * (isNarrow ? 0.09 : 0.075);
+
+      return { portraitW, portraitH, centerOffsetX, centerY };
+    }
+
+    function applyCloudLayout(cloud) {
+      const { portraitW, portraitH, centerOffsetX, centerY } = getFoundersPortraitLayout();
+      const cx = cloud.side === 'left' ? -centerOffsetX : centerOffsetX;
+      const cy = centerY;
+      cloud.centerX = cx;
+      cloud.centerY = cy;
+      cloud.portraitH = portraitH;
+      cloud.portraitW = portraitW;
+
+      const count = cloud.count;
+      for (let i = 0; i < count; i++) {
+        const ox = cx + cloud.normX[i] * portraitW;
+        const oy = cy + cloud.normY[i] * portraitH;
+        const oz = cloud.normZ[i];
+        cloud.origPos[i * 3] = ox;
+        cloud.origPos[i * 3 + 1] = oy;
+        cloud.origPos[i * 3 + 2] = oz;
+        if (!cloud.hasInitialLayout) {
+          cloud.positions[i * 3] = ox;
+          cloud.positions[i * 3 + 1] = oy;
+          cloud.positions[i * 3 + 2] = oz;
+        }
+      }
+      cloud.hasInitialLayout = true;
+      if (cloud.geometry) {
+        cloud.geometry.attributes.position.needsUpdate = true;
+      }
+    }
+
+    function resizeFoundersParticlesRenderer() {
+      const canvas = document.getElementById('founders-particles-canvas');
+      const stage = document.getElementById('founders-stage');
+      if (!canvas || !stage || !foundersParticleState.renderer || !foundersParticleState.camera) return;
+
+      const w = Math.max(240, stage.clientWidth || window.innerWidth);
+      const h = Math.max(240, stage.clientHeight || window.innerHeight * 0.72);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      foundersParticleState.stageW = w;
+      foundersParticleState.stageH = h;
+      foundersParticleState.renderer.setPixelRatio(dpr);
+      foundersParticleState.renderer.setSize(w, h, false);
+
+      const cam = foundersParticleState.camera;
+      cam.aspect = w / h;
+      cam.updateProjectionMatrix();
+
+      const vFovRad = (cam.fov * Math.PI) / 180;
+      const worldH = 2 * Math.tan(vFovRad / 2) * cam.position.z;
+      foundersParticleState.worldH = worldH;
+      foundersParticleState.worldW = worldH * cam.aspect;
+
+      const pointScale = Math.max(0.85, Math.min(2.35, (h / 580) * (w < 640 ? 1.05 : 1.35)));
+      foundersParticleState.clouds.forEach((cloud) => {
+        applyCloudLayout(cloud);
+        if (cloud.material) {
+          cloud.material.uniforms.uPixelRatio.value = dpr;
+          cloud.material.uniforms.uPointScale.value = pointScale;
+        }
+      });
+    }
+
+    function buildParticleCloudFromImage(img, side) {
+      const isCompact = (foundersParticleState.stageW || window.innerWidth) < 768;
+      const sampleW = isCompact ? 148 : 194;
+      const sampleH = Math.round((img.height / img.width) * sampleW);
+
+      const off = document.createElement('canvas');
+      off.width = sampleW;
+      off.height = sampleH;
+      const ctx = off.getContext('2d', { willReadFrequently: true });
+      ctx.clearRect(0, 0, sampleW, sampleH);
+      ctx.drawImage(img, 0, 0, sampleW, sampleH);
+      const imgData = ctx.getImageData(0, 0, sampleW, sampleH).data;
+
+      const pts = [];
+      for (let y = 0; y < sampleH; y++) {
+        for (let x = 0; x < sampleW; x++) {
+          const idx = (y * sampleW + x) * 4;
+          const a = imgData[idx + 3];
+          if (a < 28) continue;
+
+          const r = imgData[idx] / 255;
+          const g = imgData[idx + 1] / 255;
+          const b = imgData[idx + 2] / 255;
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          const jitterX = (Math.random() - 0.5) * 0.48;
+          const jitterY = (Math.random() - 0.5) * 0.48;
+          const nx = (x + 0.5 + jitterX) / sampleW - 0.5;
+          const ny = 0.5 - (y + 0.5 + jitterY) / sampleH;
+          const nz = (lum - 0.45) * 0.18 + (Math.random() - 0.5) * 0.08;
+
+          const isUpperFace = ny > 0.10;
+          const toneIdx = Math.floor(Math.random() * COFFEE_GLOW_PALETTE.length);
+          const tone = COFFEE_GLOW_PALETTE[toneIdx];
+
+          pts.push({
+            nx,
+            ny,
+            nz,
+            r,
+            g,
+            b,
+            tr: tone[0],
+            tg: tone[1],
+            tb: tone[2],
+            size: (isUpperFace ? 1.85 : 2.15) + Math.random() * 1.45,
+            weight: (isUpperFace ? 0.92 : 0.72) + Math.random() * 0.52,
+            swirl: Math.random() > 0.5 ? 1 : -1,
+            ambient: 0
+          });
+        }
+      }
+
+      const ambientCount = isCompact ? 120 : 210;
+      for (let i = 0; i < ambientCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const rad = 0.34 + Math.random() * 0.24;
+        const tone = COFFEE_GLOW_PALETTE[i % COFFEE_GLOW_PALETTE.length];
+        pts.push({
+          nx: Math.cos(angle) * rad * 0.85,
+          ny: Math.sin(angle) * rad,
+          nz: (Math.random() - 0.5) * 0.32,
+          r: tone[0],
+          g: tone[1],
+          b: tone[2],
+          tr: tone[0],
+          tg: tone[1],
+          tb: tone[2],
+          size: 1.5 + Math.random() * 2.1,
+          weight: 0.52 + Math.random() * 0.45,
+          swirl: i % 2 === 0 ? 1 : -1,
+          ambient: 1
+        });
+      }
+
+      const count = pts.length;
+      const positions = new Float32Array(count * 3);
+      const origPos = new Float32Array(count * 3);
+      const velocities = new Float32Array(count * 3);
+      const origColors = new Float32Array(count * 3);
+      const toneColors = new Float32Array(count * 3);
+      const sizes = new Float32Array(count);
+      const energies = new Float32Array(count);
+      const vel2D = new Float32Array(count * 2);
+      const ambientArr = new Float32Array(count);
+      const normX = new Float32Array(count);
+      const normY = new Float32Array(count);
+      const normZ = new Float32Array(count);
+      const weights = new Float32Array(count);
+      const swirls = new Float32Array(count);
+
+      for (let i = 0; i < count; i++) {
+        const p = pts[i];
+        normX[i] = p.nx;
+        normY[i] = p.ny;
+        normZ[i] = p.nz;
+        weights[i] = p.weight;
+        swirls[i] = p.swirl;
+        origColors[i * 3] = p.r;
+        origColors[i * 3 + 1] = p.g;
+        origColors[i * 3 + 2] = p.b;
+        toneColors[i * 3] = p.tr;
+        toneColors[i * 3 + 1] = p.tg;
+        toneColors[i * 3 + 2] = p.tb;
+        sizes[i] = p.size;
+        ambientArr[i] = p.ambient;
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('aOrigColor', new THREE.BufferAttribute(origColors, 3));
+      geometry.setAttribute('aToneColor', new THREE.BufferAttribute(toneColors, 3));
+      geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+      geometry.setAttribute('aEnergy', new THREE.BufferAttribute(energies, 1));
+      geometry.setAttribute('aVel', new THREE.BufferAttribute(vel2D, 2));
+      geometry.setAttribute('aAmbient', new THREE.BufferAttribute(ambientArr, 1));
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const material = new THREE.ShaderMaterial({
+        vertexShader: FOUNDERS_VERTEX_SHADER,
+        fragmentShader: FOUNDERS_FRAGMENT_SHADER,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.NormalBlending,
+        uniforms: {
+          uPixelRatio: { value: dpr },
+          uPointScale: { value: 1.3 },
+          uTime: { value: 0 }
+        }
+      });
+
+      const points = new THREE.Points(geometry, material);
+      points.frustumCulled = false;
+
+      const cloud = {
+        side,
+        count,
+        normX,
+        normY,
+        normZ,
+        weights,
+        swirls,
+        ambientArr,
+        positions,
+        origPos,
+        velocities,
+        energies,
+        vel2D,
+        geometry,
+        material,
+        points,
+        hasInitialLayout: false,
+        centerX: 0,
+        centerY: 0,
+        portraitW: 2,
+        portraitH: 2.2
+      };
+
+      applyCloudLayout(cloud);
+      foundersParticleState.scene.add(points);
+      return cloud;
+    }
+
+    function updateFoundersPointerFromClient(clientX, clientY) {
+      const canvas = document.getElementById('founders-particles-canvas');
+      if (!canvas || !foundersParticleState.worldW) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ndcY = -(((clientY - rect.top) / rect.height) * 2 - 1);
+      const wx = ndcX * (foundersParticleState.worldW * 0.5);
+      const wy = ndcY * (foundersParticleState.worldH * 0.5);
+
+      const ptr = foundersParticleState.pointer;
+      if (!ptr.active) {
+        ptr.wx = wx;
+        ptr.wy = wy;
+        ptr.vx = 0;
+        ptr.vy = 0;
+      }
+      ptr.active = true;
+      ptr.targetWx = wx;
+      ptr.targetWy = wy;
+      ptr.hoverStrength = 1.0;
+    }
+
+    function bindFoundersPointerEvents() {
+      const stage = document.getElementById('founders-stage');
+      if (!stage || stage.dataset.pointerBound) return;
+      stage.dataset.pointerBound = '1';
+
+      stage.addEventListener('mousemove', (e) => {
+        updateFoundersPointerFromClient(e.clientX, e.clientY);
+      }, { passive: true });
+
+      stage.addEventListener('mouseenter', (e) => {
+        updateFoundersPointerFromClient(e.clientX, e.clientY);
+      }, { passive: true });
+
+      stage.addEventListener('mouseleave', () => {
+        foundersParticleState.pointer.active = false;
+      }, { passive: true });
+
+      const canvas = document.getElementById('founders-particles-canvas');
+      if (canvas) {
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length) {
+            updateFoundersPointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length) {
+            e.preventDefault();
+            updateFoundersPointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', () => {
+          foundersParticleState.pointer.active = false;
+        }, { passive: true });
+
+        canvas.addEventListener('touchcancel', () => {
+          foundersParticleState.pointer.active = false;
+        }, { passive: true });
+      }
+    }
+
+    function stepFoundersParticlesPhysics(dt, elapsedSec) {
+      const ptr = foundersParticleState.pointer;
+      const prevWx = ptr.wx;
+      const prevWy = ptr.wy;
+      if (ptr.active) {
+        const follow = 1 - Math.exp(-dt * 26);
+        ptr.wx += (ptr.targetWx - ptr.wx) * follow;
+        ptr.wy += (ptr.targetWy - ptr.wy) * follow;
+        const instVx = (ptr.wx - prevWx) / Math.max(dt, 0.004);
+        const instVy = (ptr.wy - prevWy) / Math.max(dt, 0.004);
+        const velLerp = 1 - Math.exp(-dt * 14);
+        ptr.vx += (instVx - ptr.vx) * velLerp;
+        ptr.vy += (instVy - ptr.vy) * velLerp;
+      } else {
+        const decay = Math.exp(-dt * 8);
+        ptr.vx *= decay;
+        ptr.vy *= decay;
+        ptr.hoverStrength *= decay;
+      }
+      ptr.speed = Math.hypot(ptr.vx, ptr.vy);
+
+      const springK = 16.5;
+      const damping = 6.2;
+
+      foundersParticleState.clouds.forEach((cloud) => {
+        const count = cloud.count;
+        const pos = cloud.positions;
+        const orig = cloud.origPos;
+        const vel = cloud.velocities;
+        const energies = cloud.energies;
+        const vel2D = cloud.vel2D;
+        const weights = cloud.weights;
+        const swirls = cloud.swirls;
+        const ambientArr = cloud.ambientArr;
+
+        const baseRadius = Math.max(0.45, cloud.portraitH * 0.27);
+        const radius = baseRadius * (1.0 + Math.min(ptr.speed * 0.032, 0.45));
+        const radiusSq = radius * radius;
+        const maxDisp = cloud.portraitH * 0.44;
+        const hasCursorEnergy = ptr.hoverStrength > 0.02 || ptr.speed > 0.02;
+
+        if (cloud.material) {
+          cloud.material.uniforms.uTime.value = elapsedSec;
+        }
+
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3;
+          const i2 = i * 2;
+          let x = pos[i3];
+          let y = pos[i3 + 1];
+          let z = pos[i3 + 2];
+          let vx = vel[i3];
+          let vy = vel[i3 + 1];
+          let vz = vel[i3 + 2];
+
+          const ox = orig[i3];
+          const oy = orig[i3 + 1];
+          const oz = orig[i3 + 2];
+          const w = weights[i];
+          const isAmbient = ambientArr[i] > 0.5;
+
+          let targetX = ox;
+          let targetY = oy;
+          if (isAmbient) {
+            const phase = elapsedSec * 0.8 + i * 0.37;
+            targetX += Math.cos(phase) * 0.06;
+            targetY += Math.sin(phase * 1.15) * 0.06;
+          }
+
+          if (hasCursorEnergy) {
+            const dx = x - ptr.wx;
+            const dy = y - ptr.wy;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < radiusSq && dSq > 1e-6) {
+              const dist = Math.sqrt(dSq);
+              const invDist = 1 / dist;
+              const nx = dx * invDist;
+              const ny = dy * invDist;
+              const fall = Math.pow(1 - dist / radius, 2.0);
+
+              const speedFactor = Math.min(ptr.speed * 1.15, 22.0);
+              const idleHover = ptr.active ? Math.min(ptr.speed * 0.55, 1.8) + 0.55 * ptr.hoverStrength : 0;
+              const push = (idleHover + speedFactor) * fall * (1.25 / w);
+
+              const swirlSign = swirls[i];
+              const curlX = -ny * swirlSign * 0.36;
+              const curlY = nx * swirlSign * 0.36;
+
+              vx += (nx + curlX) * push * dt * 8.2 + ptr.vx * fall * dt * 2.1;
+              vy += (ny + curlY) * push * dt * 8.2 + ptr.vy * fall * dt * 2.1;
+              vz += (swirlSign * 0.45 + 0.25) * push * dt * 4.5;
+            }
+          }
+
+          const k = springK * w;
+          const ax = (targetX - x) * k - vx * damping;
+          const ay = (targetY - y) * k - vy * damping;
+          const az = (oz - z) * (k * 1.18) - vz * damping;
+
+          vx += ax * dt;
+          vy += ay * dt;
+          vz += az * dt;
+
+          x += vx * dt;
+          y += vy * dt;
+          z += vz * dt;
+
+          const dOx = x - ox;
+          const dOy = y - oy;
+          const disp = Math.hypot(dOx, dOy);
+          if (disp > maxDisp) {
+            const clampScale = maxDisp / disp;
+            x = ox + dOx * clampScale;
+            y = oy + dOy * clampScale;
+            vx *= 0.65;
+            vy *= 0.65;
+          }
+
+          pos[i3] = x;
+          pos[i3 + 1] = y;
+          pos[i3 + 2] = z;
+          vel[i3] = vx;
+          vel[i3 + 1] = vy;
+          vel[i3 + 2] = vz;
+          vel2D[i2] = vx;
+          vel2D[i2 + 1] = vy;
+
+          const spd = Math.hypot(vx, vy);
+          energies[i] = Math.min(1.0, disp / (cloud.portraitH * 0.14) + spd * 0.10);
+        }
+
+        cloud.geometry.attributes.position.needsUpdate = true;
+        cloud.geometry.attributes.aEnergy.needsUpdate = true;
+        cloud.geometry.attributes.aVel.needsUpdate = true;
+      });
+    }
+
+    function renderFoundersParticlesFrame(nowMs) {
+      if (!foundersParticleState.running) {
+        foundersParticleState.rafId = null;
+        return;
+      }
+      foundersParticleState.rafId = requestAnimationFrame(renderFoundersParticlesFrame);
+
+      const prev = foundersParticleState.lastTime || nowMs;
+      const dt = Math.min(0.033, Math.max(0.004, (nowMs - prev) * 0.001));
+      foundersParticleState.lastTime = nowMs;
+
+      stepFoundersParticlesPhysics(dt, nowMs * 0.001);
+      if (foundersParticleState.renderer && foundersParticleState.scene && foundersParticleState.camera) {
+        foundersParticleState.renderer.render(foundersParticleState.scene, foundersParticleState.camera);
+      }
+    }
+
+    function updateFoundersParticlesLoopState() {
+      if (!foundersParticleState.initialized) return;
+      const landing = document.getElementById('opening-landing');
+      const sectionH = landing ? (landing.clientHeight || window.innerHeight) : window.innerHeight;
+      const foundersVisible = landing ? (landing.scrollTop >= sectionH * 1.15 && landing.scrollTop <= sectionH * 2.85) : false;
+      const shouldRun = isOpeningActive && !document.hidden && foundersVisible;
+
+      if (shouldRun && !foundersParticleState.running) {
+        foundersParticleState.running = true;
+        foundersParticleState.lastTime = performance.now();
+        resizeFoundersParticlesRenderer();
+        foundersParticleState.rafId = requestAnimationFrame(renderFoundersParticlesFrame);
+      } else if (!shouldRun && foundersParticleState.running) {
+        foundersParticleState.running = false;
+        if (foundersParticleState.rafId) {
+          cancelAnimationFrame(foundersParticleState.rafId);
+          foundersParticleState.rafId = null;
+        }
+      }
+    }
+
+    function initFoundersParticles() {
+      if (foundersParticleState.initialized || foundersParticleState.loading) return;
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('founders-particles-canvas');
+      if (!canvas) return;
+
+      foundersParticleState.loading = true;
+      try {
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: false,
+          powerPreference: 'high-performance'
+        });
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        foundersParticleState.renderer = renderer;
+        foundersParticleState.scene = scene;
+        foundersParticleState.camera = camera;
+
+        resizeFoundersParticlesRenderer();
+        bindFoundersPointerEvents();
+
+        window.addEventListener('resize', () => {
+          if (foundersParticleState.initialized) {
+            resizeFoundersParticlesRenderer();
+          }
+        }, { passive: true });
+
+        const loadImage = (src) => new Promise((resolve, reject) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = src;
+        });
+
+        Promise.all([
+          loadImage('/founder-aakarsh.png'),
+          loadImage('/founder-eshan.png')
+        ]).then(([aakarshImg, eshanImg]) => {
+          foundersParticleState.clouds.push(buildParticleCloudFromImage(aakarshImg, 'left'));
+          foundersParticleState.clouds.push(buildParticleCloudFromImage(eshanImg, 'right'));
+          foundersParticleState.initialized = true;
+          foundersParticleState.loading = false;
+          resizeFoundersParticlesRenderer();
+          renderer.render(scene, camera);
+          updateFoundersParticlesLoopState();
+        }).catch(() => {
+          foundersParticleState.loading = false;
+        });
+      } catch (e) {
+        foundersParticleState.loading = false;
+      }
+    }
+
     window.addEventListener('keydown', (e) => {
       if (!isOpeningActive) return;
       if (e.key === 'ArrowRight' || e.key === ' ') {
-        e.preventDefault();
-        stepCollectionMenu(visibleOpeningSection, 1);
+        if (visibleOpeningSection === 'iced' || visibleOpeningSection === 'hot') {
+          e.preventDefault();
+          stepCollectionMenu(visibleOpeningSection, 1);
+        }
       } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        stepCollectionMenu(visibleOpeningSection, -1);
+        if (visibleOpeningSection === 'iced' || visibleOpeningSection === 'hot') {
+          e.preventDefault();
+          stepCollectionMenu(visibleOpeningSection, -1);
+        }
       } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
-        scrollToOpeningSection('hot');
+        const cur = Math.max(0, OPENING_SECTION_ORDER.indexOf(visibleOpeningSection));
+        if (cur < OPENING_SECTION_ORDER.length - 1) {
+          scrollToOpeningSection(OPENING_SECTION_ORDER[cur + 1]);
+        }
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
         e.preventDefault();
-        scrollToOpeningSection('iced');
+        const cur = Math.max(0, OPENING_SECTION_ORDER.indexOf(visibleOpeningSection));
+        if (cur > 0) {
+          scrollToOpeningSection(OPENING_SECTION_ORDER[cur - 1]);
+        }
       }
     });
 
