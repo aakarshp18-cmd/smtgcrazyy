@@ -206,7 +206,7 @@
     class="fixed inset-0 z-40 w-full h-[100dvh] overflow-hidden bg-[#09090B] text-[#FAFAFA] select-none cursor-pointer flex flex-col justify-between">
 
     <!-- Responsive Video Stage: Full-frame studio fit on mobile (<768px), full-bleed cover on desktop (md+) -->
-    <div
+    <div id="opening-video-bg"
       class="absolute inset-0 bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
       <video id="opening-video" src="WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4" autoplay loop muted playsinline
         webkit-playsinline disableRemotePlayback preload="auto"
@@ -293,7 +293,7 @@
         <div id="hero-menu-pills" onclick="event.stopPropagation()" style="touch-action: pan-x;"
           class="w-full max-w-full overflow-x-auto no-scrollbar flex md:hidden items-center gap-1.5 py-0.5 pr-4"></div>
 
-        <!-- Prev / Next Arrow Controls -->
+        <!-- Prev / Next Arrow Controls + Down Arrow Hot Drinks Toggle -->
         <div class="flex items-center justify-start gap-2">
           <button type="button" onclick="event.stopPropagation(); stepOpeningMenu(-1)" aria-label="Previous drink"
             class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
@@ -307,6 +307,15 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
+          </button>
+
+          <button type="button" id="opening-collection-btn" onclick="event.stopPropagation(); toggleOpeningCollection()"
+            aria-label="Switch to Hot Drinks"
+            class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-xs font-bold text-[#FAFAFA] shadow-lg shadow-black/25">
+            <svg id="opening-collection-arrow" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="opening-collection-label">Hot Drinks</span>
           </button>
         </div>
       </div>
@@ -4208,15 +4217,39 @@
     // =========================================================================
     // 8. CLICK / TAP-TO-EXPLORE OPENING PAGE & MENU SHOWCASE
     // =========================================================================
-    const VIDEO_SEGMENT_MAP = {
-      menu_vanilla: { start: 0.0, end: 3.10 },
-      menu_americano: { start: 3.15, end: 4.75 },
-      menu_sf_vanilla: { start: 4.80, end: 6.15 },
-      menu_vietnamese: { start: 6.20, end: 7.95 },
-      menu_iced_mocha: { start: 8.00, end: 9.65 },
-      menu_biscoff: { start: 9.70, end: 14.93 }
+    const OPENING_COLLECTIONS = {
+      iced: {
+        src: 'WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4',
+        defaultDuration: 14.93,
+        badgeLabel: 'Iced',
+        bgClass: 'from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1]',
+        segments: {
+          menu_vanilla: { start: 0.0, end: 3.10 },
+          menu_americano: { start: 3.15, end: 4.75 },
+          menu_sf_vanilla: { start: 4.80, end: 6.15 },
+          menu_vietnamese: { start: 6.20, end: 7.95 },
+          menu_iced_mocha: { start: 8.00, end: 9.65 },
+          menu_biscoff: { start: 9.70, end: 14.93 }
+        }
+      },
+      hot: {
+        src: 'hot_drinks_showcase.mp4',
+        defaultDuration: 7.93,
+        badgeLabel: 'Hot Drinks',
+        bgClass: 'from-[#F1E4D1] via-[#EFE0CA] to-[#E9D6BC]',
+        segments: {
+          menu_cappuccino: { start: 0.0, end: 3.90 },
+          menu_hot_choc: { start: 3.95, end: 7.93 }
+        }
+      }
     };
 
+    const HOT_SHOWCASE_ITEMS = [
+      { id: 'menu_cappuccino', name: 'Cappuccino', category: 'Hot Drinks', featured: true },
+      { id: 'menu_hot_choc', name: 'Hot Chocolate', category: 'Hot Drinks', featured: true }
+    ];
+
+    let activeOpeningCollection = 'iced';
     let isOpeningActive = true;
     let activeHeroMenuIdx = 0;
     let openingVideoListenersBound = false;
@@ -4226,15 +4259,20 @@
     let pendingSeekTarget = null;
     let openingSyncTimer = null;
 
+    function getActiveCollectionConfig() {
+      return OPENING_COLLECTIONS[activeOpeningCollection] || OPENING_COLLECTIONS.iced;
+    }
+
     function getVideoSegmentBounds(idx, total, duration, itemId) {
-      const safeDur = isFinite(duration) && duration > 0 ? duration : 14.93;
-      if (itemId && VIDEO_SEGMENT_MAP[itemId]) {
-        const mapped = VIDEO_SEGMENT_MAP[itemId];
+      const cfg = getActiveCollectionConfig();
+      const safeDur = isFinite(duration) && duration > 0 ? duration : cfg.defaultDuration;
+      if (itemId && cfg.segments[itemId]) {
+        const mapped = cfg.segments[itemId];
         const start = Math.max(0, Math.min(safeDur - 0.25, mapped.start));
         const end = Math.max(start + 0.2, Math.min(safeDur, mapped.end));
         return { start, end };
       }
-      if (!safeDur || total <= 0) return { start: 0, end: 3.10 };
+      if (!safeDur || total <= 0) return { start: 0, end: safeDur || 3.10 };
       const slice = safeDur / total;
       const start = Math.max(0, idx * slice);
       const end = Math.min(safeDur, (idx + 1) * slice);
@@ -4281,7 +4319,8 @@
     function seekVideoToMenuSegment(idx, total, itemId) {
       const video = document.getElementById('opening-video');
       if (!video) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 14.93;
+      const cfg = getActiveCollectionConfig();
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : cfg.defaultDuration;
       const bounds = getVideoSegmentBounds(idx, total, dur, itemId);
       if (video.readyState < 1) {
         pendingSeekTarget = bounds.start;
@@ -4297,7 +4336,8 @@
       if (!video || video.seeking || video.paused) return;
       const items = getShowcaseMenuItems();
       if (!items.length) return;
-      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 14.93;
+      const cfg = getActiveCollectionConfig();
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : cfg.defaultDuration;
       const timeIdx = resolveShowcaseIdxForTime(video.currentTime, items, dur);
       if (timeIdx !== activeHeroMenuIdx) {
         activeHeroMenuIdx = timeIdx;
@@ -4312,11 +4352,15 @@
       menu_vietnamese: 'Rich, punchy, and caramelized with luscious sweet silkiness balancing an intense dark roast.',
       menu_iced_mocha: 'Smooth dark chocolate richness meets bright espresso notes — indulgent, silky, and balanced.',
       menu_biscoff: 'Toasted caramelized biscuit warmth with creamy spiced sweetness and a smooth coffee kick.',
+      menu_cappuccino: 'Velvety steamed microfoam over rich espresso — creamy, warm, and smoothly balanced.',
       menu_hot_mocha: 'Warm, velvety cocoa richness with bold espresso comfort in every sip.',
-      menu_hot_choc: 'Deep, cozy dark chocolate flavor with a creamy, comforting finish.'
+      menu_hot_choc: 'Deep, comforting cocoa richness with silky warm cream and a smooth dark finish.'
     };
 
     function getShowcaseMenuItems() {
+      if (activeOpeningCollection === 'hot') {
+        return HOT_SHOWCASE_ITEMS;
+      }
       const source = (state && Array.isArray(state.menu) && state.menu.length)
         ? state.menu
         : getDefaultMenu();
@@ -4331,6 +4375,45 @@
         if (bi !== -1) return 1;
         return 0;
       });
+    }
+
+    function updateOpeningCollectionControls() {
+      const isHot = activeOpeningCollection === 'hot';
+      const arrow = document.getElementById('opening-collection-arrow');
+      const lbl = document.getElementById('opening-collection-label');
+      const btn = document.getElementById('opening-collection-btn');
+      const bg = document.getElementById('opening-video-bg');
+      if (arrow) arrow.style.transform = isHot ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (lbl) lbl.textContent = isHot ? 'Iced Drinks' : 'Hot Drinks';
+      if (btn) btn.setAttribute('aria-label', isHot ? 'Switch to Iced Drinks' : 'Switch to Hot Drinks');
+      if (bg) {
+        bg.className = `absolute inset-0 bg-gradient-to-b ${getActiveCollectionConfig().bgClass} md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0`;
+      }
+    }
+
+    function setOpeningCollection(collection) {
+      const next = collection === 'hot' ? 'hot' : 'iced';
+      if (activeOpeningCollection === next) return;
+      activeOpeningCollection = next;
+      activeHeroMenuIdx = 0;
+      pendingSeekTarget = null;
+      isManualSeeking = false;
+
+      const cfg = getActiveCollectionConfig();
+      const video = document.getElementById('opening-video');
+      if (video) {
+        video.src = cfg.src;
+        video.muted = true;
+        video.loop = true;
+        video.load();
+        video.play().catch(() => { });
+      }
+      updateOpeningCollectionControls();
+      renderOpeningMenuShowcase(true, false);
+    }
+
+    function toggleOpeningCollection() {
+      setOpeningCollection(activeOpeningCollection === 'hot' ? 'iced' : 'hot');
     }
 
     function getDrinkDescription(item) {
@@ -4563,6 +4646,7 @@
       }
       if (openingSyncTimer) clearInterval(openingSyncTimer);
       openingSyncTimer = setInterval(syncShowcaseToVideoTime, 125);
+      updateOpeningCollectionControls();
       renderOpeningMenuShowcase(false, false);
     }
 

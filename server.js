@@ -26,7 +26,8 @@ const PUBLIC_FILES = new Map([
   ['/icon-512.png', 'icon-512.png'],
   ['/icon.svg', 'icon.svg'],
   ['/Iced_vanilla_latte_coffee_video_86fd2d07.mp4', 'Iced_vanilla_latte_coffee_video_86fd2d07.mp4'],
-  ['/WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4', 'WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4']
+  ['/WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4', 'WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4'],
+  ['/hot_drinks_showcase.mp4', 'hot_drinks_showcase.mp4']
 ]);
 
 const MIME_TYPES = {
