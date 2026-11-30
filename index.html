@@ -229,6 +229,10 @@
         </span>
       </div>
 
+      <div id="mobile-page-nav-dots" onclick="event.stopPropagation()" aria-label="Page navigation"
+        class="pointer-events-auto flex md:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#09090B]/80 border border-[#27272A] backdrop-blur-md">
+      </div>
+
       <div class="pointer-events-auto flex items-center gap-2">
         <div onclick="event.stopPropagation()"
           class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/80 border border-[#27272A] text-[11px] num text-[#A1A1AA]">
@@ -244,6 +248,11 @@
         </button>
       </div>
     </div>
+
+    <!-- Desktop Fixed Left Edge Page Navigation Dots (Iced • Hot • Co-Founders • About Us) -->
+    <nav id="side-page-nav-dots" onclick="event.stopPropagation()" aria-label="Section navigation"
+      class="hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-2.5 px-2 py-3 rounded-full bg-[#09090B]/75 backdrop-blur-md border border-[#27272A]/85 shadow-xl shadow-black/20">
+    </nav>
 
     <!-- =================================================================== -->
     <!-- SECTION 1: ICED DRINKS                                              -->
@@ -4658,7 +4667,48 @@
       }
     }
 
+    const OPENING_SECTION_META = [
+      { key: 'iced', label: 'Iced' },
+      { key: 'hot', label: 'Hot' },
+      { key: 'founders', label: 'Co-Founders' },
+      { key: 'about', label: 'About Us' }
+    ];
+
+    /** Render synced side (desktop) and top (mobile) page dots for the 4 landing sections. */
+    function renderPageNavDots() {
+      const sideNav = document.getElementById('side-page-nav-dots');
+      const mobileNav = document.getElementById('mobile-page-nav-dots');
+
+      if (sideNav) {
+        sideNav.innerHTML = OPENING_SECTION_META.map((sec) => {
+          const isActive = visibleOpeningSection === sec.key;
+          return `
+            <button type="button" onclick="scrollToOpeningSection('${sec.key}')" aria-label="Jump to ${sec.label}" title="${sec.label}"
+              class="group relative p-1 flex items-center justify-center focus:outline-none">
+              <span class="${isActive ? 'w-2 h-6 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#A1A1AA]/65 group-hover:bg-[#FAFAFA]'} rounded-full transition-all duration-300"></span>
+              <span class="pointer-events-none absolute left-full ml-3 px-2.5 py-1 rounded-full bg-[#09090B]/90 border border-[#27272A] text-[10px] font-bold uppercase tracking-[0.14em] text-[#FAFAFA] whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+                ${sec.label}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mobileNav) {
+        mobileNav.innerHTML = OPENING_SECTION_META.map((sec) => {
+          const isActive = visibleOpeningSection === sec.key;
+          return `
+            <button type="button" onclick="scrollToOpeningSection('${sec.key}')" aria-label="Jump to ${sec.label}" title="${sec.label}"
+              class="p-0.5 flex items-center justify-center focus:outline-none">
+              <span class="${isActive ? 'w-4 h-1.5 bg-[#FAFAFA]' : 'w-1.5 h-1.5 bg-[#A1A1AA]/60'} rounded-full transition-all duration-300"></span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
     function updateTopMenuCounter() {
+      renderPageNavDots();
       const counter = document.getElementById('hero-menu-counter');
       if (!counter) return;
       const key = visibleOpeningSection;
@@ -5161,7 +5211,7 @@
       return { portraitW, portraitH, centerOffsetX, centerY };
     }
 
-    function applyCloudLayout(cloud) {
+    function applyCloudLayout(cloud, snapParticles = false) {
       const { portraitW, portraitH, centerOffsetX, centerY } = getFoundersPortraitLayout();
       const cx = cloud.side === 'left' ? -centerOffsetX : centerOffsetX;
       const cy = centerY;
@@ -5178,10 +5228,16 @@
         cloud.origPos[i * 3] = ox;
         cloud.origPos[i * 3 + 1] = oy;
         cloud.origPos[i * 3 + 2] = oz;
-        if (!cloud.hasInitialLayout) {
+        if (!cloud.hasInitialLayout || snapParticles) {
           cloud.positions[i * 3] = ox;
           cloud.positions[i * 3 + 1] = oy;
           cloud.positions[i * 3 + 2] = oz;
+          if (snapParticles) {
+            cloud.velocities[i * 3] = 0;
+            cloud.velocities[i * 3 + 1] = 0;
+            cloud.velocities[i * 3 + 2] = 0;
+            cloud.energies[i] = 0;
+          }
         }
       }
       cloud.hasInitialLayout = true;
@@ -5189,8 +5245,13 @@
         cloud.hdMesh.position.set(cx, cy, -0.04);
         cloud.hdMesh.scale.set(portraitW, portraitH, 1);
       }
+      if (snapParticles && cloud.scatterBytes && cloud.scatterTex) {
+        cloud.scatterBytes.fill(0);
+        cloud.scatterTex.needsUpdate = true;
+      }
       if (cloud.geometry) {
         cloud.geometry.attributes.position.needsUpdate = true;
+        if (snapParticles) cloud.geometry.attributes.aEnergy.needsUpdate = true;
       }
     }
 
@@ -5201,6 +5262,7 @@
 
       const w = Math.max(240, stage.clientWidth || window.innerWidth);
       const h = Math.max(240, stage.clientHeight || window.innerHeight * 0.72);
+      const sizeChanged = Math.abs(foundersParticleState.stageW - w) > 2 || Math.abs(foundersParticleState.stageH - h) > 2;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       foundersParticleState.stageW = w;
@@ -5219,7 +5281,7 @@
 
       const pointScale = Math.max(0.95, Math.min(2.25, (h / 580) * (w < 640 ? 1.15 : 1.38)));
       foundersParticleState.clouds.forEach((cloud) => {
-        applyCloudLayout(cloud);
+        applyCloudLayout(cloud, sizeChanged);
         if (cloud.material) {
           cloud.material.uniforms.uPixelRatio.value = dpr;
           cloud.material.uniforms.uPointScale.value = pointScale;
