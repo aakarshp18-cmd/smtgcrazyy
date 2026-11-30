@@ -583,82 +583,52 @@
     <!-- ===================================================================== -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-3 sm:pt-4 space-y-4 sm:space-y-5">
 
-      <!-- KPI Summary Bar (Scrolls cleanly out of the way on phones for full POS space) -->
+      <!-- KPI Summary Bar (4 Clean Key Metrics) -->
       <section aria-label="KPI Summary">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           <!-- KPI 1: Total Sales -->
-          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-              <span>Total Sales</span>
-              <span
-                class="px-1.5 py-0.5 rounded bg-[#27272A] text-[10px] font-bold tracking-wider text-[#E4E4E7] uppercase">Revenue</span>
-            </div>
-            <div id="kpi-total-sales" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0
-            </div>
-            <div class="flex flex-wrap gap-1 mt-1.5">
-              <span id="kpi-pill-eshaanupi"
-                class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#E4E4E7]">Eshaan
-                UPI ₹0</span>
-              <span id="kpi-pill-aakarshupi"
-                class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#A1A1AA]">Aakarsh
-                UPI ₹0</span>
-              <span id="kpi-pill-cash"
-                class="num px-1.5 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-medium text-[#A1A1AA]">Cash
-                ₹0</span>
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3.5 py-2.5">
+            <div class="text-[11px] font-medium text-[#A1A1AA]">Total Sales</div>
+            <div id="kpi-total-sales" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0</div>
+            <div class="num text-[10px] text-[#71717A] truncate mt-1">
+              <span id="kpi-pill-eshaanupi">Eshaan ₹0</span> • <span id="kpi-pill-aakarshupi">Aakarsh ₹0</span> • <span id="kpi-pill-cash">Cash ₹0</span>
             </div>
           </div>
 
-          <!-- KPI 2: Cups Sold & Avg Order Value -->
-          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+          <!-- KPI 2: Cups Sold & Avg Price -->
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3.5 py-2.5">
             <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
               <span>Cups Sold</span>
-              <span id="kpi-aov-pill"
-                class="num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] text-[#E4E4E7] border border-[#3F3F46]">Avg
-                ₹0.0</span>
+              <span id="kpi-aov-pill" class="num text-[10px] font-semibold text-[#D4D4D8]">Avg ₹0.0</span>
             </div>
-            <div class="flex items-baseline justify-between mt-0.5">
-              <div>
-                <span id="kpi-cups-sold" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight">0</span>
-                <span class="text-[11px] text-[#71717A]">cups</span>
-              </div>
-              <span id="kpi-aov-status" class="text-[10px] font-semibold text-[#71717A]">Target ₹75–₹80</span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="kpi-cups-sold" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight">0</span>
+              <span class="text-[11px] text-[#71717A]">cups</span>
             </div>
-            <div class="mt-2 relative">
-              <div class="w-full h-1.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden">
-                <div id="kpi-aov-bar" class="h-full bg-[#D4D4D8] rounded-full transition-all duration-300"
-                  style="width: 0%"></div>
-              </div>
-              <div class="absolute top-0 bottom-0 w-px bg-[#FAFAFA]/60" style="left: 93.75%" title="Target ₹75"></div>
-            </div>
+            <div id="kpi-aov-status" class="text-[10px] text-[#71717A] mt-1">Live shift average</div>
           </div>
 
           <!-- KPI 3: Money Spent Today -->
-          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3.5 py-2.5">
             <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-              <span>Money Spent Today</span>
+              <span>Spent Today</span>
               <span id="kpi-lowstock-badge"
-                class="hidden px-1.5 py-0.5 rounded bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA] text-[10px] font-bold">Low
-                Stock</span>
+                class="hidden px-1.5 py-0.5 rounded bg-[#27272A] text-[#FAFAFA] text-[10px] font-bold">Low Stock</span>
             </div>
-            <div id="kpi-total-spend" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0
-            </div>
-            <div class="flex items-center gap-1.5 mt-1.5 text-[10px] font-medium text-[#A1A1AA] truncate">
-              <span id="kpi-eshaan-paid" class="num text-[#E4E4E7]">Eshaan paid ₹0</span>
-              <span class="text-[#71717A]">•</span>
-              <span id="kpi-aakarsh-paid" class="num">Aakarsh paid ₹0</span>
+            <div id="kpi-total-spend" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0</div>
+            <div class="num text-[10px] text-[#71717A] truncate mt-1">
+              <span id="kpi-eshaan-paid">Eshaan ₹0</span> • <span id="kpi-aakarsh-paid">Aakarsh ₹0</span>
             </div>
           </div>
 
           <!-- KPI 4: Net Profit & Margin -->
-          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3 py-2.5">
+          <div class="bg-[#141416] border border-[#27272A] rounded-xl px-3.5 py-2.5">
             <div class="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
-              <span>Net Profit & Margin</span>
-              <span id="kpi-margin-pill"
-                class="num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] border border-[#3F3F46] text-[#E4E4E7]">0.0%</span>
+              <span>Net Profit</span>
+              <span id="kpi-margin-pill" class="num text-[10px] font-semibold text-[#D4D4D8]">0.0%</span>
             </div>
-            <div id="kpi-net-profit" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0
-            </div>
-            <div id="kpi-cofounder-preview" class="num text-[10px] font-medium text-[#A1A1AA] truncate mt-1.5">
+            <div id="kpi-net-profit" class="num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5">₹0</div>
+            <div id="kpi-cofounder-preview" class="num text-[10px] text-[#71717A] truncate mt-1">
               Eshaan ₹0 • Aakarsh ₹0
             </div>
           </div>
@@ -666,75 +636,61 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 1: POS (POINT OF SALE & MENU MIX)                               -->
+      <!-- TAB 1: POS (CLEAN POINT OF SALE)                                    -->
       <!-- =================================================================== -->
-      <section id="panel-pos" class="tab-panel space-y-4">
+      <section id="panel-pos" class="tab-panel space-y-3.5">
 
-        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-[#FAFAFA]">Payment Destination</h2>
-              <p class="text-xs text-[#A1A1AA]">Tapping + logs revenue to the selected account and deducts exact recipe
-                stock</p>
-            </div>
+        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Payment Account</span>
             <button id="undo-tap-btn" onclick="undoLastTap()" disabled
-              class="tap-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3F3F46] bg-[#1C1C1F] hover:bg-[#27272A] text-xs font-semibold text-[#E4E4E7] disabled:opacity-35">
+              class="tap-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#27272A] bg-[#1C1C1F] hover:bg-[#27272A] text-xs font-semibold text-[#E4E4E7] disabled:opacity-35">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 7v6h6" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Undo Last</span>
+              <span>Undo</span>
             </button>
           </div>
 
-          <!-- 3-Way Payment Destination Buttons: Eshaan UPI, Aakarsh UPI, Cash -->
+          <!-- 3-Way Payment Destination Selector -->
           <div class="grid grid-cols-3 gap-2">
             <button onclick="setPaymentMethod('eshaan_upi')" id="pay-opt-eshaan_upi"
-              class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
+              class="tap-btn py-2 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
               <span id="pay-lbl-eshaan_upi" class="text-xs sm:text-sm font-bold">Eshaan UPI</span>
               <span id="pay-sub-eshaan_upi" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
             </button>
             <button onclick="setPaymentMethod('aakarsh_upi')" id="pay-opt-aakarsh_upi"
-              class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
+              class="tap-btn py-2 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
               <span id="pay-lbl-aakarsh_upi" class="text-xs sm:text-sm font-bold">Aakarsh UPI</span>
               <span id="pay-sub-aakarsh_upi" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
             </button>
             <button onclick="setPaymentMethod('cash')" id="pay-opt-cash"
-              class="tap-btn py-2.5 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
+              class="tap-btn py-2 px-2 rounded-xl border text-center flex flex-col items-center justify-center">
               <span class="text-xs sm:text-sm font-bold">Cash</span>
               <span id="pay-sub-cash" class="num text-[11px] font-medium mt-0.5 opacity-80">₹0</span>
             </button>
           </div>
 
-          <!-- Category Filter Pills + Quick Link -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#27272A]">
-            <div id="pos-category-pills" class="flex flex-wrap items-center gap-1.5"></div>
-            <button onclick="switchTab('menu')"
-              class="text-xs font-semibold text-[#D4D4D8] hover:text-[#FAFAFA] hover:underline">
-              Edit Menu & Recipes →
-            </button>
-          </div>
+          <!-- Category Filter Pills -->
+          <div id="pos-category-pills" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#27272A]"></div>
         </div>
 
-        <!-- Responsive 2-Column Product Grid -->
-        <div id="pos-menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <!-- Clean Responsive Product Grid -->
+        <div id="pos-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
 
-        <!-- Live Menu Mix & Revenue Share Breakdown -->
-        <div class="bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
+        <!-- Live Menu Mix Breakdown (Hidden until first sale) -->
+        <div id="pos-mix-card" class="hidden bg-[#141416] border border-[#27272A] rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-[#FAFAFA]">Menu Mix & Revenue Share</h3>
-              <p class="text-xs text-[#A1A1AA]">Live unit sales, recipe ingredient cost, and gross profit contribution
-              </p>
-            </div>
+            <h3 class="text-sm font-bold text-[#FAFAFA]">Today's Sales Breakdown</h3>
             <span id="pos-mix-summary-badge"
-              class="num text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-[#E4E4E7]">
-              0 sold • ₹0.00 recipe profit
+              class="num text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7]">
+              0 sold • ₹0.00 profit
             </span>
           </div>
 
           <div id="pos-mix-bar"
-            class="w-full h-2.5 bg-[#1C1C1F] border border-[#27272A] rounded-full overflow-hidden flex">
+            class="w-full h-2 bg-[#1C1C1F] rounded-full overflow-hidden flex">
             <div class="w-full h-full"></div>
           </div>
 
@@ -742,19 +698,15 @@
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="border-b border-[#27272A] text-[#A1A1AA] font-semibold">
-                  <th class="py-2 pr-2">Menu Item</th>
+                  <th class="py-2 pr-2">Item</th>
                   <th class="py-2 px-2 text-right">Sold</th>
                   <th class="py-2 px-2 text-right">Revenue</th>
                   <th class="py-2 px-2 text-right">Share</th>
-                  <th class="py-2 px-2 text-right">Recipe Cost</th>
-                  <th class="py-2 pl-2 text-right">Gross Profit</th>
+                  <th class="py-2 px-2 text-right">Cost</th>
+                  <th class="py-2 pl-2 text-right">Profit</th>
                 </tr>
               </thead>
-              <tbody id="pos-mix-tbody" class="divide-y divide-[#27272A]">
-                <tr>
-                  <td colspan="6" class="py-4 text-center text-[#71717A]">No sales logged yet today.</td>
-                </tr>
-              </tbody>
+              <tbody id="pos-mix-tbody" class="divide-y divide-[#27272A]"></tbody>
             </table>
           </div>
         </div>
@@ -3576,10 +3528,10 @@
       document.querySelectorAll('.tab-nav-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tab;
         if (active) {
-          btn.classList.add('bg-[#D4D4D8]', 'text-[#09090B]');
+          btn.classList.add('bg-[#FAFAFA]', 'text-[#09090B]');
           btn.classList.remove('text-[#A1A1AA]', 'hover:bg-[#141416]', 'hover:text-[#FAFAFA]');
         } else {
-          btn.classList.remove('bg-[#D4D4D8]', 'text-[#09090B]');
+          btn.classList.remove('bg-[#FAFAFA]', 'text-[#09090B]');
           btn.classList.add('text-[#A1A1AA]', 'hover:bg-[#141416]', 'hover:text-[#FAFAFA]');
         }
       });
@@ -3596,38 +3548,25 @@
 
       // KPI 1: Total Sales
       document.getElementById('kpi-total-sales').textContent = fmtINR(fin.totalSales);
-      document.getElementById('kpi-pill-eshaanupi').textContent = `${eName} UPI ${fmtINR(fin.eshaanUpi)}`;
-      document.getElementById('kpi-pill-aakarshupi').textContent = `${aName} UPI ${fmtINR(fin.aakarshUpi)}`;
+      document.getElementById('kpi-pill-eshaanupi').textContent = `${eName} ${fmtINR(fin.eshaanUpi)}`;
+      document.getElementById('kpi-pill-aakarshupi').textContent = `${aName} ${fmtINR(fin.aakarshUpi)}`;
       document.getElementById('kpi-pill-cash').textContent = `Cash ${fmtINR(fin.cash)}`;
 
       // KPI 2: Cups Sold & AOV
       document.getElementById('kpi-cups-sold').textContent = fin.cupsSold;
       const aovPill = document.getElementById('kpi-aov-pill');
-      const aovBar = document.getElementById('kpi-aov-bar');
       const aovStatus = document.getElementById('kpi-aov-status');
-      aovPill.textContent = `Avg ${fmtINR(fin.avgCupPrice, 1)}`;
-
-      const pct = Math.min(100, (fin.avgCupPrice / 80) * 100);
-      aovBar.style.width = `${pct}%`;
-
-      if (fin.avgCupPrice >= 80) {
-        aovPill.className = 'num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#D4D4D8] text-[#09090B]';
-        aovBar.className = 'h-full bg-[#FAFAFA] rounded-full transition-all duration-300';
-        aovStatus.textContent = '₹80 Target Hit';
-      } else if (fin.avgCupPrice >= 75) {
-        aovPill.className = 'num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] text-[#FAFAFA] border border-[#A1A1AA]';
-        aovBar.className = 'h-full bg-[#D4D4D8] rounded-full transition-all duration-300';
-        aovStatus.textContent = '₹75 Hit • Next ₹80';
-      } else {
-        aovPill.className = 'num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] text-[#E4E4E7] border border-[#3F3F46]';
-        aovBar.className = 'h-full bg-[#A1A1AA] rounded-full transition-all duration-300';
-        aovStatus.textContent = 'Target ₹75–₹80';
+      if (aovPill) aovPill.textContent = `Avg ${fmtINR(fin.avgCupPrice, 1)}`;
+      if (aovStatus) {
+        aovStatus.textContent = fin.cupsSold > 0
+          ? (fin.avgCupPrice >= 75 ? 'Target ₹75+ hit' : 'Target ₹75–₹80')
+          : 'Live shift average';
       }
 
       // KPI 3: Money Spent Today
       document.getElementById('kpi-total-spend').textContent = fmtINR(fin.totalSpend);
-      document.getElementById('kpi-eshaan-paid').textContent = `${eName} paid ${fmtINR(fin.eshaanPaid)}`;
-      document.getElementById('kpi-aakarsh-paid').textContent = `${aName} paid ${fmtINR(fin.aakarshPaid)}`;
+      document.getElementById('kpi-eshaan-paid').textContent = `${eName} ${fmtINR(fin.eshaanPaid)}`;
+      document.getElementById('kpi-aakarsh-paid').textContent = `${aName} ${fmtINR(fin.aakarshPaid)}`;
 
       const lowBadge = document.getElementById('kpi-lowstock-badge');
       const deskDot = document.getElementById('desk-low-dot');
@@ -3650,13 +3589,9 @@
       marginPill.textContent = `${fin.netMargin.toFixed(1)}%`;
       document.getElementById('kpi-cofounder-preview').textContent = `${eName} ${fmtINR(fin.profitEshaan)} • ${aName} ${fmtINR(fin.profitAakarsh)}`;
 
-      if (fin.netProfit < 0) {
-        profitEl.className = 'num text-lg sm:text-xl font-bold text-[#A1A1AA] leading-tight mt-0.5';
-        marginPill.className = 'num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA]';
-      } else {
-        profitEl.className = 'num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5';
-        marginPill.className = 'num px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#27272A] border border-[#3F3F46] text-[#E4E4E7]';
-      }
+      profitEl.className = fin.netProfit < 0
+        ? 'num text-lg sm:text-xl font-bold text-[#A1A1AA] leading-tight mt-0.5'
+        : 'num text-lg sm:text-xl font-bold text-[#FAFAFA] leading-tight mt-0.5';
     }
 
     function renderPOSTab() {
@@ -3674,64 +3609,47 @@
       ['eshaan_upi', 'aakarsh_upi', 'cash'].forEach(method => {
         const btn = document.getElementById(`pay-opt-${method}`);
         btn.className = state.paymentMethod === method
-          ? 'tap-btn py-2.5 px-2 rounded-xl border border-[#D4D4D8] bg-[#D4D4D8] text-[#09090B] text-center flex flex-col items-center justify-center'
-          : 'tap-btn py-2.5 px-2 rounded-xl border border-[#27272A] bg-[#1C1C1F] hover:bg-[#27272A] text-[#FAFAFA] text-center flex flex-col items-center justify-center';
+          ? 'tap-btn py-2 px-2 rounded-xl border border-[#FAFAFA] bg-[#FAFAFA] text-[#09090B] text-center flex flex-col items-center justify-center'
+          : 'tap-btn py-2 px-2 rounded-xl border border-[#27272A] bg-[#1C1C1F] hover:bg-[#27272A] text-[#FAFAFA] text-center flex flex-col items-center justify-center';
       });
 
       document.getElementById('undo-tap-btn').disabled = state.tapHistory.length === 0;
 
-      // Category Filter Pills
+      // Category Filter Pills (only categories that have active items)
       const activeItems = state.menu.filter(m => m.active !== false);
-      const cats = ['All', ...new Set(['Iced', 'Hot', 'Snacks', 'Add-On', ...activeItems.map(m => m.category)])];
+      const cats = ['All', ...new Set(activeItems.map(m => m.category))];
+      if (!cats.includes(state.posCategoryFilter)) state.posCategoryFilter = 'All';
       const pillsWrap = document.getElementById('pos-category-pills');
       pillsWrap.innerHTML = cats.map(c => {
         const isSel = state.posCategoryFilter === c;
         return `<button onclick="setPosCategoryFilter('${c}')" class="tap-btn px-3 py-1 rounded-lg text-xs font-bold transition ${isSel
-          ? 'bg-[#27272A] border border-[#A1A1AA] text-[#FAFAFA]'
-          : 'bg-[#1C1C1F] border border-[#3F3F46] text-[#A1A1AA] hover:text-[#FAFAFA]'
+          ? 'bg-[#FAFAFA] text-[#09090B]'
+          : 'bg-[#1C1C1F] border border-[#27272A] text-[#A1A1AA] hover:text-[#FAFAFA]'
           }">${c}</button>`;
       }).join('');
 
-      // 2-Column Product Grid
+      // Clean POS Product Grid
       const grid = document.getElementById('pos-menu-grid');
       const filtered = activeItems.filter(m => state.posCategoryFilter === 'All' || m.category === state.posCategoryFilter);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-[#141416] border border-[#27272A] rounded-2xl p-6 text-center text-xs text-[#71717A]">No active items in "${state.posCategoryFilter}". Open Menu & Recipes to enable or add items.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-[#141416] border border-[#27272A] rounded-2xl p-6 text-center text-xs text-[#71717A]">No active items in "${state.posCategoryFilter}".</div>`;
       } else {
         grid.innerHTML = filtered.map(item => {
           const sold = Number(item.soldCount) || 0;
-          const cogs = getRecipeCost(item);
-          const profitPerCup = Number(item.price) - cogs;
-
-          const starIcon = item.featured
-            ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#27272A] border border-[#3F3F46] text-[#D4D4D8]" title="Featured">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                </svg>
-              </span>`
-            : '';
-
           return `
-            <div class="bg-[#141416] border ${sold > 0 ? 'border-[#A1A1AA]' : 'border-[#27272A]'} rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+            <div class="bg-[#141416] border ${sold > 0 ? 'border-[#FAFAFA]/60' : 'border-[#27272A]'} rounded-2xl p-3.5 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-bold text-sm text-[#FAFAFA] leading-snug">${item.name}</span>
-                    ${starIcon}
-                  </div>
-                  <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <span class="px-2 py-0.5 rounded bg-[#1C1C1F] border border-[#3F3F46] text-[10px] font-semibold text-[#A1A1AA]">${item.category}</span>
-                    <span class="num text-[10px] text-[#71717A]">Cost ${fmtINR(cogs, 2)}</span>
-                    <span class="num text-[10px] font-semibold text-[#E4E4E7]">+${fmtINR(profitPerCup, 2)}/unit</span>
-                  </div>
+                  <div class="font-bold text-sm text-[#FAFAFA] leading-snug truncate">${item.name}</div>
+                  <div class="text-[11px] text-[#71717A] mt-0.5">${item.category}</div>
                 </div>
-                <span class="num px-2.5 py-1 rounded-lg bg-[#1C1C1F] border border-[#3F3F46] text-sm font-bold text-[#FAFAFA] shrink-0">${fmtINR(item.price)}</span>
+                <span class="num text-sm font-bold text-[#FAFAFA] shrink-0">${fmtINR(item.price)}</span>
               </div>
 
-              <div class="flex items-center justify-between pt-2.5 border-t border-[#27272A]">
-                <div class="text-[11px] text-[#A1A1AA]">
-                  ${sold > 0 ? `Rev: <strong class="num text-[#FAFAFA]">${fmtINR(sold * item.price)}</strong>` : 'Tap + to sell'}
+              <div class="flex items-center justify-between pt-2.5 border-t border-[#27272A]/80">
+                <div class="num text-xs font-semibold ${sold > 0 ? 'text-[#FAFAFA]' : 'text-[#52525B]'}">
+                  ${sold > 0 ? fmtINR(sold * item.price) : '—'}
                 </div>
 
                 <div class="flex items-center gap-1.5">
@@ -3745,7 +3663,7 @@
                     aria-label="Sold count for ${item.name}"
                     class="num w-11 h-10 rounded-xl bg-[#1C1C1F] border border-[#3F3F46] text-center text-sm font-bold text-[#FAFAFA] focus:outline-none focus:border-[#D4D4D8]">
                   <button onclick="tapPlusItem('${item.id}')" aria-label="Add ${item.name}"
-                    class="tap-btn w-11 h-10 rounded-xl bg-[#D4D4D8] hover:bg-[#E4E4E7] text-[#09090B] flex items-center justify-center">
+                    class="tap-btn w-11 h-10 rounded-xl bg-[#FAFAFA] hover:bg-[#E4E4E7] text-[#09090B] flex items-center justify-center">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                       <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
                     </svg>
@@ -3757,7 +3675,7 @@
         }).join('');
       }
 
-      // Live Menu Mix & Revenue Share Breakdown
+      // Live Menu Mix Breakdown (Only visible when sales exist)
       const soldItems = state.menu
         .map(m => {
           const sold = Number(m.soldCount) || 0;
@@ -3769,16 +3687,19 @@
         .filter(m => m.sold > 0)
         .sort((a, b) => b.rev - a.rev);
 
+      const mixCard = document.getElementById('pos-mix-card');
       const totalMixGP = soldItems.reduce((s, i) => s + i.gp, 0);
-      document.getElementById('pos-mix-summary-badge').textContent = `${fin.totalItemsSold} sold • ${fmtINR(totalMixGP, 2)} recipe profit`;
+      document.getElementById('pos-mix-summary-badge').textContent = `${fin.totalItemsSold} sold • ${fmtINR(totalMixGP, 2)} profit`;
 
       const barEl = document.getElementById('pos-mix-bar');
       const tbodyEl = document.getElementById('pos-mix-tbody');
 
       if (soldItems.length === 0 || fin.totalSales === 0) {
+        if (mixCard) mixCard.classList.add('hidden');
         barEl.innerHTML = '<div class="w-full h-full"></div>';
-        tbodyEl.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-[#71717A]">No sales logged yet today.</td></tr>';
+        tbodyEl.innerHTML = '';
       } else {
+        if (mixCard) mixCard.classList.remove('hidden');
         barEl.innerHTML = soldItems.map(item => {
           const share = (item.rev / fin.totalSales) * 100;
           return `<div style="width:${share}%; background:${item.shade || '#D4D4D8'};" title="${item.name}: ${share.toFixed(1)}%" class="h-full transition-all duration-300"></div>`;
