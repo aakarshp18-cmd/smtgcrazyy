@@ -5004,6 +5004,37 @@
       [0.247, 0.149, 0.094]  // Deep Espresso Brown
     ];
 
+    const FOUNDERS_HD_VERTEX_SHADER = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `;
+
+    const FOUNDERS_HD_FRAGMENT_SHADER = `
+      uniform sampler2D uPhotoTex;
+      uniform sampler2D uScatterMap;
+      varying vec2 vUv;
+
+      void main() {
+        vec4 tex = texture2D(uPhotoTex, vUv);
+        if (tex.a < 0.03) discard;
+
+        float s = texture2D(uScatterMap, vUv).r;
+        // Crystal-sharp native HD at rest; seamlessly erodes as local particles burst away
+        float holeMask = 1.0 - smoothstep(0.015, 0.16, s);
+        float alpha = tex.a * holeMask;
+        if (alpha < 0.01) discard;
+
+        // Subtle warm coffee-gold shimmer right along the active dissolve edge
+        float edgeRim = smoothstep(0.01, 0.07, s) * (1.0 - smoothstep(0.07, 0.16, s));
+        vec3 col = mix(tex.rgb, vec3(0.776, 0.490, 0.243), edgeRim * 0.35);
+
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+
     const FOUNDERS_VERTEX_SHADER = `
       attribute vec3 aOrigColor;
       attribute vec3 aToneColor;
@@ -5070,11 +5101,17 @@
         float halo = smoothstep(0.25, 0.0, distSq) * (0.22 + 0.28 * vEnergy);
         float intensity = clamp(core * 0.96 + halo * 0.35, 0.0, 1.0);
 
-        float toneBlend = mix(0.03, 0.54, clamp(vEnergy * 1.15, 0.0, 1.0));
+        float toneBlend = mix(0.04, 0.56, clamp(vEnergy * 1.15, 0.0, 1.0));
         if (vAmbient > 0.5) {
           toneBlend = 0.94;
-          intensity *= 0.42;
+          intensity *= 0.40;
+        } else {
+          // Body particles seamlessly emerge out of the HD image as they displace & fade back into it on return
+          float reveal = smoothstep(0.004, 0.065, vEnergy);
+          intensity *= reveal;
         }
+
+        if (intensity < 0.01) discard;
 
         vec3 color = mix(vOrigColor, vToneColor, toneBlend);
         gl_FragColor = vec4(color, intensity);
@@ -5148,6 +5185,10 @@
         }
       }
       cloud.hasInitialLayout = true;
+      if (cloud.hdMesh) {
+        cloud.hdMesh.position.set(cx, cy, -0.04);
+        cloud.hdMesh.scale.set(portraitW, portraitH, 1);
+      }
       if (cloud.geometry) {
         cloud.geometry.attributes.position.needsUpdate = true;
       }
@@ -5176,7 +5217,7 @@
       foundersParticleState.worldH = worldH;
       foundersParticleState.worldW = worldH * cam.aspect;
 
-      const pointScale = Math.max(1.05, Math.min(2.75, (h / 580) * (w < 640 ? 1.32 : 1.65)));
+      const pointScale = Math.max(0.95, Math.min(2.25, (h / 580) * (w < 640 ? 1.15 : 1.38)));
       foundersParticleState.clouds.forEach((cloud) => {
         applyCloudLayout(cloud);
         if (cloud.material) {
@@ -5231,7 +5272,7 @@
             tr: tone[0],
             tg: tone[1],
             tb: tone[2],
-            size: (isUpperFace ? 1.85 : 2.15) + Math.random() * 1.45,
+            size: (isUpperFace ? 1.35 : 1.60) + Math.random() * 1.10,
             weight: (isUpperFace ? 0.92 : 0.72) + Math.random() * 0.52,
             swirl: Math.random() > 0.5 ? 1 : -1,
             ambient: 0
@@ -5239,22 +5280,22 @@
         }
       }
 
-      const ambientCount = isCompact ? 120 : 210;
+      const ambientCount = isCompact ? 110 : 180;
       for (let i = 0; i < ambientCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const rad = 0.34 + Math.random() * 0.24;
+        const rad = 0.46 + Math.random() * 0.18;
         const tone = COFFEE_GLOW_PALETTE[i % COFFEE_GLOW_PALETTE.length];
         pts.push({
-          nx: Math.cos(angle) * rad * 0.85,
+          nx: Math.cos(angle) * rad * 0.88,
           ny: Math.sin(angle) * rad,
-          nz: (Math.random() - 0.5) * 0.32,
+          nz: -0.09 - Math.random() * 0.14,
           r: tone[0],
           g: tone[1],
           b: tone[2],
           tr: tone[0],
           tg: tone[1],
           tb: tone[2],
-          size: 1.5 + Math.random() * 2.1,
+          size: 1.2 + Math.random() * 1.6,
           weight: 0.52 + Math.random() * 0.45,
           swirl: i % 2 === 0 ? 1 : -1,
           ambient: 1
@@ -5277,6 +5318,10 @@
       const weights = new Float32Array(count);
       const swirls = new Float32Array(count);
 
+      const gridW = 64;
+      const gridH = 70;
+      const gridIdx = new Int32Array(count);
+
       for (let i = 0; i < count; i++) {
         const p = pts[i];
         normX[i] = p.nx;
@@ -5292,7 +5337,47 @@
         toneColors[i * 3 + 2] = p.tb;
         sizes[i] = p.size;
         ambientArr[i] = p.ambient;
+
+        if (p.ambient > 0.5) {
+          gridIdx[i] = -1;
+        } else {
+          const gx = Math.max(0, Math.min(gridW - 1, Math.floor((p.nx + 0.5) * gridW)));
+          const gy = Math.max(0, Math.min(gridH - 1, Math.floor((p.ny + 0.5) * gridH)));
+          gridIdx[i] = gy * gridW + gx;
+        }
       }
+
+      const scatterRaw = new Float32Array(gridW * gridH);
+      const scatterSmooth = new Float32Array(gridW * gridH);
+      const scatterBytes = new Uint8Array(gridW * gridH);
+      const scatterTex = new THREE.DataTexture(scatterBytes, gridW, gridH, THREE.LuminanceFormat, THREE.UnsignedByteType);
+      scatterTex.minFilter = THREE.LinearFilter;
+      scatterTex.magFilter = THREE.LinearFilter;
+      scatterTex.unpackAlignment = 1;
+      scatterTex.needsUpdate = true;
+
+      const photoTex = new THREE.Texture(img);
+      photoTex.minFilter = THREE.LinearFilter;
+      photoTex.magFilter = THREE.LinearFilter;
+      photoTex.generateMipmaps = false;
+      photoTex.needsUpdate = true;
+      if (foundersParticleState.renderer && foundersParticleState.renderer.capabilities) {
+        photoTex.anisotropy = Math.min(8, foundersParticleState.renderer.capabilities.getMaxAnisotropy() || 1);
+      }
+
+      const hdGeo = new THREE.PlaneGeometry(1, 1);
+      const hdMat = new THREE.ShaderMaterial({
+        vertexShader: FOUNDERS_HD_VERTEX_SHADER,
+        fragmentShader: FOUNDERS_HD_FRAGMENT_SHADER,
+        transparent: true,
+        depthWrite: false,
+        uniforms: {
+          uPhotoTex: { value: photoTex },
+          uScatterMap: { value: scatterTex }
+        }
+      });
+      const hdMesh = new THREE.Mesh(hdGeo, hdMat);
+      hdMesh.frustumCulled = false;
 
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -5312,7 +5397,7 @@
         blending: THREE.NormalBlending,
         uniforms: {
           uPixelRatio: { value: dpr },
-          uPointScale: { value: 1.3 },
+          uPointScale: { value: 1.5 },
           uTime: { value: 0 }
         }
       });
@@ -5334,6 +5419,14 @@
         velocities,
         energies,
         vel2D,
+        gridW,
+        gridH,
+        gridIdx,
+        scatterRaw,
+        scatterSmooth,
+        scatterBytes,
+        scatterTex,
+        hdMesh,
         geometry,
         material,
         points,
@@ -5345,6 +5438,7 @@
       };
 
       applyCloudLayout(cloud);
+      foundersParticleState.scene.add(hdMesh);
       foundersParticleState.scene.add(points);
       return cloud;
     }
@@ -5543,8 +5637,45 @@
           vel2D[i2 + 1] = vy;
 
           const spd = Math.hypot(vx, vy);
-          energies[i] = Math.min(1.0, disp / (cloud.portraitH * 0.14) + spd * 0.10);
+          const energy = Math.min(1.0, disp / (cloud.portraitH * 0.14) + spd * 0.10);
+          energies[i] = energy;
         }
+
+        // Update smooth local scatter DataTexture so HD image dissolves seamlessly only where particles scatter
+        const gw = cloud.gridW;
+        const gh = cloud.gridH;
+        const sRaw = cloud.scatterRaw;
+        const sSmooth = cloud.scatterSmooth;
+        const sBytes = cloud.scatterBytes;
+        const gIdx = cloud.gridIdx;
+        sRaw.fill(0);
+        for (let i = 0; i < count; i++) {
+          const gi = gIdx[i];
+          if (gi >= 0 && energies[i] > sRaw[gi]) {
+            sRaw[gi] = energies[i];
+          }
+        }
+        // Soft 3x3 box-feather pass for organic edge between HD photo and exploding particle cloud
+        for (let gy = 0; gy < gh; gy++) {
+          const y0 = Math.max(0, gy - 1);
+          const y1 = Math.min(gh - 1, gy + 1);
+          for (let gx = 0; gx < gw; gx++) {
+            const x0 = Math.max(0, gx - 1);
+            const x1 = Math.min(gw - 1, gx + 1);
+            let sum = 0;
+            let n = 0;
+            for (let yy = y0; yy <= y1; yy++) {
+              for (let xx = x0; xx <= x1; xx++) {
+                sum += sRaw[yy * gw + xx];
+                n++;
+              }
+            }
+            const val = Math.min(1, (sum / n) * 1.45);
+            sSmooth[gy * gw + gx] = val;
+            sBytes[gy * gw + gx] = Math.round(val * 255);
+          }
+        }
+        cloud.scatterTex.needsUpdate = true;
 
         cloud.geometry.attributes.position.needsUpdate = true;
         cloud.geometry.attributes.aEnergy.needsUpdate = true;
