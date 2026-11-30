@@ -414,6 +414,7 @@
     <!-- SECTION 3: CO-FOUNDERS (INTERACTIVE THREE.JS PARTICLE SCATTER)      -->
     <!-- =================================================================== -->
     <section id="section-founders"
+      style="background: linear-gradient(180deg, #F5F2EB 0%, #F2EDE3 52%, #EBE3D5 100%); color: #231A14;"
       class="relative w-full h-[100dvh] shrink-0 overflow-hidden bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col">
 
       <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
@@ -444,7 +445,15 @@
 
       <!-- Interactive Three.js WebGL Particle Stage (Left: Aakarsh P, Right: Eshan Kalyankar) -->
       <div id="founders-stage" class="relative flex-1 w-full min-h-0 overflow-hidden">
-        <canvas id="founders-particles-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
+        <!-- Static Fallback Layer (Automatically hidden once WebGL particle clouds initialize) -->
+        <div id="founders-fallback-layer"
+          class="absolute inset-0 pointer-events-none grid grid-cols-2 items-center justify-items-center px-4 sm:px-12 pb-16">
+          <img src="/founder-aakarsh.png" alt="Aakarsh P"
+            class="max-h-[58dvh] w-auto object-contain select-none" />
+          <img src="/founder-eshan.png" alt="Eshan Kalyankar"
+            class="max-h-[58dvh] w-auto object-contain select-none" />
+        </div>
+        <canvas id="founders-particles-canvas" class="absolute inset-0 z-[5] w-full h-full block cursor-crosshair"></canvas>
 
         <!-- Bottom Left / Right Founder Labels + Scroll Down to About Us Cue -->
         <div
@@ -488,6 +497,7 @@
     <!-- SECTION 4: ABOUT US (HD BANNER PHOTO OF BOTH — NO SCATTER)          -->
     <!-- =================================================================== -->
     <section id="section-about"
+      style="background: linear-gradient(180deg, #F5F2EB 0%, #F2EDE3 52%, #EBE3D5 100%); color: #231A14;"
       class="relative w-full h-[100dvh] shrink-0 overflow-y-auto overflow-x-hidden no-scrollbar bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col justify-center">
 
       <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
@@ -5026,10 +5036,10 @@
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
         gl_Position = projectionMatrix * mvPosition;
 
-        float breathe = 1.0 + 0.06 * sin(uTime * 1.8 + position.x * 2.1 + position.y * 1.7);
-        float stretch = 1.0 + min(spd * 0.24, 1.45) + aEnergy * 0.42;
+        float breathe = 1.0 + 0.05 * sin(uTime * 1.8 + position.x * 2.1 + position.y * 1.7);
+        float stretch = 1.0 + min(spd * 0.14, 0.78) + aEnergy * 0.22;
         float distAtten = 10.0 / max(1.0, -mvPosition.z);
-        gl_PointSize = clamp(aSize * uPointScale * uPixelRatio * distAtten * breathe * stretch, 1.5, 42.0);
+        gl_PointSize = clamp(aSize * uPointScale * uPixelRatio * distAtten * breathe * stretch, 1.5, 24.0);
       }
     `;
 
@@ -5056,9 +5066,9 @@
 
         if (distSq > 0.25) discard;
 
-        float core = exp(-distSq * 14.0);
-        float halo = smoothstep(0.25, 0.01, distSq) * (0.24 + 0.30 * vEnergy);
-        float intensity = clamp(core + halo, 0.0, 1.0);
+        float core = smoothstep(0.25, 0.04, distSq);
+        float halo = smoothstep(0.25, 0.0, distSq) * (0.22 + 0.28 * vEnergy);
+        float intensity = clamp(core * 0.96 + halo * 0.35, 0.0, 1.0);
 
         float toneBlend = mix(0.03, 0.54, clamp(vEnergy * 1.15, 0.0, 1.0));
         if (vAmbient > 0.5) {
@@ -5166,7 +5176,7 @@
       foundersParticleState.worldH = worldH;
       foundersParticleState.worldW = worldH * cam.aspect;
 
-      const pointScale = Math.max(0.85, Math.min(2.35, (h / 580) * (w < 640 ? 1.05 : 1.35)));
+      const pointScale = Math.max(1.05, Math.min(2.75, (h / 580) * (w < 640 ? 1.32 : 1.65)));
       foundersParticleState.clouds.forEach((cloud) => {
         applyCloudLayout(cloud);
         if (cloud.material) {
@@ -5631,6 +5641,8 @@
           foundersParticleState.loading = false;
           resizeFoundersParticlesRenderer();
           renderer.render(scene, camera);
+          const fallback = document.getElementById('founders-fallback-layer');
+          if (fallback) fallback.classList.add('hidden');
           updateFoundersParticlesLoopState();
         }).catch(() => {
           foundersParticleState.loading = false;
