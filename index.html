@@ -256,10 +256,6 @@
         </span>
       </div>
 
-      <div id="mobile-page-nav-dots" onclick="event.stopPropagation()" aria-label="Page navigation"
-        class="pointer-events-auto flex md:hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#09090B]/80 border border-[#27272A] backdrop-blur-md">
-      </div>
-
       <div class="pointer-events-auto flex items-center gap-2">
         <div onclick="event.stopPropagation()"
           class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#09090B]/80 border border-[#27272A] text-[11px] num text-[#A1A1AA]">
@@ -275,11 +271,6 @@
         </button>
       </div>
     </div>
-
-    <!-- Desktop Fixed Right Edge Page Navigation Dots (Iced • Hot • Co-Founders • About Us) -->
-    <nav id="side-page-nav-dots" onclick="event.stopPropagation()" aria-label="Section navigation"
-      class="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-2.5 px-2 py-3 rounded-full bg-[#09090B]/75 backdrop-blur-md border border-[#27272A]/85 shadow-xl shadow-black/20">
-    </nav>
 
     <!-- =================================================================== -->
     <!-- SECTION 1: ICED DRINKS                                              -->
@@ -300,7 +291,7 @@
       </div>
 
       <div id="hero-menu-dots-iced" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:right-16 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
+        class="absolute right-3 bottom-20 md:bottom-auto md:right-7 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
       </div>
 
       <div
@@ -382,7 +373,7 @@
       </div>
 
       <div id="hero-menu-dots-hot" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:right-16 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
+        class="absolute right-3 bottom-20 md:bottom-auto md:right-7 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
       </div>
 
       <div
@@ -4681,48 +4672,7 @@
       }
     }
 
-    const OPENING_SECTION_META = [
-      { key: 'iced', label: 'Iced' },
-      { key: 'hot', label: 'Hot' },
-      { key: 'founders', label: 'Co-Founders' },
-      { key: 'about', label: 'About Us' }
-    ];
-
-    /** Render synced side (desktop) and top (mobile) page dots for the 4 landing sections. */
-    function renderPageNavDots() {
-      const sideNav = document.getElementById('side-page-nav-dots');
-      const mobileNav = document.getElementById('mobile-page-nav-dots');
-
-      if (sideNav) {
-        sideNav.innerHTML = OPENING_SECTION_META.map((sec) => {
-          const isActive = visibleOpeningSection === sec.key;
-          return `
-            <button type="button" onclick="scrollToOpeningSection('${sec.key}')" aria-label="Jump to ${sec.label}" title="${sec.label}"
-              class="group relative p-1 flex items-center justify-center focus:outline-none">
-              <span class="${isActive ? 'w-2 h-6 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#A1A1AA]/65 group-hover:bg-[#FAFAFA]'} rounded-full transition-all duration-300"></span>
-              <span class="pointer-events-none absolute right-full mr-3 px-2.5 py-1 rounded-full bg-[#09090B]/90 border border-[#27272A] text-[10px] font-bold uppercase tracking-[0.14em] text-[#FAFAFA] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
-                ${sec.label}
-              </span>
-            </button>
-          `;
-        }).join('');
-      }
-
-      if (mobileNav) {
-        mobileNav.innerHTML = OPENING_SECTION_META.map((sec) => {
-          const isActive = visibleOpeningSection === sec.key;
-          return `
-            <button type="button" onclick="scrollToOpeningSection('${sec.key}')" aria-label="Jump to ${sec.label}" title="${sec.label}"
-              class="p-0.5 flex items-center justify-center focus:outline-none">
-              <span class="${isActive ? 'w-4 h-1.5 bg-[#FAFAFA]' : 'w-1.5 h-1.5 bg-[#A1A1AA]/60'} rounded-full transition-all duration-300"></span>
-            </button>
-          `;
-        }).join('');
-      }
-    }
-
     function updateTopMenuCounter() {
-      renderPageNavDots();
       const counter = document.getElementById('hero-menu-counter');
       if (!counter) return;
       const key = visibleOpeningSection;
