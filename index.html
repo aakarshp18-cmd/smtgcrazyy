@@ -159,6 +159,33 @@
       border-radius: 9999px;
     }
 
+    #opening-landing {
+      scrollbar-width: auto;
+      scrollbar-color: #3D3028 #E8E4DC;
+    }
+
+    #opening-landing::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    #opening-landing::-webkit-scrollbar-track {
+      background: rgba(245, 242, 235, 0.72);
+      border-left: 1px solid rgba(35, 26, 20, 0.12);
+    }
+
+    #opening-landing::-webkit-scrollbar-thumb {
+      background: #3D3028;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    #opening-landing::-webkit-scrollbar-thumb:hover {
+      background: #231A14;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
     input[type="date"] {
       color-scheme: dark;
     }
@@ -202,8 +229,8 @@
   <!-- ===================================================================== -->
   <!-- SMOOTH 4-SECTION SHOWCASE (ICED -> HOT -> CO-FOUNDERS -> ABOUT US)   -->
   <!-- ===================================================================== -->
-  <div id="opening-landing" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;"
-    class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden no-scrollbar bg-[#09090B] text-[#FAFAFA] select-none">
+  <div id="opening-landing" style="height: 100dvh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch;"
+    class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#09090B] text-[#FAFAFA] select-none">
 
     <!-- Fixed Top Brand Bar (Always Visible Across Iced & Hot Sections) -->
     <div
@@ -273,7 +300,7 @@
       </div>
 
       <div id="hero-menu-dots-iced" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:right-5 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
+        class="absolute right-3 bottom-20 md:right-16 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
       </div>
 
       <div
@@ -355,7 +382,7 @@
       </div>
 
       <div id="hero-menu-dots-hot" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:right-5 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
+        class="absolute right-3 bottom-20 md:right-16 md:bottom-20 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
       </div>
 
       <div
@@ -507,7 +534,7 @@
     <!-- =================================================================== -->
     <section id="section-about"
       style="background: linear-gradient(180deg, #F5F2EB 0%, #F2EDE3 52%, #EBE3D5 100%); color: #231A14;"
-      class="relative w-full h-[100dvh] shrink-0 overflow-y-auto overflow-x-hidden no-scrollbar bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col justify-center">
+      class="relative w-full min-h-[100dvh] shrink-0 overflow-x-hidden bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col justify-center">
 
       <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -4835,9 +4862,11 @@
     function scrollToOpeningSection(sectionKey) {
       const landing = document.getElementById('opening-landing');
       if (!landing) return;
+      const secEl = document.getElementById(`section-${sectionKey}`);
       const sectionH = landing.clientHeight || window.innerHeight;
       const idx = Math.max(0, OPENING_SECTION_ORDER.indexOf(sectionKey));
-      smoothScrollLandingTo(idx * sectionH, 680);
+      const targetTop = secEl ? secEl.offsetTop : idx * sectionH;
+      smoothScrollLandingTo(targetTop, 620);
     }
 
     function setupSmoothOpeningScroll() {
@@ -4845,10 +4874,50 @@
       if (!landing || landing.dataset.scrollBound) return;
       landing.dataset.scrollBound = '1';
 
+      let wheelTargetTop = landing.scrollTop;
+      let wheelRafId = null;
+      let wheelActive = false;
+      let lastWheelFrameAt = 0;
+
+      const stopWheelGlide = () => {
+        wheelActive = false;
+        if (wheelRafId) {
+          cancelAnimationFrame(wheelRafId);
+          wheelRafId = null;
+        }
+      };
+
+      const stepWheelGlide = (now) => {
+        if (!wheelActive || !isOpeningActive) {
+          wheelRafId = null;
+          wheelActive = false;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.004, ((now - (lastWheelFrameAt || now)) * 0.001)));
+        lastWheelFrameAt = now;
+        const diff = wheelTargetTop - landing.scrollTop;
+        if (Math.abs(diff) < 0.6) {
+          landing.scrollTop = wheelTargetTop;
+          stopWheelGlide();
+          return;
+        }
+        landing.scrollTop += diff * (1 - Math.exp(-dt * 14));
+        wheelRafId = requestAnimationFrame(stepWheelGlide);
+      };
+
       landing.addEventListener('scroll', () => {
-        const sectionH = landing.clientHeight || window.innerHeight;
-        const idx = Math.max(0, Math.min(OPENING_SECTION_ORDER.length - 1, Math.round(landing.scrollTop / sectionH)));
-        const nextSection = OPENING_SECTION_ORDER[idx];
+        if (!wheelActive) {
+          wheelTargetTop = landing.scrollTop;
+        }
+        const midY = landing.scrollTop + (landing.clientHeight || window.innerHeight) * 0.45;
+        let nextSection = OPENING_SECTION_ORDER[0];
+        for (let i = 0; i < OPENING_SECTION_ORDER.length; i++) {
+          const key = OPENING_SECTION_ORDER[i];
+          const el = document.getElementById(`section-${key}`);
+          if (el && el.offsetTop <= midY) {
+            nextSection = key;
+          }
+        }
         if (nextSection !== visibleOpeningSection) {
           visibleOpeningSection = nextSection;
           updateTopMenuCounter();
@@ -4856,59 +4925,46 @@
         updateFoundersParticlesLoopState();
       }, { passive: true });
 
-      // Smooth 1-gesture mouse wheel glide across Iced -> Hot -> Co-Founders -> About Us
-      let lastWheelNavAt = 0;
+      // Smooth continuous mouse-wheel scrolling (no forced page-by-page snapping)
       landing.addEventListener('wheel', (e) => {
         if (!isOpeningActive) return;
         if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-        if (Math.abs(e.deltaY) < 8) return;
-        const aboutSec = document.getElementById('section-about');
-        if (visibleOpeningSection === 'about' && aboutSec && aboutSec.scrollHeight > aboutSec.clientHeight + 8) {
-          if ((e.deltaY < 0 && aboutSec.scrollTop > 2) || (e.deltaY > 0 && aboutSec.scrollTop + aboutSec.clientHeight < aboutSec.scrollHeight - 2)) {
-            return;
-          }
-        }
+        if (Math.abs(e.deltaY) < 1) return;
         e.preventDefault();
-        const now = Date.now();
-        if (now - lastWheelNavAt < 720) return;
-        const sectionH = landing.clientHeight || window.innerHeight;
-        const currentIdx = Math.max(0, Math.min(OPENING_SECTION_ORDER.length - 1, Math.round(landing.scrollTop / sectionH)));
-        if (e.deltaY > 0 && currentIdx < OPENING_SECTION_ORDER.length - 1) {
-          lastWheelNavAt = now;
-          smoothScrollLandingTo((currentIdx + 1) * sectionH, 680);
-        } else if (e.deltaY < 0 && currentIdx > 0) {
-          lastWheelNavAt = now;
-          smoothScrollLandingTo((currentIdx - 1) * sectionH, 680);
+        if (scrollAnimRaf) {
+          cancelAnimationFrame(scrollAnimRaf);
+          scrollAnimRaf = null;
+        }
+        const maxScroll = Math.max(0, landing.scrollHeight - landing.clientHeight);
+        if (!wheelActive) {
+          wheelTargetTop = landing.scrollTop;
+        }
+        const deltaPx = e.deltaMode === 1 ? e.deltaY * 36 : (e.deltaMode === 2 ? e.deltaY * landing.clientHeight : e.deltaY);
+        wheelTargetTop = Math.max(0, Math.min(maxScroll, wheelTargetTop + deltaPx));
+        if (!wheelActive) {
+          wheelActive = true;
+          lastWheelFrameAt = performance.now();
+          wheelRafId = requestAnimationFrame(stepWheelGlide);
         }
       }, { passive: false });
 
-      // Smooth settle when releasing a vertical finger drag on mobile
-      let touchEndTimer = null;
+      // Yield cleanly when dragging scrollbar or touching screen on mobile
+      landing.addEventListener('pointerdown', (e) => {
+        if (e.clientX >= landing.clientWidth - 20) {
+          if (scrollAnimRaf) {
+            cancelAnimationFrame(scrollAnimRaf);
+            scrollAnimRaf = null;
+          }
+          stopWheelGlide();
+        }
+      }, { passive: true });
+
       landing.addEventListener('touchstart', () => {
         if (scrollAnimRaf) {
           cancelAnimationFrame(scrollAnimRaf);
           scrollAnimRaf = null;
         }
-        if (touchEndTimer) clearTimeout(touchEndTimer);
-      }, { passive: true });
-
-      landing.addEventListener('touchend', (e) => {
-        if (!isOpeningActive) return;
-        if (e.target && e.target.closest && (
-          e.target.closest('#hero-menu-pills-iced') ||
-          e.target.closest('#hero-menu-pills-hot') ||
-          e.target.closest('#founders-particles-canvas')
-        )) return;
-        if (touchEndTimer) clearTimeout(touchEndTimer);
-        touchEndTimer = setTimeout(() => {
-          const sectionH = landing.clientHeight || window.innerHeight;
-          const pos = landing.scrollTop;
-          const nearestIdx = Math.max(0, Math.min(OPENING_SECTION_ORDER.length - 1, Math.round(pos / sectionH)));
-          const nearestTop = nearestIdx * sectionH;
-          if (Math.abs(pos - nearestTop) > 16) {
-            smoothScrollLandingTo(nearestTop, 420);
-          }
-        }, 90);
+        stopWheelGlide();
       }, { passive: true });
     }
 
@@ -5765,8 +5821,12 @@
     function updateFoundersParticlesLoopState() {
       if (!foundersParticleState.initialized) return;
       const landing = document.getElementById('opening-landing');
-      const sectionH = landing ? (landing.clientHeight || window.innerHeight) : window.innerHeight;
-      const foundersVisible = landing ? (landing.scrollTop >= sectionH * 1.15 && landing.scrollTop <= sectionH * 2.85) : false;
+      const sec = document.getElementById('section-founders');
+      const viewH = landing ? (landing.clientHeight || window.innerHeight) : window.innerHeight;
+      const scrollTop = landing ? landing.scrollTop : 0;
+      const foundersVisible = (landing && sec)
+        ? (sec.offsetTop + sec.offsetHeight > scrollTop - 40 && sec.offsetTop < scrollTop + viewH + 40)
+        : false;
       const shouldRun = isOpeningActive && !document.hidden && foundersVisible;
 
       if (shouldRun && !foundersParticleState.running) {
