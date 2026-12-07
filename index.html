@@ -463,20 +463,15 @@
           class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#EBE3D5] via-[#EBE3D5]/55 to-transparent"></div>
       </div>
 
-      <!-- Compact Section Header (Clears Fixed Top Brand Bar) -->
+      <!-- Minimal Editorial Header -->
       <div
-        class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-[max(4.4rem,calc(env(safe-area-inset-top)+3.6rem))] sm:pt-20 text-center space-y-1.5 pointer-events-none shrink-0">
-        <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#231A14]/8 border border-[#231A14]/15 text-[10px] font-bold uppercase tracking-[0.22em] text-[#5C4B40]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
-          <span>Co-Founders • Interactive Showcase</span>
+        class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-[max(4.6rem,calc(env(safe-area-inset-top)+3.6rem))] sm:pt-20 text-center space-y-1 pointer-events-none shrink-0">
+        <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5C4B40]">
+          Co-Founders
         </div>
-        <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight text-[#231A14] leading-tight">
+        <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-[#231A14] leading-tight">
           Aakarsh P &amp; Eshaan Kalyankar
         </h2>
-        <p class="text-[11px] sm:text-xs text-[#5C4B40] font-semibold">
-          Move cursor or drag across portraits to scatter &amp; reform particles
-        </p>
       </div>
 
       <!-- Interactive Three.js WebGL Particle Stage (Left: Aakarsh P, Right: Eshaan Kalyankar) -->
@@ -491,36 +486,30 @@
         </div>
         <canvas id="founders-particles-canvas" class="absolute inset-0 z-[5] w-full h-full block cursor-crosshair"></canvas>
 
-        <!-- Bottom Left / Right Founder Labels + Scroll Down to About Us Cue -->
+        <!-- Clean Minimal Founder Labels + Scroll Cue -->
         <div
           class="relative z-10 h-full max-w-6xl w-full mx-auto px-3 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-7 flex flex-col justify-end pointer-events-none">
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-8 items-end">
-            <div class="flex flex-col items-center text-center">
-              <div
-                class="px-3.5 sm:px-5 py-2 rounded-2xl bg-[#FBF9F4]/85 backdrop-blur-md border border-[#231A14]/15 shadow-lg shadow-[#231A14]/10">
-                <div class="text-xs sm:text-base font-extrabold tracking-tight text-[#231A14]">Aakarsh P</div>
-                <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7A4E2D] mt-0.5">
-                  Co-Founder
-                </div>
+          <div class="grid grid-cols-2 gap-4 sm:gap-8 items-end">
+            <div class="text-center">
+              <div class="text-sm sm:text-base font-bold tracking-tight text-[#231A14]">Aakarsh P</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7A4E2D] mt-0.5">
+                Co-Founder
               </div>
             </div>
 
-            <div class="flex flex-col items-center text-center">
-              <div
-                class="px-3.5 sm:px-5 py-2 rounded-2xl bg-[#FBF9F4]/85 backdrop-blur-md border border-[#231A14]/15 shadow-lg shadow-[#231A14]/10">
-                <div class="text-xs sm:text-base font-extrabold tracking-tight text-[#231A14]">Eshaan Kalyankar</div>
-                <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C4B40] mt-0.5">
-                  Co-Founder
-                </div>
+            <div class="text-center">
+              <div class="text-sm sm:text-base font-bold tracking-tight text-[#231A14]">Eshaan Kalyankar</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C4B40] mt-0.5">
+                Co-Founder
               </div>
             </div>
           </div>
 
-          <div class="flex justify-center pt-2.5">
+          <div class="flex justify-center pt-3">
             <button type="button" onclick="scrollToOpeningSection('about')"
-              class="pointer-events-auto tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#231A14] hover:bg-[#3A2C22] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5F2EB] shadow-md shadow-[#231A14]/20">
-              <span>Scroll for About Us</span>
-              <svg class="w-3 h-3 animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              class="pointer-events-auto tap-btn inline-flex items-center gap-1.5 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C4B40] hover:text-[#231A14]">
+              <span>About Us</span>
+              <svg class="w-3 h-3 animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
@@ -562,13 +551,11 @@
 
           <!-- Right Column: About Us Editorial Story -->
           <div class="lg:col-span-6 flex flex-col items-start text-left space-y-2.5 sm:space-y-3.5">
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#231A14]/8 border border-[#231A14]/15 text-[10px] font-bold uppercase tracking-[0.22em] text-[#5C4B40]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
-              <span>About Us</span>
+            <div class="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7A4E2D]">
+              About Us
             </div>
 
-            <h2 class="text-lg sm:text-3xl font-extrabold tracking-tight text-[#231A14] leading-snug">
+            <h2 class="text-lg sm:text-3xl font-bold tracking-tight text-[#231A14] leading-snug">
               Two friends. One random idea. A whole lot of coffee.
             </h2>
 
