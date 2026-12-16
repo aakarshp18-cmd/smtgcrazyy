@@ -438,7 +438,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 3: CO-FOUNDERS (INTERACTIVE THREE.JS PARTICLE SCATTER)      -->
+    <!-- SECTION 3: CO-FOUNDERS (INTERACTIVE THREE.JS LIQUID DISTORTION)     -->
     <!-- =================================================================== -->
     <section id="section-founders"
       style="background: linear-gradient(180deg, #F5F2EB 0%, #F2EDE3 52%, #EBE3D5 100%); color: #231A14;"
@@ -465,9 +465,9 @@
         </h2>
       </div>
 
-      <!-- Interactive Three.js WebGL Particle Stage (Left: Aakarsh P, Right: Eshaan Kalyankar) -->
+      <!-- Interactive Three.js WebGL Liquid Distortion Stage (Left: Aakarsh P, Right: Eshaan Kalyankar) -->
       <div id="founders-stage" class="relative flex-1 w-full min-h-0 overflow-hidden">
-        <!-- Static Fallback Layer (Automatically hidden once WebGL particle clouds initialize) -->
+        <!-- Static Fallback Layer (Automatically hidden once WebGL liquid planes initialize) -->
         <div id="founders-fallback-layer"
           class="absolute inset-0 pointer-events-none grid grid-cols-2 items-center justify-items-center px-4 sm:px-12 pb-16">
           <img src="/founder-aakarsh.png" alt="Aakarsh P"
@@ -5038,16 +5038,9 @@
     }
 
     // =========================================================================
-    // 9. CO-FOUNDERS: THREE.JS WEBGL INTERACTIVE PARTICLE SCATTER ENGINE
+    // 9. CO-FOUNDERS: THREE.JS WEBGL LIQUID DISTORTION ENGINE
     // =========================================================================
-    const COFFEE_GLOW_PALETTE = [
-      [0.776, 0.490, 0.243], // Warm Caramel (rich against off-white)
-      [0.647, 0.482, 0.286], // Roasted Latte Cream / Biscuit
-      [0.710, 0.537, 0.180], // Muted Gold
-      [0.247, 0.149, 0.094]  // Deep Espresso Brown
-    ];
-
-    const FOUNDERS_HD_VERTEX_SHADER = `
+    const FOUNDERS_LIQUID_VERTEX_SHADER = `
       varying vec2 vUv;
       void main() {
         vUv = uv;
@@ -5055,109 +5048,43 @@
       }
     `;
 
-    const FOUNDERS_HD_FRAGMENT_SHADER = `
+    const FOUNDERS_LIQUID_FRAGMENT_SHADER = `
       uniform sampler2D uPhotoTex;
-      uniform sampler2D uScatterMap;
+      uniform sampler2D uLiquidMap;
+      uniform vec2 uTexelSize;
       varying vec2 vUv;
 
       void main() {
-        vec4 tex = texture2D(uPhotoTex, vUv);
-        if (tex.a < 0.03) discard;
+        vec4 liq = texture2D(uLiquidMap, vUv);
+        vec2 flow = (liq.rg - 0.5) * 2.0;
 
-        float s = texture2D(uScatterMap, vUv).r;
-        // Crystal-sharp native HD at rest; seamlessly erodes as local particles burst away
-        float holeMask = 1.0 - smoothstep(0.015, 0.16, s);
-        float alpha = tex.a * holeMask;
-        if (alpha < 0.01) discard;
+        float hL = texture2D(uLiquidMap, clamp(vUv - vec2(uTexelSize.x, 0.0), 0.0, 1.0)).b;
+        float hR = texture2D(uLiquidMap, clamp(vUv + vec2(uTexelSize.x, 0.0), 0.0, 1.0)).b;
+        float hD = texture2D(uLiquidMap, clamp(vUv - vec2(0.0, uTexelSize.y), 0.0, 1.0)).b;
+        float hU = texture2D(uLiquidMap, clamp(vUv + vec2(0.0, uTexelSize.y), 0.0, 1.0)).b;
+        vec2 grad = vec2(hL - hR, hD - hU) * 2.2;
 
-        // Subtle warm coffee-gold shimmer right along the active dissolve edge
-        float edgeRim = smoothstep(0.01, 0.07, s) * (1.0 - smoothstep(0.07, 0.16, s));
-        vec3 col = mix(tex.rgb, vec3(0.776, 0.490, 0.243), edgeRim * 0.35);
+        vec2 totalDisp = flow * 0.115 + grad * 0.068;
+        float dispMag = length(totalDisp);
 
-        gl_FragColor = vec4(col, alpha);
-      }
-    `;
+        vec2 rUv = clamp(vUv - totalDisp * (1.0 + dispMag * 0.035), 0.001, 0.999);
+        vec2 gUv = clamp(vUv - totalDisp, 0.001, 0.999);
+        vec2 bUv = clamp(vUv - totalDisp * (1.0 - dispMag * 0.035), 0.001, 0.999);
 
-    const FOUNDERS_VERTEX_SHADER = `
-      attribute vec3 aOrigColor;
-      attribute vec3 aToneColor;
-      attribute float aSize;
-      attribute float aEnergy;
-      attribute vec2 aVel;
-      attribute float aAmbient;
+        vec4 centerTex = texture2D(uPhotoTex, gUv);
+        if (centerTex.a < 0.02) discard;
 
-      uniform float uPixelRatio;
-      uniform float uPointScale;
-      uniform float uTime;
+        float rCol = texture2D(uPhotoTex, rUv).r;
+        float bCol = texture2D(uPhotoTex, bUv).b;
+        vec3 refracted = vec3(rCol, centerTex.g, bCol);
 
-      varying vec3 vOrigColor;
-      varying vec3 vToneColor;
-      varying float vEnergy;
-      varying vec2 vVelDir;
-      varying float vSpeed;
-      varying float vAmbient;
+        vec3 normal = normalize(vec3(grad * 4.5, 1.0));
+        vec3 lightDir = normalize(vec3(-0.32, 0.58, 0.75));
+        float spec = pow(max(0.0, dot(normal, lightDir)), 22.0);
+        float sheen = spec * smoothstep(0.002, 0.022, dispMag);
+        vec3 finalCol = mix(refracted, vec3(1.0, 0.975, 0.93), clamp(sheen * 0.55, 0.0, 0.35));
 
-      void main() {
-        vOrigColor = aOrigColor;
-        vToneColor = aToneColor;
-        vEnergy = aEnergy;
-        vAmbient = aAmbient;
-
-        float spd = length(aVel);
-        vSpeed = spd;
-        vVelDir = spd > 0.001 ? (aVel / spd) : vec2(1.0, 0.0);
-
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        gl_Position = projectionMatrix * mvPosition;
-
-        float breathe = 1.0 + 0.05 * sin(uTime * 1.8 + position.x * 2.1 + position.y * 1.7);
-        float stretch = 1.0 + min(spd * 0.14, 0.78) + aEnergy * 0.22;
-        float distAtten = 10.0 / max(1.0, -mvPosition.z);
-        gl_PointSize = clamp(aSize * uPointScale * uPixelRatio * distAtten * breathe * stretch, 1.5, 24.0);
-      }
-    `;
-
-    const FOUNDERS_FRAGMENT_SHADER = `
-      varying vec3 vOrigColor;
-      varying vec3 vToneColor;
-      varying float vEnergy;
-      varying vec2 vVelDir;
-      varying float vSpeed;
-      varying float vAmbient;
-
-      void main() {
-        vec2 uv = gl_PointCoord - vec2(0.5);
-
-        float stretchAmt = min(vSpeed * 0.20, 0.72);
-        vec2 dir = vec2(vVelDir.x, -vVelDir.y);
-        vec2 perp = vec2(-dir.y, dir.x);
-        float along = dot(uv, dir);
-        float across = dot(uv, perp);
-
-        float tailStretch = along < 0.0 ? (1.0 + stretchAmt * 1.65) : (1.0 + stretchAmt * 0.45);
-        vec2 warped = vec2(along / tailStretch, across * (1.0 + stretchAmt * 0.45));
-        float distSq = dot(warped, warped);
-
-        if (distSq > 0.25) discard;
-
-        float core = smoothstep(0.25, 0.04, distSq);
-        float halo = smoothstep(0.25, 0.0, distSq) * (0.22 + 0.28 * vEnergy);
-        float intensity = clamp(core * 0.96 + halo * 0.35, 0.0, 1.0);
-
-        float toneBlend = mix(0.04, 0.56, clamp(vEnergy * 1.15, 0.0, 1.0));
-        if (vAmbient > 0.5) {
-          toneBlend = 0.94;
-          intensity *= 0.40;
-        } else {
-          // Body particles seamlessly emerge out of the HD image as they displace & fade back into it on return
-          float reveal = smoothstep(0.004, 0.065, vEnergy);
-          intensity *= reveal;
-        }
-
-        if (intensity < 0.01) discard;
-
-        vec3 color = mix(vOrigColor, vToneColor, toneBlend);
-        gl_FragColor = vec4(color, intensity);
+        gl_FragColor = vec4(finalCol, centerTex.a);
       }
     `;
 
@@ -5204,7 +5131,7 @@
       return { portraitW, portraitH, centerOffsetX, centerY };
     }
 
-    function applyCloudLayout(cloud, snapParticles = false) {
+    function applyCloudLayout(cloud, snapLiquid = false) {
       const { portraitW, portraitH, centerOffsetX, centerY } = getFoundersPortraitLayout();
       const cx = cloud.side === 'left' ? -centerOffsetX : centerOffsetX;
       const cy = centerY;
@@ -5213,38 +5140,25 @@
       cloud.portraitH = portraitH;
       cloud.portraitW = portraitW;
 
-      const count = cloud.count;
-      for (let i = 0; i < count; i++) {
-        const ox = cx + cloud.normX[i] * portraitW;
-        const oy = cy + cloud.normY[i] * portraitH;
-        const oz = cloud.normZ[i];
-        cloud.origPos[i * 3] = ox;
-        cloud.origPos[i * 3 + 1] = oy;
-        cloud.origPos[i * 3 + 2] = oz;
-        if (!cloud.hasInitialLayout || snapParticles) {
-          cloud.positions[i * 3] = ox;
-          cloud.positions[i * 3 + 1] = oy;
-          cloud.positions[i * 3 + 2] = oz;
-          if (snapParticles) {
-            cloud.velocities[i * 3] = 0;
-            cloud.velocities[i * 3 + 1] = 0;
-            cloud.velocities[i * 3 + 2] = 0;
-            cloud.energies[i] = 0;
-          }
-        }
-      }
-      cloud.hasInitialLayout = true;
       if (cloud.hdMesh) {
-        cloud.hdMesh.position.set(cx, cy, -0.04);
+        cloud.hdMesh.position.set(cx, cy, 0);
         cloud.hdMesh.scale.set(portraitW, portraitH, 1);
       }
-      if (snapParticles && cloud.scatterBytes && cloud.scatterTex) {
-        cloud.scatterBytes.fill(0);
-        cloud.scatterTex.needsUpdate = true;
-      }
-      if (cloud.geometry) {
-        cloud.geometry.attributes.position.needsUpdate = true;
-        if (snapParticles) cloud.geometry.attributes.aEnergy.needsUpdate = true;
+      if (snapLiquid && cloud.liquidTex) {
+        cloud.ux.fill(0);
+        cloud.uy.fill(0);
+        cloud.vx.fill(0);
+        cloud.vy.fill(0);
+        cloud.h.fill(0);
+        cloud.hv.fill(0);
+        for (let i = 0; i < cloud.gridW * cloud.gridH; i++) {
+          const o = i * 4;
+          cloud.liquidBytes[o] = 128;
+          cloud.liquidBytes[o + 1] = 128;
+          cloud.liquidBytes[o + 2] = 128;
+          cloud.liquidBytes[o + 3] = 255;
+        }
+        cloud.liquidTex.needsUpdate = true;
       }
     }
 
@@ -5272,148 +5186,45 @@
       foundersParticleState.worldH = worldH;
       foundersParticleState.worldW = worldH * cam.aspect;
 
-      const pointScale = Math.max(0.95, Math.min(2.25, (h / 580) * (w < 640 ? 1.15 : 1.38)));
       foundersParticleState.clouds.forEach((cloud) => {
         applyCloudLayout(cloud, sizeChanged);
-        if (cloud.material) {
-          cloud.material.uniforms.uPixelRatio.value = dpr;
-          cloud.material.uniforms.uPointScale.value = pointScale;
-        }
       });
     }
 
-    function buildParticleCloudFromImage(img, side) {
-      const isCompact = (foundersParticleState.stageW || window.innerWidth) < 768;
-      const sampleW = isCompact ? 148 : 194;
-      const sampleH = Math.round((img.height / img.width) * sampleW);
+    function buildLiquidPortraitFromImage(img, side) {
+      const gridW = 68;
+      const gridH = 74;
+      const len = gridW * gridH;
 
-      const off = document.createElement('canvas');
-      off.width = sampleW;
-      off.height = sampleH;
-      const ctx = off.getContext('2d', { willReadFrequently: true });
-      ctx.clearRect(0, 0, sampleW, sampleH);
-      ctx.drawImage(img, 0, 0, sampleW, sampleH);
-      const imgData = ctx.getImageData(0, 0, sampleW, sampleH).data;
-
-      const pts = [];
-      for (let y = 0; y < sampleH; y++) {
-        for (let x = 0; x < sampleW; x++) {
-          const idx = (y * sampleW + x) * 4;
-          const a = imgData[idx + 3];
-          if (a < 28) continue;
-
-          const r = imgData[idx] / 255;
-          const g = imgData[idx + 1] / 255;
-          const b = imgData[idx + 2] / 255;
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-
-          const jitterX = (Math.random() - 0.5) * 0.48;
-          const jitterY = (Math.random() - 0.5) * 0.48;
-          const nx = (x + 0.5 + jitterX) / sampleW - 0.5;
-          const ny = 0.5 - (y + 0.5 + jitterY) / sampleH;
-          const nz = (lum - 0.45) * 0.18 + (Math.random() - 0.5) * 0.08;
-
-          const isUpperFace = ny > 0.10;
-          const toneIdx = Math.floor(Math.random() * COFFEE_GLOW_PALETTE.length);
-          const tone = COFFEE_GLOW_PALETTE[toneIdx];
-
-          pts.push({
-            nx,
-            ny,
-            nz,
-            r,
-            g,
-            b,
-            tr: tone[0],
-            tg: tone[1],
-            tb: tone[2],
-            size: (isUpperFace ? 1.35 : 1.60) + Math.random() * 1.10,
-            weight: (isUpperFace ? 0.92 : 0.72) + Math.random() * 0.52,
-            swirl: Math.random() > 0.5 ? 1 : -1,
-            ambient: 0
-          });
-        }
+      const ux = new Float32Array(len);
+      const uy = new Float32Array(len);
+      const vx = new Float32Array(len);
+      const vy = new Float32Array(len);
+      const h = new Float32Array(len);
+      const hv = new Float32Array(len);
+      const uxNext = new Float32Array(len);
+      const uyNext = new Float32Array(len);
+      const liquidBytes = new Uint8Array(len * 4);
+      for (let i = 0; i < len; i++) {
+        const o = i * 4;
+        liquidBytes[o] = 128;
+        liquidBytes[o + 1] = 128;
+        liquidBytes[o + 2] = 128;
+        liquidBytes[o + 3] = 255;
       }
 
-      const ambientCount = isCompact ? 110 : 180;
-      for (let i = 0; i < ambientCount; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const rad = 0.46 + Math.random() * 0.18;
-        const tone = COFFEE_GLOW_PALETTE[i % COFFEE_GLOW_PALETTE.length];
-        pts.push({
-          nx: Math.cos(angle) * rad * 0.88,
-          ny: Math.sin(angle) * rad,
-          nz: -0.09 - Math.random() * 0.14,
-          r: tone[0],
-          g: tone[1],
-          b: tone[2],
-          tr: tone[0],
-          tg: tone[1],
-          tb: tone[2],
-          size: 1.2 + Math.random() * 1.6,
-          weight: 0.52 + Math.random() * 0.45,
-          swirl: i % 2 === 0 ? 1 : -1,
-          ambient: 1
-        });
-      }
-
-      const count = pts.length;
-      const positions = new Float32Array(count * 3);
-      const origPos = new Float32Array(count * 3);
-      const velocities = new Float32Array(count * 3);
-      const origColors = new Float32Array(count * 3);
-      const toneColors = new Float32Array(count * 3);
-      const sizes = new Float32Array(count);
-      const energies = new Float32Array(count);
-      const vel2D = new Float32Array(count * 2);
-      const ambientArr = new Float32Array(count);
-      const normX = new Float32Array(count);
-      const normY = new Float32Array(count);
-      const normZ = new Float32Array(count);
-      const weights = new Float32Array(count);
-      const swirls = new Float32Array(count);
-
-      const gridW = 64;
-      const gridH = 70;
-      const gridIdx = new Int32Array(count);
-
-      for (let i = 0; i < count; i++) {
-        const p = pts[i];
-        normX[i] = p.nx;
-        normY[i] = p.ny;
-        normZ[i] = p.nz;
-        weights[i] = p.weight;
-        swirls[i] = p.swirl;
-        origColors[i * 3] = p.r;
-        origColors[i * 3 + 1] = p.g;
-        origColors[i * 3 + 2] = p.b;
-        toneColors[i * 3] = p.tr;
-        toneColors[i * 3 + 1] = p.tg;
-        toneColors[i * 3 + 2] = p.tb;
-        sizes[i] = p.size;
-        ambientArr[i] = p.ambient;
-
-        if (p.ambient > 0.5) {
-          gridIdx[i] = -1;
-        } else {
-          const gx = Math.max(0, Math.min(gridW - 1, Math.floor((p.nx + 0.5) * gridW)));
-          const gy = Math.max(0, Math.min(gridH - 1, Math.floor((p.ny + 0.5) * gridH)));
-          gridIdx[i] = gy * gridW + gx;
-        }
-      }
-
-      const scatterRaw = new Float32Array(gridW * gridH);
-      const scatterSmooth = new Float32Array(gridW * gridH);
-      const scatterBytes = new Uint8Array(gridW * gridH);
-      const scatterTex = new THREE.DataTexture(scatterBytes, gridW, gridH, THREE.LuminanceFormat, THREE.UnsignedByteType);
-      scatterTex.minFilter = THREE.LinearFilter;
-      scatterTex.magFilter = THREE.LinearFilter;
-      scatterTex.unpackAlignment = 1;
-      scatterTex.needsUpdate = true;
+      const liquidTex = new THREE.DataTexture(liquidBytes, gridW, gridH, THREE.RGBAFormat, THREE.UnsignedByteType);
+      liquidTex.minFilter = THREE.LinearFilter;
+      liquidTex.magFilter = THREE.LinearFilter;
+      liquidTex.generateMipmaps = false;
+      liquidTex.unpackAlignment = 1;
+      liquidTex.needsUpdate = true;
 
       const photoTex = new THREE.Texture(img);
       photoTex.minFilter = THREE.LinearFilter;
       photoTex.magFilter = THREE.LinearFilter;
+      photoTex.wrapS = THREE.ClampToEdgeWrapping;
+      photoTex.wrapT = THREE.ClampToEdgeWrapping;
       photoTex.generateMipmaps = false;
       photoTex.needsUpdate = true;
       if (foundersParticleState.renderer && foundersParticleState.renderer.capabilities) {
@@ -5422,79 +5233,42 @@
 
       const hdGeo = new THREE.PlaneGeometry(1, 1);
       const hdMat = new THREE.ShaderMaterial({
-        vertexShader: FOUNDERS_HD_VERTEX_SHADER,
-        fragmentShader: FOUNDERS_HD_FRAGMENT_SHADER,
+        vertexShader: FOUNDERS_LIQUID_VERTEX_SHADER,
+        fragmentShader: FOUNDERS_LIQUID_FRAGMENT_SHADER,
         transparent: true,
         depthWrite: false,
         uniforms: {
           uPhotoTex: { value: photoTex },
-          uScatterMap: { value: scatterTex }
+          uLiquidMap: { value: liquidTex },
+          uTexelSize: { value: new THREE.Vector2(1 / gridW, 1 / gridH) }
         }
       });
       const hdMesh = new THREE.Mesh(hdGeo, hdMat);
       hdMesh.frustumCulled = false;
 
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute('aOrigColor', new THREE.BufferAttribute(origColors, 3));
-      geometry.setAttribute('aToneColor', new THREE.BufferAttribute(toneColors, 3));
-      geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-      geometry.setAttribute('aEnergy', new THREE.BufferAttribute(energies, 1));
-      geometry.setAttribute('aVel', new THREE.BufferAttribute(vel2D, 2));
-      geometry.setAttribute('aAmbient', new THREE.BufferAttribute(ambientArr, 1));
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const material = new THREE.ShaderMaterial({
-        vertexShader: FOUNDERS_VERTEX_SHADER,
-        fragmentShader: FOUNDERS_FRAGMENT_SHADER,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.NormalBlending,
-        uniforms: {
-          uPixelRatio: { value: dpr },
-          uPointScale: { value: 1.5 },
-          uTime: { value: 0 }
-        }
-      });
-
-      const points = new THREE.Points(geometry, material);
-      points.frustumCulled = false;
-
       const cloud = {
         side,
-        count,
-        normX,
-        normY,
-        normZ,
-        weights,
-        swirls,
-        ambientArr,
-        positions,
-        origPos,
-        velocities,
-        energies,
-        vel2D,
         gridW,
         gridH,
-        gridIdx,
-        scatterRaw,
-        scatterSmooth,
-        scatterBytes,
-        scatterTex,
+        ux,
+        uy,
+        vx,
+        vy,
+        h,
+        hv,
+        uxNext,
+        uyNext,
+        liquidBytes,
+        liquidTex,
         hdMesh,
-        geometry,
-        material,
-        points,
-        hasInitialLayout: false,
         centerX: 0,
         centerY: 0,
         portraitW: 2,
         portraitH: 2.2
       };
 
-      applyCloudLayout(cloud);
+      applyCloudLayout(cloud, true);
       foundersParticleState.scene.add(hdMesh);
-      foundersParticleState.scene.add(points);
       return cloud;
     }
 
@@ -5564,12 +5338,12 @@
       }
     }
 
-    function stepFoundersParticlesPhysics(dt, elapsedSec) {
+    function stepFoundersParticlesPhysics(dt) {
       const ptr = foundersParticleState.pointer;
       const prevWx = ptr.wx;
       const prevWy = ptr.wy;
       if (ptr.active) {
-        const follow = 1 - Math.exp(-dt * 26);
+        const follow = 1 - Math.exp(-dt * 28);
         ptr.wx += (ptr.targetWx - ptr.wx) * follow;
         ptr.wy += (ptr.targetWy - ptr.wy) * follow;
         const instVx = (ptr.wx - prevWx) / Math.max(dt, 0.004);
@@ -5585,156 +5359,102 @@
       }
       ptr.speed = Math.hypot(ptr.vx, ptr.vy);
 
-      const springK = 16.5;
-      const damping = 6.2;
+      const springK = 14.0;
+      const flowDamp = Math.exp(-dt * 3.8);
+      const waveDamp = Math.exp(-dt * 2.2);
 
       foundersParticleState.clouds.forEach((cloud) => {
-        const count = cloud.count;
-        const pos = cloud.positions;
-        const orig = cloud.origPos;
-        const vel = cloud.velocities;
-        const energies = cloud.energies;
-        const vel2D = cloud.vel2D;
-        const weights = cloud.weights;
-        const swirls = cloud.swirls;
-        const ambientArr = cloud.ambientArr;
-
-        const baseRadius = Math.max(0.45, cloud.portraitH * 0.27);
-        const radius = baseRadius * (1.0 + Math.min(ptr.speed * 0.032, 0.45));
-        const radiusSq = radius * radius;
-        const maxDisp = cloud.portraitH * 0.44;
-        const hasCursorEnergy = ptr.hoverStrength > 0.02 || ptr.speed > 0.02;
-
-        if (cloud.material) {
-          cloud.material.uniforms.uTime.value = elapsedSec;
-        }
-
-        for (let i = 0; i < count; i++) {
-          const i3 = i * 3;
-          const i2 = i * 2;
-          let x = pos[i3];
-          let y = pos[i3 + 1];
-          let z = pos[i3 + 2];
-          let vx = vel[i3];
-          let vy = vel[i3 + 1];
-          let vz = vel[i3 + 2];
-
-          const ox = orig[i3];
-          const oy = orig[i3 + 1];
-          const oz = orig[i3 + 2];
-          const w = weights[i];
-          const isAmbient = ambientArr[i] > 0.5;
-
-          let targetX = ox;
-          let targetY = oy;
-          if (isAmbient) {
-            const phase = elapsedSec * 0.8 + i * 0.37;
-            targetX += Math.cos(phase) * 0.06;
-            targetY += Math.sin(phase * 1.15) * 0.06;
-          }
-
-          if (hasCursorEnergy) {
-            const dx = x - ptr.wx;
-            const dy = y - ptr.wy;
-            const dSq = dx * dx + dy * dy;
-            if (dSq < radiusSq && dSq > 1e-6) {
-              const dist = Math.sqrt(dSq);
-              const invDist = 1 / dist;
-              const nx = dx * invDist;
-              const ny = dy * invDist;
-              const fall = Math.pow(1 - dist / radius, 2.0);
-
-              const speedFactor = Math.min(ptr.speed * 1.15, 22.0);
-              const idleHover = ptr.active ? Math.min(ptr.speed * 0.55, 1.8) + 0.55 * ptr.hoverStrength : 0;
-              const push = (idleHover + speedFactor) * fall * (1.25 / w);
-
-              const swirlSign = swirls[i];
-              const curlX = -ny * swirlSign * 0.36;
-              const curlY = nx * swirlSign * 0.36;
-
-              vx += (nx + curlX) * push * dt * 8.2 + ptr.vx * fall * dt * 2.1;
-              vy += (ny + curlY) * push * dt * 8.2 + ptr.vy * fall * dt * 2.1;
-              vz += (swirlSign * 0.45 + 0.25) * push * dt * 4.5;
-            }
-          }
-
-          const k = springK * w;
-          const ax = (targetX - x) * k - vx * damping;
-          const ay = (targetY - y) * k - vy * damping;
-          const az = (oz - z) * (k * 1.18) - vz * damping;
-
-          vx += ax * dt;
-          vy += ay * dt;
-          vz += az * dt;
-
-          x += vx * dt;
-          y += vy * dt;
-          z += vz * dt;
-
-          const dOx = x - ox;
-          const dOy = y - oy;
-          const disp = Math.hypot(dOx, dOy);
-          if (disp > maxDisp) {
-            const clampScale = maxDisp / disp;
-            x = ox + dOx * clampScale;
-            y = oy + dOy * clampScale;
-            vx *= 0.65;
-            vy *= 0.65;
-          }
-
-          pos[i3] = x;
-          pos[i3 + 1] = y;
-          pos[i3 + 2] = z;
-          vel[i3] = vx;
-          vel[i3 + 1] = vy;
-          vel[i3 + 2] = vz;
-          vel2D[i2] = vx;
-          vel2D[i2 + 1] = vy;
-
-          const spd = Math.hypot(vx, vy);
-          const energy = Math.min(1.0, disp / (cloud.portraitH * 0.14) + spd * 0.10);
-          energies[i] = energy;
-        }
-
-        // Update smooth local scatter DataTexture so HD image dissolves seamlessly only where particles scatter
         const gw = cloud.gridW;
         const gh = cloud.gridH;
-        const sRaw = cloud.scatterRaw;
-        const sSmooth = cloud.scatterSmooth;
-        const sBytes = cloud.scatterBytes;
-        const gIdx = cloud.gridIdx;
-        sRaw.fill(0);
-        for (let i = 0; i < count; i++) {
-          const gi = gIdx[i];
-          if (gi >= 0 && energies[i] > sRaw[gi]) {
-            sRaw[gi] = energies[i];
-          }
-        }
-        // Soft 3x3 box-feather pass for organic edge between HD photo and exploding particle cloud
-        for (let gy = 0; gy < gh; gy++) {
-          const y0 = Math.max(0, gy - 1);
-          const y1 = Math.min(gh - 1, gy + 1);
-          for (let gx = 0; gx < gw; gx++) {
-            const x0 = Math.max(0, gx - 1);
-            const x1 = Math.min(gw - 1, gx + 1);
-            let sum = 0;
-            let n = 0;
-            for (let yy = y0; yy <= y1; yy++) {
-              for (let xx = x0; xx <= x1; xx++) {
-                sum += sRaw[yy * gw + xx];
-                n++;
-              }
-            }
-            const val = Math.min(1, (sum / n) * 1.45);
-            sSmooth[gy * gw + gx] = val;
-            sBytes[gy * gw + gx] = Math.round(val * 255);
-          }
-        }
-        cloud.scatterTex.needsUpdate = true;
+        const { ux, uy, vx, vy, h, hv, uxNext, uyNext, liquidBytes } = cloud;
 
-        cloud.geometry.attributes.position.needsUpdate = true;
-        cloud.geometry.attributes.aEnergy.needsUpdate = true;
-        cloud.geometry.attributes.aVel.needsUpdate = true;
+        // 1. Inject smooth fluid drag & shallow-water ripple impulse near cursor
+        const pu = 0.5 + (ptr.wx - cloud.centerX) / Math.max(0.01, cloud.portraitW);
+        const pv = 0.5 + (ptr.wy - cloud.centerY) / Math.max(0.01, cloud.portraitH);
+        const hasEnergy = ptr.hoverStrength > 0.02 || ptr.speed > 0.02;
+
+        if (hasEnergy && pu > -0.25 && pu < 1.25 && pv > -0.25 && pv < 1.25) {
+          const rad = 0.19 + Math.min(ptr.speed * 0.008, 0.09);
+          const radSq = rad * rad;
+          const xStart = Math.max(1, Math.floor((pu - rad) * gw));
+          const xEnd = Math.min(gw - 2, Math.ceil((pu + rad) * gw));
+          const yStart = Math.max(1, Math.floor((pv - rad) * gh));
+          const yEnd = Math.min(gh - 2, Math.ceil((pv + rad) * gh));
+
+          const dragScale = Math.max(0.85, Math.min(5.5, ptr.speed * 0.65));
+          const dirVx = (ptr.vx / Math.max(0.01, cloud.portraitW)) * 0.85;
+          const dirVy = (ptr.vy / Math.max(0.01, cloud.portraitH)) * 0.85;
+
+          for (let gy = yStart; gy <= yEnd; gy++) {
+            const cellV = (gy + 0.5) / gh;
+            const dy = cellV - pv;
+            for (let gx = xStart; gx <= xEnd; gx++) {
+              const cellU = (gx + 0.5) / gw;
+              const dx = cellU - pu;
+              const dSq = dx * dx + dy * dy;
+              if (dSq >= radSq) continue;
+
+              const fall = Math.pow(1 - Math.sqrt(dSq) / rad, 2.0);
+              const idx = gy * gw + gx;
+              const dist = Math.max(0.004, Math.sqrt(dSq));
+              const radialForce = (0.60 * ptr.hoverStrength + Math.min(ptr.speed * 0.45, 2.8)) * fall;
+
+              vx[idx] += (dirVx * fall * 3.0 + (dx / dist) * radialForce * 0.72) * dt * 42.0;
+              vy[idx] += (dirVy * fall * 3.0 + (dy / dist) * radialForce * 0.72) * dt * 42.0;
+              hv[idx] -= fall * dragScale * dt * 52.0;
+            }
+          }
+        }
+
+        // 2. Propagate 2D wave ripples and spring-damped viscous fluid deformation
+        for (let gy = 1; gy < gh - 1; gy++) {
+          const row = gy * gw;
+          for (let gx = 1; gx < gw - 1; gx++) {
+            const idx = row + gx;
+            const avgH = (h[idx - 1] + h[idx + 1] + h[idx - gw] + h[idx + gw]) * 0.25;
+            const lapH = avgH - h[idx];
+            hv[idx] = (hv[idx] + (lapH * 195.0 - h[idx] * 12.0) * dt) * waveDamp;
+
+            const avgUx = (ux[idx - 1] + ux[idx + 1] + ux[idx - gw] + ux[idx + gw]) * 0.25;
+            const avgUy = (uy[idx - 1] + uy[idx + 1] + uy[idx - gw] + uy[idx + gw]) * 0.25;
+
+            const ax = -ux[idx] * springK + (avgUx - ux[idx]) * 24.0;
+            const ay = -uy[idx] * springK + (avgUy - uy[idx]) * 24.0;
+
+            vx[idx] = (vx[idx] + ax * dt) * flowDamp;
+            vy[idx] = (vy[idx] + ay * dt) * flowDamp;
+
+            uxNext[idx] = Math.tanh(ux[idx] + vx[idx] * dt);
+            uyNext[idx] = Math.tanh(uy[idx] + vy[idx] * dt);
+          }
+        }
+
+        // 3. Commit wave state and pack RGBA DataTexture for WebGL shader
+        for (let gy = 0; gy < gh; gy++) {
+          const row = gy * gw;
+          for (let gx = 0; gx < gw; gx++) {
+            const idx = row + gx;
+            if (gy > 0 && gy < gh - 1 && gx > 0 && gx < gw - 1) {
+              h[idx] = Math.max(-0.98, Math.min(0.98, h[idx] + hv[idx] * dt));
+              ux[idx] = uxNext[idx];
+              uy[idx] = uyNext[idx];
+            } else {
+              h[idx] = 0;
+              hv[idx] = 0;
+              ux[idx] = 0;
+              uy[idx] = 0;
+              vx[idx] = 0;
+              vy[idx] = 0;
+            }
+            const o = idx * 4;
+            liquidBytes[o] = Math.round(128 + ux[idx] * 127);
+            liquidBytes[o + 1] = Math.round(128 + uy[idx] * 127);
+            liquidBytes[o + 2] = Math.round(128 + h[idx] * 127);
+            liquidBytes[o + 3] = 255;
+          }
+        }
+
+        cloud.liquidTex.needsUpdate = true;
       });
     }
 
@@ -5749,7 +5469,7 @@
       const dt = Math.min(0.033, Math.max(0.004, (nowMs - prev) * 0.001));
       foundersParticleState.lastTime = nowMs;
 
-      stepFoundersParticlesPhysics(dt, nowMs * 0.001);
+      stepFoundersParticlesPhysics(dt);
       if (foundersParticleState.renderer && foundersParticleState.scene && foundersParticleState.camera) {
         foundersParticleState.renderer.render(foundersParticleState.scene, foundersParticleState.camera);
       }
@@ -5791,7 +5511,7 @@
         const renderer = new THREE.WebGLRenderer({
           canvas,
           alpha: true,
-          antialias: false,
+          antialias: true,
           powerPreference: 'high-performance'
         });
         renderer.setClearColor(0x000000, 0);
@@ -5825,8 +5545,8 @@
           loadImage('/founder-aakarsh.png'),
           loadImage('/founder-eshan.png')
         ]).then(([aakarshImg, eshanImg]) => {
-          foundersParticleState.clouds.push(buildParticleCloudFromImage(aakarshImg, 'left'));
-          foundersParticleState.clouds.push(buildParticleCloudFromImage(eshanImg, 'right'));
+          foundersParticleState.clouds.push(buildLiquidPortraitFromImage(aakarshImg, 'left'));
+          foundersParticleState.clouds.push(buildLiquidPortraitFromImage(eshanImg, 'right'));
           foundersParticleState.initialized = true;
           foundersParticleState.loading = false;
           resizeFoundersParticlesRenderer();
