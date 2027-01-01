@@ -290,13 +290,9 @@
         class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
       </div>
 
-      <div id="hero-menu-dots-iced" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:bottom-auto md:right-7 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
-      </div>
-
       <div
         class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
-        <div class="flex flex-col items-start text-left gap-3 pr-11 sm:pr-0">
+        <div class="flex flex-col items-start text-left gap-3">
 
           <div id="hero-menu-stage-iced" class="max-w-sm sm:max-w-md flex flex-col items-start text-left space-y-2">
             <div class="flex flex-wrap items-center justify-start gap-2">
@@ -372,13 +368,9 @@
         class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
       </div>
 
-      <div id="hero-menu-dots-hot" onclick="event.stopPropagation()"
-        class="absolute right-3 bottom-20 md:bottom-auto md:right-7 md:top-1/2 md:-translate-y-1/2 z-30 flex flex-col items-center gap-2 px-2 py-2.5 rounded-full bg-[#09090B]/80 border border-[#27272A]/80">
-      </div>
-
       <div
         class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
-        <div class="flex flex-col items-start text-left gap-3 pr-11 sm:pr-0">
+        <div class="flex flex-col items-start text-left gap-3">
 
           <div id="hero-menu-stage-hot" class="max-w-sm sm:max-w-md flex flex-col items-start text-left space-y-2">
             <div class="flex flex-wrap items-center justify-start gap-2">
@@ -4638,18 +4630,6 @@
     }
 
     function renderCollectionDotsAndPills(key, items, activeIdx) {
-      const wrap = document.getElementById(`hero-menu-dots-${key}`);
-      if (wrap) {
-        wrap.innerHTML = items.map((item, idx) => {
-          const isActive = idx === activeIdx;
-          return `
-            <button type="button" onclick="setCollectionMenuIndex('${key}', ${idx})" title="${item.name}" class="p-0.5 flex items-center justify-center" aria-label="${item.name}">
-              <span class="${isActive ? 'w-2 h-5 bg-[#FAFAFA]' : 'w-2 h-2 bg-[#71717A] hover:bg-[#D4D4D8]'} rounded-full transition-all duration-300"></span>
-            </button>
-          `;
-        }).join('');
-      }
-
       const pills = document.getElementById(`hero-menu-pills-${key}`);
       if (pills) {
         pills.innerHTML = items.map((item, idx) => {
