@@ -4506,6 +4506,16 @@
     let openingListenersBound = false;
     let scrollAnimRaf = null;
     let openingWheelState = { targetTop: 0, rafId: null, active: false, lastFrameAt: 0 };
+    const IDLE_AUTO_SCROLL_MS = 30000;
+    const idleScrollState = {
+      timerId: null,
+      rafId: null,
+      active: false,
+      lastFrameAt: 0,
+      accumPx: 0,
+      lastPointerX: null,
+      lastPointerY: null
+    };
     let deferredInstallPrompt = null;
 
     function stopOpeningWheelGlide() {
@@ -4513,6 +4523,75 @@
       if (openingWheelState.rafId) {
         cancelAnimationFrame(openingWheelState.rafId);
         openingWheelState.rafId = null;
+      }
+    }
+
+    function clearIdleAutoScrollTimer() {
+      if (idleScrollState.timerId) {
+        clearTimeout(idleScrollState.timerId);
+        idleScrollState.timerId = null;
+      }
+    }
+
+    function stopIdleAutoScroll() {
+      idleScrollState.active = false;
+      if (idleScrollState.rafId) {
+        cancelAnimationFrame(idleScrollState.rafId);
+        idleScrollState.rafId = null;
+      }
+    }
+
+    function stepIdleAutoScroll(now) {
+      if (!idleScrollState.active || !isOpeningActive || document.hidden) {
+        stopIdleAutoScroll();
+        return;
+      }
+      const landing = document.getElementById('opening-landing');
+      if (!landing) {
+        stopIdleAutoScroll();
+        return;
+      }
+      const maxScroll = Math.max(0, landing.scrollHeight - landing.clientHeight);
+      const dt = Math.min(0.05, Math.max(0.002, (now - (idleScrollState.lastFrameAt || now)) * 0.001));
+      idleScrollState.lastFrameAt = now;
+
+      const speedPxPerSec = Math.max(76, Math.min(125, (landing.clientHeight || window.innerHeight) * 0.145));
+      idleScrollState.accumPx = Math.min(maxScroll, idleScrollState.accumPx + speedPxPerSec * dt);
+      landing.scrollTop = idleScrollState.accumPx;
+      openingWheelState.targetTop = landing.scrollTop;
+
+      if (idleScrollState.accumPx >= maxScroll - 1) {
+        stopIdleAutoScroll();
+        return;
+      }
+      idleScrollState.rafId = requestAnimationFrame(stepIdleAutoScroll);
+    }
+
+    function startIdleAutoScroll() {
+      if (!isOpeningActive || document.hidden || idleScrollState.active) return;
+      const landing = document.getElementById('opening-landing');
+      if (!landing) return;
+      const maxScroll = Math.max(0, landing.scrollHeight - landing.clientHeight);
+      if (landing.scrollTop >= maxScroll - 2) return;
+
+      stopOpeningWheelGlide();
+      if (scrollAnimRaf) {
+        cancelAnimationFrame(scrollAnimRaf);
+        scrollAnimRaf = null;
+      }
+      idleScrollState.active = true;
+      idleScrollState.lastFrameAt = performance.now();
+      idleScrollState.accumPx = landing.scrollTop;
+      idleScrollState.rafId = requestAnimationFrame(stepIdleAutoScroll);
+    }
+
+    function resetIdleAutoScrollTimer(immediateStop = true) {
+      if (immediateStop) {
+        stopIdleAutoScroll();
+      }
+      clearIdleAutoScrollTimer();
+      if (isOpeningActive && !document.hidden) {
+        idleScrollState.timerId = setTimeout(startIdleAutoScroll, IDLE_AUTO_SCROLL_MS);
       }
     }
 
@@ -4848,6 +4927,7 @@
     function smoothScrollLandingTo(targetTop, duration = 680) {
       const landing = document.getElementById('opening-landing');
       if (!landing) return;
+      resetIdleAutoScrollTimer(true);
       stopOpeningWheelGlide();
       if (scrollAnimRaf) {
         cancelAnimationFrame(scrollAnimRaf);
@@ -4984,6 +5064,26 @@
         }
         stopOpeningWheelGlide();
       }, { passive: true });
+
+      const onUserActivity = () => {
+        if (!isOpeningActive) return;
+        resetIdleAutoScrollTimer(true);
+      };
+
+      const onPointerMoveActivity = (e) => {
+        if (!isOpeningActive) return;
+        if (idleScrollState.lastPointerX === e.clientX && idleScrollState.lastPointerY === e.clientY) return;
+        idleScrollState.lastPointerX = e.clientX;
+        idleScrollState.lastPointerY = e.clientY;
+        resetIdleAutoScrollTimer(true);
+      };
+
+      window.addEventListener('mousemove', onPointerMoveActivity, { passive: true });
+      window.addEventListener('pointerdown', onUserActivity, { passive: true });
+      window.addEventListener('touchstart', onUserActivity, { passive: true });
+      window.addEventListener('touchmove', onUserActivity, { passive: true });
+      window.addEventListener('wheel', onUserActivity, { passive: true });
+      window.addEventListener('keydown', onUserActivity, { passive: true });
     }
 
     function updateInstallButtonVisibility() {
@@ -5065,8 +5165,12 @@
       if (!openingListenersBound) {
         openingListenersBound = true;
         document.addEventListener('visibilitychange', () => {
-          if (!document.hidden && isOpeningActive) {
+          if (document.hidden) {
+            stopIdleAutoScroll();
+            clearIdleAutoScrollTimer();
+          } else if (isOpeningActive) {
             syncVideosToScroll(true);
+            resetIdleAutoScrollTimer(false);
           }
         });
         window.addEventListener('resize', () => {
@@ -5075,10 +5179,13 @@
       }
 
       syncVideosToScroll(true);
+      resetIdleAutoScrollTimer(true);
     }
 
     function enterAppFromOpening() {
       isOpeningActive = false;
+      stopIdleAutoScroll();
+      clearIdleAutoScrollTimer();
       if (scrollAnimRaf) {
         cancelAnimationFrame(scrollAnimRaf);
         scrollAnimRaf = null;
