@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'smtgcrazy-v37';
+const CACHE_NAME = 'smtgcrazy-v39';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -7,7 +7,6 @@ const APP_SHELL = [
   '/icon-192.png',
   '/icon-512.png',
   '/icon.svg',
-  '/three.min.js',
   '/founder-aakarsh.png',
   '/founder-eshan.png',
   '/founders-banner.png'

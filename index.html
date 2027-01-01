@@ -162,7 +162,7 @@
     @supports (-moz-appearance: none) {
       #opening-landing {
         scrollbar-width: thin;
-        scrollbar-color: #6E5849 #F2EDE3;
+        scrollbar-color: #6E5849 #EBE9E1;
       }
     }
 
@@ -175,19 +175,19 @@
     }
 
     #opening-landing::-webkit-scrollbar-track {
-      background: #F2EDE3;
+      background: #EBE9E1;
       border-left: 1px solid rgba(35, 26, 20, 0.08);
     }
 
     #opening-landing::-webkit-scrollbar-thumb {
       background: #6E5849;
       border-radius: 9999px;
-      border: 2px solid #F2EDE3;
+      border: 2px solid #EBE9E1;
     }
 
     #opening-landing::-webkit-scrollbar-thumb:hover {
       background: #3D3028;
-      border: 2px solid #F2EDE3;
+      border: 2px solid #EBE9E1;
     }
 
     input[type="date"] {
@@ -234,7 +234,7 @@
   <!-- SMOOTH 4-SECTION SHOWCASE (ICED -> HOT -> CO-FOUNDERS -> ABOUT US)   -->
   <!-- ===================================================================== -->
   <div id="opening-landing" style="height: 100dvh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; color-scheme: light;"
-    class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#F5F2EB] text-[#231A14] select-none">
+    class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#E9E8E3] text-[#231A14] select-none">
 
     <!-- Fixed Top Brand Bar (Always Visible Across Iced & Hot Sections) -->
     <div
@@ -294,7 +294,7 @@
           class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
         </div>
         <div
-          style="background: radial-gradient(ellipse 62% 85% at 14% 92%, rgba(245, 242, 235, 0.88) 0%, rgba(245, 242, 235, 0.56) 46%, rgba(245, 242, 235, 0) 82%);"
+          style="background: radial-gradient(ellipse 62% 85% at 14% 92%, rgba(235, 233, 225, 0.88) 0%, rgba(235, 233, 225, 0.56) 46%, rgba(235, 233, 225, 0) 82%);"
           class="hidden md:block absolute inset-x-0 bottom-0 h-[46vh] pointer-events-none z-[2]">
         </div>
 
@@ -367,7 +367,7 @@
       <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-end">
 
         <div
-          class="absolute inset-0 bg-gradient-to-b from-[#F1E4D1] via-[#EFE0CA] to-[#E9D6BC] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
+          class="absolute inset-0 bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
           <video id="opening-video-hot" src="hot_drinks_showcase.mp4" muted playsinline webkit-playsinline
             disableRemotePlayback preload="auto" style="transform: translate3d(0,0,0); backface-visibility: hidden;"
             class="w-full h-auto max-h-full aspect-video object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:h-full md:max-h-none md:aspect-auto md:object-cover md:[mask-image:none] pointer-events-none"></video>
@@ -377,7 +377,7 @@
           class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
         </div>
         <div
-          style="background: radial-gradient(ellipse 62% 85% at 14% 92%, rgba(245, 242, 235, 0.88) 0%, rgba(245, 242, 235, 0.56) 46%, rgba(245, 242, 235, 0) 82%);"
+          style="background: radial-gradient(ellipse 62% 85% at 14% 92%, rgba(235, 233, 225, 0.88) 0%, rgba(235, 233, 225, 0.56) 46%, rgba(235, 233, 225, 0) 82%);"
           class="hidden md:block absolute inset-x-0 bottom-0 h-[46vh] pointer-events-none z-[2]">
         </div>
 
@@ -444,25 +444,15 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 3: CO-FOUNDERS (INTERACTIVE THREE.JS LIQUID DISTORTION)     -->
+    <!-- SECTION 3: CO-FOUNDERS (STATIC HD PORTRAITS)                        -->
     <!-- =================================================================== -->
     <section id="section-founders"
-      style="background: linear-gradient(180deg, #F5F2EB 0%, #F2EDE3 52%, #EBE3D5 100%); color: #231A14;"
-      class="relative w-full h-[100dvh] shrink-0 overflow-hidden bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col">
-
-      <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          class="absolute -left-24 top-1/4 w-[38rem] h-[38rem] rounded-full bg-[#D9B89C]/20 blur-[120px]"></div>
-        <div
-          class="absolute -right-24 top-1/4 w-[38rem] h-[38rem] rounded-full bg-[#E5D3B3]/30 blur-[130px]"></div>
-        <div
-          class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#EBE3D5] via-[#EBE3D5]/55 to-transparent"></div>
-      </div>
+      style="background: linear-gradient(180deg, #E8E7E2 0%, #E9E8E3 52%, #EBE9E1 100%); color: #231A14;"
+      class="relative w-full h-[100dvh] shrink-0 overflow-hidden bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] text-[#231A14] flex flex-col justify-center sm:justify-start">
 
       <!-- Minimal Editorial Header -->
       <div
-        class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-[max(4.6rem,calc(env(safe-area-inset-top)+3.6rem))] sm:pt-20 text-center space-y-1 pointer-events-none shrink-0">
+        class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-[max(3.75rem,calc(env(safe-area-inset-top)+2.75rem))] sm:pt-20 pb-2 sm:pb-0 text-center space-y-1 pointer-events-none shrink-0">
         <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5C4B40]">
           Co-Founders
         </div>
@@ -471,24 +461,21 @@
         </h2>
       </div>
 
-      <!-- Centered Mobile Group / Full-Height Desktop Stage -->
-      <div class="relative flex-1 w-full min-h-0 flex flex-col justify-center sm:block">
-        <!-- Interactive Three.js WebGL Coffee Liquid Stage (Left: Aakarsh P, Right: Eshaan Kalyankar) -->
-        <div id="founders-stage" class="relative w-full h-[33dvh] min-h-[225px] max-h-[290px] sm:h-full sm:max-h-none overflow-hidden">
-          <!-- Static Fallback Layer (Automatically hidden once WebGL liquid planes initialize) -->
-          <div id="founders-fallback-layer"
-            class="absolute inset-0 pointer-events-none grid grid-cols-2 items-center justify-items-center px-3 sm:px-12 pb-2 sm:pb-16">
+      <!-- Portraits Stage + Labels (Compact vertical flow on mobile, full-stage on desktop) -->
+      <div class="relative w-full flex flex-col sm:flex-1 sm:min-h-0 sm:block">
+        <div id="founders-stage" class="relative w-full sm:h-full overflow-hidden">
+          <div id="founders-portraits-grid"
+            class="w-full sm:h-full max-w-6xl mx-auto grid grid-cols-2 items-end sm:items-center justify-items-center gap-2 sm:gap-8 px-3 sm:px-12 pt-1 pb-2 sm:pt-0 sm:pb-20">
             <img src="/founder-aakarsh.png" alt="Aakarsh P"
-              class="max-h-[28dvh] sm:max-h-[58dvh] w-auto object-contain select-none" />
+              class="max-h-[36dvh] sm:max-h-[58dvh] w-auto object-contain select-none" />
             <img src="/founder-eshan.png" alt="Eshaan Kalyankar"
-              class="max-h-[28dvh] sm:max-h-[58dvh] w-auto object-contain select-none" />
+              class="max-h-[36dvh] sm:max-h-[58dvh] w-auto object-contain select-none" />
           </div>
-          <canvas id="founders-particles-canvas" class="absolute inset-0 z-[5] w-full h-full block cursor-crosshair"></canvas>
         </div>
 
         <!-- Clean Minimal Founder Labels + Scroll Cue -->
         <div
-          class="relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 max-w-6xl w-full mx-auto px-3 sm:px-8 -mt-1 sm:mt-0 pt-0.5 sm:pt-0 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-7 flex flex-col justify-end pointer-events-none shrink-0">
+          class="relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 max-w-6xl w-full mx-auto px-3 sm:px-8 pt-0.5 sm:pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-7 flex flex-col justify-end pointer-events-none shrink-0">
           <div class="grid grid-cols-2 gap-3 sm:gap-8 items-start sm:items-end">
             <div class="text-center">
               <div class="text-sm sm:text-base font-bold tracking-tight text-[#231A14]">Aakarsh P</div>
@@ -522,16 +509,8 @@
     <!-- SECTION 4: ABOUT US (HD BANNER PHOTO OF BOTH — NO SCATTER)          -->
     <!-- =================================================================== -->
     <section id="section-about"
-      style="background: linear-gradient(180deg, #F5F2EB 0%, #F2EDE3 52%, #EBE3D5 100%); color: #231A14;"
-      class="relative w-full min-h-[100dvh] shrink-0 overflow-x-hidden bg-gradient-to-b from-[#F5F2EB] via-[#F2EDE3] to-[#EBE3D5] text-[#231A14] flex flex-col justify-center">
-
-      <!-- Subtle Warm Coffee-Cream Studio Atmosphere -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          class="absolute -left-24 top-1/4 w-[36rem] h-[36rem] rounded-full bg-[#D9B89C]/25 blur-[125px]"></div>
-        <div
-          class="absolute -right-24 bottom-1/4 w-[36rem] h-[36rem] rounded-full bg-[#E5D3B3]/35 blur-[130px]"></div>
-      </div>
+      style="background: linear-gradient(180deg, #E8E7E2 0%, #E9E8E3 52%, #EBE9E1 100%); color: #231A14;"
+      class="relative w-full min-h-[100dvh] shrink-0 overflow-x-hidden bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] text-[#231A14] flex flex-col justify-center">
 
       <div
         class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-[max(4.4rem,calc(env(safe-area-inset-top)+3.5rem))] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:py-16 my-auto">
@@ -582,15 +561,11 @@
             </p>
 
             <div class="pt-1.5 flex flex-wrap items-center gap-2">
-              <button type="button" onclick="scrollToOpeningSection('founders')"
-                class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#231A14]/8 hover:bg-[#231A14]/15 border border-[#231A14]/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231A14]">
+              <button type="button" onclick="scrollToOpeningSection('iced')"
+                class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-transparent hover:bg-[#231A14]/8 border border-[#231A14]/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231A14]">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span>Co-Founders</span>
-              </button>
-              <button type="button" onclick="scrollToOpeningSection('iced')"
-                class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#231A14] hover:bg-[#3A2C22] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F2EB]">
                 <span>Back to Top</span>
               </button>
             </div>
@@ -1915,7 +1890,6 @@
   <!-- ===================================================================== -->
   <!-- APPLICATION LOGIC & PERSISTENCE ENGINE                                -->
   <!-- ===================================================================== -->
-  <script src="/three.min.js"></script>
   <script>
     const STORAGE_KEY = 'smtgcrazy_backend_v4_eshaan_aakarsh';
     const SESSION_OP_KEY = 'smtgcrazy_unlocked_cofounder';
@@ -4967,7 +4941,6 @@
           updateTopMenuCounter();
         }
         syncVideosToScroll(false);
-        updateFoundersParticlesLoopState();
       }, { passive: true });
 
       // Smooth continuous mouse-wheel scrolling (no forced page-by-page snapping)
@@ -5095,7 +5068,6 @@
           if (!document.hidden && isOpeningActive) {
             syncVideosToScroll(true);
           }
-          updateFoundersParticlesLoopState();
         });
         window.addEventListener('resize', () => {
           if (isOpeningActive) syncVideosToScroll(false);
@@ -5103,8 +5075,6 @@
       }
 
       syncVideosToScroll(true);
-      initFoundersParticles();
-      updateFoundersParticlesLoopState();
     }
 
     function enterAppFromOpening() {
@@ -5128,7 +5098,6 @@
         const video = document.getElementById(sec.videoId);
         if (video) video.pause();
       });
-      updateFoundersParticlesLoopState();
       document.getElementById('opening-landing').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       renderPinOverlay();
@@ -5141,600 +5110,6 @@
       document.getElementById('pin-lock-overlay').classList.add('hidden');
       document.getElementById('opening-landing').classList.remove('hidden');
       initOpeningLanding();
-    }
-
-    // =========================================================================
-    // 9. CO-FOUNDERS: THREE.JS WEBGL LIQUID DISTORTION ENGINE
-    // =========================================================================
-    const FOUNDERS_LIQUID_VERTEX_SHADER = `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `;
-
-    const FOUNDERS_LIQUID_FRAGMENT_SHADER = `
-      uniform sampler2D uPhotoTex;
-      uniform sampler2D uLiquidMap;
-      uniform vec2 uTexelSize;
-      uniform float uTime;
-      varying vec2 vUv;
-
-      vec4 samplePhotoSafe(vec2 uv) {
-        if (uv.x <= 0.002 || uv.x >= 0.998 || uv.y <= 0.002 || uv.y >= 0.998) {
-          return vec4(0.0);
-        }
-        return texture2D(uPhotoTex, uv);
-      }
-
-      void main() {
-        vec4 liq = texture2D(uLiquidMap, vUv);
-        vec2 flow = (liq.rg - 0.5) * 2.0;
-        float waveH = (liq.b - 0.5) * 2.0;
-
-        float hL = texture2D(uLiquidMap, clamp(vUv - vec2(uTexelSize.x, 0.0), 0.0, 1.0)).b;
-        float hR = texture2D(uLiquidMap, clamp(vUv + vec2(uTexelSize.x, 0.0), 0.0, 1.0)).b;
-        float hD = texture2D(uLiquidMap, clamp(vUv - vec2(0.0, uTexelSize.y), 0.0, 1.0)).b;
-        float hU = texture2D(uLiquidMap, clamp(vUv + vec2(0.0, uTexelSize.y), 0.0, 1.0)).b;
-        vec2 grad = vec2(hL - hR, hD - hU) * 2.4;
-
-        vec2 totalDisp = flow * 0.13 + grad * 0.075;
-        float dispMag = length(totalDisp);
-        float gradMag = length(grad);
-        float coffeeEnergy = clamp(dispMag * 9.5 + abs(waveH) * 1.45 + gradMag * 2.2, 0.0, 1.0);
-
-        vec2 basePhotoUv = (vUv - 0.5) * 1.24 + 0.5;
-        vec2 rUv = basePhotoUv - totalDisp * (1.0 + dispMag * 0.03);
-        vec2 gUv = basePhotoUv - totalDisp;
-        vec2 bUv = basePhotoUv - totalDisp * (1.0 - dispMag * 0.03);
-
-        vec4 centerTex = samplePhotoSafe(gUv);
-
-        // Domain-warped organic coffee & crema swirl patterns (sharp espresso & golden crema ribbons)
-        vec2 swirlUv = vUv * 7.2 + flow * 5.2 + grad * 2.1;
-        float swirlA = sin(swirlUv.x + sin(swirlUv.y * 1.45 + uTime * 1.5) + waveH * 7.0);
-        float swirlB = cos(swirlUv.y * 1.2 - sin(swirlUv.x * 1.1 - uTime * 1.1) + (flow.x - flow.y) * 5.0);
-        float swirlWave = (swirlA * 0.55 + swirlB * 0.45) * 0.5 + 0.5;
-        float cremaRibbon = smoothstep(0.46, 0.82, swirlWave + abs(waveH) * 0.28);
-
-        vec3 espressoDark = vec3(0.085, 0.038, 0.018);
-        vec3 roastedMocha = vec3(0.220, 0.105, 0.048);
-        vec3 goldenCrema  = vec3(0.710, 0.470, 0.245);
-        vec3 warmFoam     = vec3(0.955, 0.840, 0.675);
-
-        vec3 coffeeCol = mix(espressoDark, roastedMocha, clamp(0.42 + waveH * 0.9, 0.0, 1.0));
-        coffeeCol = mix(coffeeCol, goldenCrema, cremaRibbon * smoothstep(0.08, 0.55, coffeeEnergy));
-
-        // Glossy wet roasted-coffee surface specular glint
-        vec3 normal = normalize(vec3(grad * 5.6, 1.0));
-        vec3 lightDir = normalize(vec3(-0.34, 0.58, 0.74));
-        float spec = pow(max(0.0, dot(normal, lightDir)), 38.0);
-        float rim = smoothstep(0.05, 0.22, gradMag) * (1.0 - smoothstep(0.22, 0.50, gradMag));
-        coffeeCol += warmFoam * clamp(spec * 0.85 + rim * 0.24, 0.0, 0.72) * smoothstep(0.08, 0.35, coffeeEnergy);
-
-        // Organic marbled coffee & crema swirl wisps along actual fluid drag (no bullseye halo)
-        vec2 edgeDist = abs(vUv - 0.5) * 2.0;
-        float borderFade = 1.0 - smoothstep(0.68, 0.94, length(edgeDist));
-        float flowMag = length(flow);
-        float wispMask = smoothstep(0.035, 0.19, flowMag) * (0.35 + 0.65 * cremaRibbon);
-        vec3 splashCol = mix(roastedMocha, goldenCrema, cremaRibbon);
-        splashCol = mix(espressoDark, splashCol, clamp(0.4 + flowMag * 2.0, 0.0, 1.0));
-        splashCol += warmFoam * clamp(spec * 0.8 + rim * 0.2, 0.0, 0.6);
-        float splashAlpha = wispMask * 0.72 * borderFade;
-
-        if (centerTex.a < 0.02) {
-          if (splashAlpha < 0.015) discard;
-          gl_FragColor = vec4(splashCol, splashAlpha);
-          return;
-        }
-
-        float rCol = samplePhotoSafe(rUv).r;
-        float bCol = samplePhotoSafe(bUv).b;
-        vec3 refracted = vec3(
-          mix(centerTex.r, rCol, step(0.002, rUv.x) * step(rUv.x, 0.998)),
-          centerTex.g,
-          mix(centerTex.b, bCol, step(0.002, bUv.x) * step(bUv.x, 0.998))
-        );
-
-        // Rich espresso & crema wave refraction over disturbed pixels, settling to crystal-clear portrait
-        float tintWeight = smoothstep(0.06, 0.72, coffeeEnergy) * 0.52;
-        vec3 finalCol = mix(refracted, coffeeCol, tintWeight);
-        finalCol += warmFoam * clamp(spec * 0.62, 0.0, 0.42) * smoothstep(0.05, 0.28, coffeeEnergy);
-
-        gl_FragColor = vec4(finalCol, centerTex.a);
-      }
-    `;
-
-    const foundersParticleState = {
-      initialized: false,
-      loading: false,
-      running: false,
-      rafId: null,
-      renderer: null,
-      scene: null,
-      camera: null,
-      clouds: [],
-      stageW: 1,
-      stageH: 1,
-      worldW: 8,
-      worldH: 6,
-      lastTime: 0,
-      pointer: {
-        active: false,
-        wx: 0,
-        wy: 0,
-        targetWx: 0,
-        targetWy: 0,
-        vx: 0,
-        vy: 0,
-        speed: 0,
-        hoverStrength: 0
-      }
-    };
-
-    function getFoundersPortraitLayout() {
-      const worldW = foundersParticleState.worldW;
-      const worldH = foundersParticleState.worldH;
-      const imgAspect = 935 / 1024;
-      const isNarrow = window.innerWidth < 640;
-
-      const maxHByHeight = worldH * (isNarrow ? 0.90 : 0.72);
-      const maxHByWidth = (worldW * (isNarrow ? 0.48 : 0.43)) / imgAspect;
-      const portraitH = Math.min(maxHByHeight, maxHByWidth);
-      const portraitW = portraitH * imgAspect;
-      const centerOffsetX = isNarrow
-        ? Math.max(portraitW * 0.52, worldW * 0.245)
-        : Math.max(portraitW * 0.56, worldW * 0.235);
-      const centerY = isNarrow ? -worldH * 0.075 : worldH * 0.075;
-
-      return { portraitW, portraitH, centerOffsetX, centerY };
-    }
-
-    function applyCloudLayout(cloud, snapLiquid = false) {
-      const { portraitW, portraitH, centerOffsetX, centerY } = getFoundersPortraitLayout();
-      const padScale = 1.24;
-      const cx = cloud.side === 'left' ? -centerOffsetX : centerOffsetX;
-      const cy = centerY;
-      cloud.centerX = cx;
-      cloud.centerY = cy;
-      cloud.portraitH = portraitH;
-      cloud.portraitW = portraitW;
-      cloud.planeW = portraitW * padScale;
-      cloud.planeH = portraitH * padScale;
-
-      if (cloud.hdMesh) {
-        cloud.hdMesh.position.set(cx, cy, 0);
-        cloud.hdMesh.scale.set(cloud.planeW, cloud.planeH, 1);
-      }
-      if (snapLiquid && cloud.liquidTex) {
-        cloud.ux.fill(0);
-        cloud.uy.fill(0);
-        cloud.vx.fill(0);
-        cloud.vy.fill(0);
-        cloud.h.fill(0);
-        cloud.hv.fill(0);
-        for (let i = 0; i < cloud.gridW * cloud.gridH; i++) {
-          const o = i * 4;
-          cloud.liquidBytes[o] = 128;
-          cloud.liquidBytes[o + 1] = 128;
-          cloud.liquidBytes[o + 2] = 128;
-          cloud.liquidBytes[o + 3] = 255;
-        }
-        cloud.liquidTex.needsUpdate = true;
-      }
-    }
-
-    function resizeFoundersParticlesRenderer() {
-      const canvas = document.getElementById('founders-particles-canvas');
-      const stage = document.getElementById('founders-stage');
-      if (!canvas || !stage || !foundersParticleState.renderer || !foundersParticleState.camera) return;
-
-      const w = Math.max(240, stage.clientWidth || window.innerWidth);
-      const h = Math.max(240, stage.clientHeight || window.innerHeight * 0.72);
-      const sizeChanged = Math.abs(foundersParticleState.stageW - w) > 2 || Math.abs(foundersParticleState.stageH - h) > 2;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      foundersParticleState.stageW = w;
-      foundersParticleState.stageH = h;
-      foundersParticleState.renderer.setPixelRatio(dpr);
-      foundersParticleState.renderer.setSize(w, h, false);
-
-      const cam = foundersParticleState.camera;
-      cam.aspect = w / h;
-      cam.updateProjectionMatrix();
-
-      const vFovRad = (cam.fov * Math.PI) / 180;
-      const worldH = 2 * Math.tan(vFovRad / 2) * cam.position.z;
-      foundersParticleState.worldH = worldH;
-      foundersParticleState.worldW = worldH * cam.aspect;
-
-      foundersParticleState.clouds.forEach((cloud) => {
-        applyCloudLayout(cloud, sizeChanged);
-      });
-    }
-
-    function buildLiquidPortraitFromImage(img, side) {
-      const gridW = 68;
-      const gridH = 74;
-      const len = gridW * gridH;
-
-      const ux = new Float32Array(len);
-      const uy = new Float32Array(len);
-      const vx = new Float32Array(len);
-      const vy = new Float32Array(len);
-      const h = new Float32Array(len);
-      const hv = new Float32Array(len);
-      const uxNext = new Float32Array(len);
-      const uyNext = new Float32Array(len);
-      const liquidBytes = new Uint8Array(len * 4);
-      for (let i = 0; i < len; i++) {
-        const o = i * 4;
-        liquidBytes[o] = 128;
-        liquidBytes[o + 1] = 128;
-        liquidBytes[o + 2] = 128;
-        liquidBytes[o + 3] = 255;
-      }
-
-      const liquidTex = new THREE.DataTexture(liquidBytes, gridW, gridH, THREE.RGBAFormat, THREE.UnsignedByteType);
-      liquidTex.minFilter = THREE.LinearFilter;
-      liquidTex.magFilter = THREE.LinearFilter;
-      liquidTex.generateMipmaps = false;
-      liquidTex.unpackAlignment = 1;
-      liquidTex.needsUpdate = true;
-
-      const photoTex = new THREE.Texture(img);
-      photoTex.minFilter = THREE.LinearFilter;
-      photoTex.magFilter = THREE.LinearFilter;
-      photoTex.wrapS = THREE.ClampToEdgeWrapping;
-      photoTex.wrapT = THREE.ClampToEdgeWrapping;
-      photoTex.generateMipmaps = false;
-      photoTex.needsUpdate = true;
-      if (foundersParticleState.renderer && foundersParticleState.renderer.capabilities) {
-        photoTex.anisotropy = Math.min(8, foundersParticleState.renderer.capabilities.getMaxAnisotropy() || 1);
-      }
-
-      const hdGeo = new THREE.PlaneGeometry(1, 1);
-      const hdMat = new THREE.ShaderMaterial({
-        vertexShader: FOUNDERS_LIQUID_VERTEX_SHADER,
-        fragmentShader: FOUNDERS_LIQUID_FRAGMENT_SHADER,
-        transparent: true,
-        depthWrite: false,
-        uniforms: {
-          uPhotoTex: { value: photoTex },
-          uLiquidMap: { value: liquidTex },
-          uTexelSize: { value: new THREE.Vector2(1 / gridW, 1 / gridH) },
-          uTime: { value: 0 }
-        }
-      });
-      const hdMesh = new THREE.Mesh(hdGeo, hdMat);
-      hdMesh.frustumCulled = false;
-
-      const cloud = {
-        side,
-        gridW,
-        gridH,
-        ux,
-        uy,
-        vx,
-        vy,
-        h,
-        hv,
-        uxNext,
-        uyNext,
-        liquidBytes,
-        liquidTex,
-        hdMesh,
-        centerX: 0,
-        centerY: 0,
-        portraitW: 2,
-        portraitH: 2.2,
-        planeW: 2.48,
-        planeH: 2.72
-      };
-
-      applyCloudLayout(cloud, true);
-      foundersParticleState.scene.add(hdMesh);
-      return cloud;
-    }
-
-    function updateFoundersPointerFromClient(clientX, clientY) {
-      const canvas = document.getElementById('founders-particles-canvas');
-      if (!canvas || !foundersParticleState.worldW) return;
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
-      const ndcY = -(((clientY - rect.top) / rect.height) * 2 - 1);
-      const wx = ndcX * (foundersParticleState.worldW * 0.5);
-      const wy = ndcY * (foundersParticleState.worldH * 0.5);
-
-      const ptr = foundersParticleState.pointer;
-      if (!ptr.active) {
-        ptr.wx = wx;
-        ptr.wy = wy;
-        ptr.vx = 0;
-        ptr.vy = 0;
-      }
-      ptr.active = true;
-      ptr.targetWx = wx;
-      ptr.targetWy = wy;
-      ptr.hoverStrength = 1.0;
-    }
-
-    function bindFoundersPointerEvents() {
-      const stage = document.getElementById('founders-stage');
-      if (!stage || stage.dataset.pointerBound) return;
-      stage.dataset.pointerBound = '1';
-
-      stage.addEventListener('mousemove', (e) => {
-        updateFoundersPointerFromClient(e.clientX, e.clientY);
-      }, { passive: true });
-
-      stage.addEventListener('mouseenter', (e) => {
-        updateFoundersPointerFromClient(e.clientX, e.clientY);
-      }, { passive: true });
-
-      stage.addEventListener('mouseleave', () => {
-        foundersParticleState.pointer.active = false;
-      }, { passive: true });
-
-      const canvas = document.getElementById('founders-particles-canvas');
-      if (canvas) {
-        canvas.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches.length) {
-            updateFoundersPointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }, { passive: true });
-
-        canvas.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches.length) {
-            e.preventDefault();
-            updateFoundersPointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }, { passive: false });
-
-        canvas.addEventListener('touchend', () => {
-          foundersParticleState.pointer.active = false;
-        }, { passive: true });
-
-        canvas.addEventListener('touchcancel', () => {
-          foundersParticleState.pointer.active = false;
-        }, { passive: true });
-      }
-    }
-
-    function stepFoundersParticlesPhysics(dt) {
-      const ptr = foundersParticleState.pointer;
-      const prevWx = ptr.wx;
-      const prevWy = ptr.wy;
-      if (ptr.active) {
-        const follow = 1 - Math.exp(-dt * 28);
-        ptr.wx += (ptr.targetWx - ptr.wx) * follow;
-        ptr.wy += (ptr.targetWy - ptr.wy) * follow;
-        const instVx = (ptr.wx - prevWx) / Math.max(dt, 0.004);
-        const instVy = (ptr.wy - prevWy) / Math.max(dt, 0.004);
-        const velLerp = 1 - Math.exp(-dt * 14);
-        ptr.vx += (instVx - ptr.vx) * velLerp;
-        ptr.vy += (instVy - ptr.vy) * velLerp;
-      } else {
-        const decay = Math.exp(-dt * 8);
-        ptr.vx *= decay;
-        ptr.vy *= decay;
-        ptr.hoverStrength *= decay;
-      }
-      ptr.speed = Math.hypot(ptr.vx, ptr.vy);
-
-      const springK = 12.5;
-      const flowDamp = Math.exp(-dt * 3.1);
-      const waveDamp = Math.exp(-dt * 1.95);
-
-      foundersParticleState.clouds.forEach((cloud) => {
-        const gw = cloud.gridW;
-        const gh = cloud.gridH;
-        const { ux, uy, vx, vy, h, hv, uxNext, uyNext, liquidBytes } = cloud;
-        const effW = cloud.planeW || cloud.portraitW;
-        const effH = cloud.planeH || cloud.portraitH;
-
-        // 1. Inject smooth viscous coffee swirl drag & ripple impulse near cursor
-        const pu = 0.5 + (ptr.wx - cloud.centerX) / Math.max(0.01, effW);
-        const pv = 0.5 + (ptr.wy - cloud.centerY) / Math.max(0.01, effH);
-        const hasEnergy = ptr.hoverStrength > 0.02 || ptr.speed > 0.02;
-
-        if (hasEnergy && pu > -0.25 && pu < 1.25 && pv > -0.25 && pv < 1.25) {
-          const rad = 0.17 + Math.min(ptr.speed * 0.008, 0.09);
-          const radSq = rad * rad;
-          const xStart = Math.max(1, Math.floor((pu - rad) * gw));
-          const xEnd = Math.min(gw - 2, Math.ceil((pu + rad) * gw));
-          const yStart = Math.max(1, Math.floor((pv - rad) * gh));
-          const yEnd = Math.min(gh - 2, Math.ceil((pv + rad) * gh));
-
-          const dragScale = Math.max(0.95, Math.min(5.8, ptr.speed * 0.72));
-          const dirVx = (ptr.vx / Math.max(0.01, effW)) * 0.92;
-          const dirVy = (ptr.vy / Math.max(0.01, effH)) * 0.92;
-
-          for (let gy = yStart; gy <= yEnd; gy++) {
-            const cellV = (gy + 0.5) / gh;
-            const dy = cellV - pv;
-            for (let gx = xStart; gx <= xEnd; gx++) {
-              const cellU = (gx + 0.5) / gw;
-              const dx = cellU - pu;
-              const dSq = dx * dx + dy * dy;
-              if (dSq >= radSq) continue;
-
-              const fall = Math.pow(1 - Math.sqrt(dSq) / rad, 2.0);
-              const idx = gy * gw + gx;
-              const dist = Math.max(0.004, Math.sqrt(dSq));
-              const radialForce = (0.62 * ptr.hoverStrength + Math.min(ptr.speed * 0.45, 2.8)) * fall;
-              const swirlForce = (0.34 * ptr.hoverStrength + Math.min(ptr.speed * 0.25, 1.4)) * fall;
-
-              vx[idx] += (dirVx * fall * 3.1 + (dx / dist) * radialForce * 0.65 - (dy / dist) * swirlForce) * dt * 42.0;
-              vy[idx] += (dirVy * fall * 3.1 + (dy / dist) * radialForce * 0.65 + (dx / dist) * swirlForce) * dt * 42.0;
-              hv[idx] -= fall * dragScale * dt * 56.0;
-            }
-          }
-        }
-
-        // 2. Propagate 2D wave ripples and spring-damped viscous fluid deformation
-        for (let gy = 1; gy < gh - 1; gy++) {
-          const row = gy * gw;
-          for (let gx = 1; gx < gw - 1; gx++) {
-            const idx = row + gx;
-            const avgH = (h[idx - 1] + h[idx + 1] + h[idx - gw] + h[idx + gw]) * 0.25;
-            const lapH = avgH - h[idx];
-            hv[idx] = (hv[idx] + (lapH * 195.0 - h[idx] * 12.0) * dt) * waveDamp;
-
-            const avgUx = (ux[idx - 1] + ux[idx + 1] + ux[idx - gw] + ux[idx + gw]) * 0.25;
-            const avgUy = (uy[idx - 1] + uy[idx + 1] + uy[idx - gw] + uy[idx + gw]) * 0.25;
-
-            const ax = -ux[idx] * springK + (avgUx - ux[idx]) * 24.0;
-            const ay = -uy[idx] * springK + (avgUy - uy[idx]) * 24.0;
-
-            vx[idx] = (vx[idx] + ax * dt) * flowDamp;
-            vy[idx] = (vy[idx] + ay * dt) * flowDamp;
-
-            uxNext[idx] = Math.tanh(ux[idx] + vx[idx] * dt);
-            uyNext[idx] = Math.tanh(uy[idx] + vy[idx] * dt);
-          }
-        }
-
-        // 3. Commit wave state and pack RGBA DataTexture for WebGL shader
-        for (let gy = 0; gy < gh; gy++) {
-          const row = gy * gw;
-          for (let gx = 0; gx < gw; gx++) {
-            const idx = row + gx;
-            if (gy > 0 && gy < gh - 1 && gx > 0 && gx < gw - 1) {
-              h[idx] = Math.max(-0.98, Math.min(0.98, h[idx] + hv[idx] * dt));
-              ux[idx] = uxNext[idx];
-              uy[idx] = uyNext[idx];
-            } else {
-              h[idx] = 0;
-              hv[idx] = 0;
-              ux[idx] = 0;
-              uy[idx] = 0;
-              vx[idx] = 0;
-              vy[idx] = 0;
-            }
-            const o = idx * 4;
-            liquidBytes[o] = Math.round(128 + ux[idx] * 127);
-            liquidBytes[o + 1] = Math.round(128 + uy[idx] * 127);
-            liquidBytes[o + 2] = Math.round(128 + h[idx] * 127);
-            liquidBytes[o + 3] = 255;
-          }
-        }
-
-        cloud.liquidTex.needsUpdate = true;
-      });
-    }
-
-    function renderFoundersParticlesFrame(nowMs) {
-      if (!foundersParticleState.running) {
-        foundersParticleState.rafId = null;
-        return;
-      }
-      foundersParticleState.rafId = requestAnimationFrame(renderFoundersParticlesFrame);
-
-      const prev = foundersParticleState.lastTime || nowMs;
-      const dt = Math.min(0.033, Math.max(0.004, (nowMs - prev) * 0.001));
-      foundersParticleState.lastTime = nowMs;
-
-      stepFoundersParticlesPhysics(dt);
-      const tSec = nowMs * 0.001;
-      foundersParticleState.clouds.forEach((cloud) => {
-        if (cloud.hdMesh && cloud.hdMesh.material && cloud.hdMesh.material.uniforms && cloud.hdMesh.material.uniforms.uTime) {
-          cloud.hdMesh.material.uniforms.uTime.value = tSec;
-        }
-      });
-      if (foundersParticleState.renderer && foundersParticleState.scene && foundersParticleState.camera) {
-        foundersParticleState.renderer.render(foundersParticleState.scene, foundersParticleState.camera);
-      }
-    }
-
-    function updateFoundersParticlesLoopState() {
-      if (!foundersParticleState.initialized) return;
-      const landing = document.getElementById('opening-landing');
-      const sec = document.getElementById('section-founders');
-      const viewH = landing ? (landing.clientHeight || window.innerHeight) : window.innerHeight;
-      const scrollTop = landing ? landing.scrollTop : 0;
-      const foundersVisible = (landing && sec)
-        ? (sec.offsetTop + sec.offsetHeight > scrollTop - 40 && sec.offsetTop < scrollTop + viewH + 40)
-        : false;
-      const shouldRun = isOpeningActive && !document.hidden && foundersVisible;
-
-      if (shouldRun && !foundersParticleState.running) {
-        foundersParticleState.running = true;
-        foundersParticleState.lastTime = performance.now();
-        resizeFoundersParticlesRenderer();
-        foundersParticleState.rafId = requestAnimationFrame(renderFoundersParticlesFrame);
-      } else if (!shouldRun && foundersParticleState.running) {
-        foundersParticleState.running = false;
-        if (foundersParticleState.rafId) {
-          cancelAnimationFrame(foundersParticleState.rafId);
-          foundersParticleState.rafId = null;
-        }
-      }
-    }
-
-    function initFoundersParticles() {
-      if (foundersParticleState.initialized || foundersParticleState.loading) return;
-      if (typeof THREE === 'undefined') return;
-      const canvas = document.getElementById('founders-particles-canvas');
-      if (!canvas) return;
-
-      foundersParticleState.loading = true;
-      try {
-        const renderer = new THREE.WebGLRenderer({
-          canvas,
-          alpha: true,
-          antialias: true,
-          powerPreference: 'high-performance'
-        });
-        renderer.setClearColor(0x000000, 0);
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-        camera.position.set(0, 0, 10);
-
-        foundersParticleState.renderer = renderer;
-        foundersParticleState.scene = scene;
-        foundersParticleState.camera = camera;
-
-        resizeFoundersParticlesRenderer();
-        bindFoundersPointerEvents();
-
-        window.addEventListener('resize', () => {
-          if (foundersParticleState.initialized) {
-            resizeFoundersParticlesRenderer();
-          }
-        }, { passive: true });
-
-        const loadImage = (src) => new Promise((resolve, reject) => {
-          const im = new Image();
-          im.crossOrigin = 'anonymous';
-          im.onload = () => resolve(im);
-          im.onerror = reject;
-          im.src = src;
-        });
-
-        Promise.all([
-          loadImage('/founder-aakarsh.png'),
-          loadImage('/founder-eshan.png')
-        ]).then(([aakarshImg, eshanImg]) => {
-          foundersParticleState.clouds.push(buildLiquidPortraitFromImage(aakarshImg, 'left'));
-          foundersParticleState.clouds.push(buildLiquidPortraitFromImage(eshanImg, 'right'));
-          foundersParticleState.initialized = true;
-          foundersParticleState.loading = false;
-          resizeFoundersParticlesRenderer();
-          renderer.render(scene, camera);
-          const fallback = document.getElementById('founders-fallback-layer');
-          if (fallback) fallback.classList.add('hidden');
-          updateFoundersParticlesLoopState();
-        }).catch(() => {
-          foundersParticleState.loading = false;
-        });
-      } catch (e) {
-        foundersParticleState.loading = false;
-      }
     }
 
     window.addEventListener('keydown', (e) => {
