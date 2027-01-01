@@ -273,158 +273,168 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- SECTION 1: ICED DRINKS                                              -->
+    <!-- SECTION 1: ICED DRINKS (SCROLL-SCRUBBED VIDEO + MENU NAMES)         -->
     <!-- =================================================================== -->
-    <section id="section-iced" onclick="stepCollectionMenu('iced', 1)"
-      class="relative w-full h-[100dvh] shrink-0 overflow-hidden cursor-pointer flex flex-col justify-end">
+    <section id="section-iced" class="relative w-full h-[340dvh] shrink-0">
+      <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-end">
 
-      <div
-        class="absolute inset-0 bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
-        <video id="opening-video-iced" src="WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4" autoplay loop muted playsinline
-          webkit-playsinline disableRemotePlayback preload="auto"
-          style="transform: translate3d(0,0,0); backface-visibility: hidden;"
-          class="w-full h-auto max-h-full aspect-video object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:h-full md:max-h-none md:aspect-auto md:object-cover md:[mask-image:none] pointer-events-none"></video>
-      </div>
-
-      <div
-        class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
-      </div>
-
-      <div
-        class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
-        <div class="flex flex-col items-start text-left gap-3">
-
-          <div id="hero-menu-stage-iced" class="max-w-sm sm:max-w-md flex flex-col items-start text-left space-y-2">
-            <div class="flex flex-wrap items-center justify-start gap-2">
-              <span
-                class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5C4B40]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
-                <span id="hero-menu-cat-iced">01 • Iced</span>
-              </span>
-            </div>
-
-            <h1 id="hero-menu-title-iced"
-              class="text-2xl sm:text-[42px] font-extrabold tracking-tight text-[#231A14] leading-[1.08]">
-              Iced Vanilla Latte
-            </h1>
-
-            <p id="hero-menu-desc-iced"
-              class="text-sm sm:text-base font-semibold text-[#3D3028] max-w-md leading-relaxed">
-              Creamy, velvety smooth, and lightly sweet with fragrant vanilla and a clean espresso finish.
-            </p>
-          </div>
-
-          <div id="hero-menu-pills-iced" onclick="event.stopPropagation()" style="touch-action: pan-x;"
-            class="w-full max-w-full overflow-x-auto no-scrollbar flex md:hidden items-center gap-1.5 py-0.5 pr-4"></div>
-
-          <div class="flex items-center justify-start gap-2">
-            <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('iced', -1)"
-              aria-label="Previous iced drink"
-              class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('iced', 1)"
-              aria-label="Next iced drink"
-              class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C4B40] pl-1">
-              Scroll for Hot Drinks
-            </span>
-          </div>
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-[#E8E7E2] via-[#E9E8E3] to-[#EBE9E1] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
+          <video id="opening-video-iced" src="WhatsApp_Video_2026-11-29_at_7.54.47_PM.mp4" muted playsinline
+            webkit-playsinline disableRemotePlayback preload="auto"
+            style="transform: translate3d(0,0,0); backface-visibility: hidden;"
+            class="w-full h-auto max-h-full aspect-video object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:h-full md:max-h-none md:aspect-auto md:object-cover md:[mask-image:none] pointer-events-none"></video>
         </div>
 
-        <div class="flex items-center gap-3 pointer-events-none">
-          <div class="flex-1 h-1 bg-[#18181B]/20 rounded-full overflow-hidden">
-            <div id="opening-scroll-bar-iced" class="h-full bg-[#18181B] w-0 rounded-full transition-all duration-300">
+        <div
+          class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
+        </div>
+        <div
+          style="background: radial-gradient(ellipse 62% 85% at 14% 92%, rgba(245, 242, 235, 0.88) 0%, rgba(245, 242, 235, 0.56) 46%, rgba(245, 242, 235, 0) 82%);"
+          class="hidden md:block absolute inset-x-0 bottom-0 h-[46vh] pointer-events-none z-[2]">
+        </div>
+
+        <div
+          class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
+          <div class="flex flex-col items-start text-left gap-3">
+
+            <div id="hero-menu-stage-iced" class="max-w-sm sm:max-w-md flex flex-col items-start text-left space-y-2">
+              <div class="flex flex-wrap items-center justify-start gap-2">
+                <span
+                  class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5C4B40]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
+                  <span id="hero-menu-cat-iced">01 • Iced</span>
+                </span>
+              </div>
+
+              <h1 id="hero-menu-title-iced"
+                class="text-2xl sm:text-[42px] font-extrabold tracking-tight text-[#231A14] leading-[1.08]">
+                Iced Vanilla Latte
+              </h1>
+
+              <p id="hero-menu-desc-iced"
+                class="text-sm sm:text-base font-semibold text-[#3D3028] max-w-md leading-relaxed">
+                Creamy, velvety smooth, and lightly sweet with fragrant vanilla and a clean espresso finish.
+              </p>
+            </div>
+
+            <div id="hero-menu-pills-iced" onclick="event.stopPropagation()" style="touch-action: pan-x;"
+              class="w-full max-w-full overflow-x-auto no-scrollbar flex md:hidden items-center gap-1.5 py-0.5 pr-4"></div>
+
+            <div class="flex items-center justify-start gap-2">
+              <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('iced', -1)"
+                aria-label="Previous iced drink"
+                class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('iced', 1)"
+                aria-label="Next iced drink"
+                class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C4B40] pl-1">
+                Scroll to explore
+              </span>
             </div>
           </div>
-          <span id="opening-menu-progress-label-iced"
-            class="num text-[11px] font-bold text-[#18181B] w-11 text-right">01/06</span>
+
+          <div class="flex items-center gap-3 pointer-events-none">
+            <div class="flex-1 h-1 bg-[#18181B]/20 rounded-full overflow-hidden">
+              <div id="opening-scroll-bar-iced" class="h-full bg-[#18181B] w-0 rounded-full transition-[width] duration-75">
+              </div>
+            </div>
+            <span id="opening-menu-progress-label-iced"
+              class="num text-[11px] font-bold text-[#18181B] w-11 text-right">01/06</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 2: HOT DRINKS (SMOOTH SCROLL TARGET)                        -->
+    <!-- SECTION 2: HOT DRINKS (SCROLL-SCRUBBED VIDEO + MENU NAMES)          -->
     <!-- =================================================================== -->
-    <section id="section-hot" onclick="stepCollectionMenu('hot', 1)"
-      class="relative w-full h-[100dvh] shrink-0 overflow-hidden cursor-pointer flex flex-col justify-end">
+    <section id="section-hot" class="relative w-full h-[190dvh] shrink-0">
+      <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-end">
 
-      <div
-        class="absolute inset-0 bg-gradient-to-b from-[#F1E4D1] via-[#EFE0CA] to-[#E9D6BC] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
-        <video id="opening-video-hot" src="hot_drinks_showcase.mp4" autoplay loop muted playsinline webkit-playsinline
-          disableRemotePlayback preload="auto" style="transform: translate3d(0,0,0); backface-visibility: hidden;"
-          class="w-full h-auto max-h-full aspect-video object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:h-full md:max-h-none md:aspect-auto md:object-cover md:[mask-image:none] pointer-events-none"></video>
-      </div>
-
-      <div
-        class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
-      </div>
-
-      <div
-        class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
-        <div class="flex flex-col items-start text-left gap-3">
-
-          <div id="hero-menu-stage-hot" class="max-w-sm sm:max-w-md flex flex-col items-start text-left space-y-2">
-            <div class="flex flex-wrap items-center justify-start gap-2">
-              <span
-                class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5C4B40]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
-                <span id="hero-menu-cat-hot">01 • Hot Drinks</span>
-              </span>
-            </div>
-
-            <h1 id="hero-menu-title-hot"
-              class="text-2xl sm:text-[42px] font-extrabold tracking-tight text-[#231A14] leading-[1.08]">
-              Cappuccino
-            </h1>
-
-            <p id="hero-menu-desc-hot"
-              class="text-sm sm:text-base font-semibold text-[#3D3028] max-w-md leading-relaxed">
-              Velvety steamed microfoam over rich espresso — creamy, warm, and smoothly balanced.
-            </p>
-          </div>
-
-          <div id="hero-menu-pills-hot" onclick="event.stopPropagation()" style="touch-action: pan-x;"
-            class="w-full max-w-full overflow-x-auto no-scrollbar flex md:hidden items-center gap-1.5 py-0.5 pr-4"></div>
-
-          <div class="flex items-center justify-start gap-2">
-            <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('hot', -1)"
-              aria-label="Previous hot drink"
-              class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('hot', 1)"
-              aria-label="Next hot drink"
-              class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C4B40] pl-1">
-              Scroll for Co-Founders
-            </span>
-          </div>
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-[#F1E4D1] via-[#EFE0CA] to-[#E9D6BC] md:bg-none md:bg-[#09090B] pointer-events-none overflow-hidden flex items-center justify-center pt-14 pb-52 md:block md:p-0">
+          <video id="opening-video-hot" src="hot_drinks_showcase.mp4" muted playsinline webkit-playsinline
+            disableRemotePlayback preload="auto" style="transform: translate3d(0,0,0); backface-visibility: hidden;"
+            class="w-full h-auto max-h-full aspect-video object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:h-full md:max-h-none md:aspect-auto md:object-cover md:[mask-image:none] pointer-events-none"></video>
         </div>
 
-        <div class="flex items-center gap-3 pointer-events-none">
-          <div class="flex-1 h-1 bg-[#18181B]/20 rounded-full overflow-hidden">
-            <div id="opening-scroll-bar-hot" class="h-full bg-[#18181B] w-0 rounded-full transition-all duration-300">
+        <div
+          class="hidden md:block absolute inset-x-0 top-0 h-20 pointer-events-none z-[2] bg-gradient-to-b from-[#09090B]/40 to-transparent">
+        </div>
+        <div
+          style="background: radial-gradient(ellipse 62% 85% at 14% 92%, rgba(245, 242, 235, 0.88) 0%, rgba(245, 242, 235, 0.56) 46%, rgba(245, 242, 235, 0) 82%);"
+          class="hidden md:block absolute inset-x-0 bottom-0 h-[46vh] pointer-events-none z-[2]">
+        </div>
+
+        <div
+          class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-9 flex flex-col gap-3.5">
+          <div class="flex flex-col items-start text-left gap-3">
+
+            <div id="hero-menu-stage-hot" class="max-w-sm sm:max-w-md flex flex-col items-start text-left space-y-2">
+              <div class="flex flex-wrap items-center justify-start gap-2">
+                <span
+                  class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5C4B40]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#231A14]"></span>
+                  <span id="hero-menu-cat-hot">01 • Hot Drinks</span>
+                </span>
+              </div>
+
+              <h1 id="hero-menu-title-hot"
+                class="text-2xl sm:text-[42px] font-extrabold tracking-tight text-[#231A14] leading-[1.08]">
+                Cappuccino
+              </h1>
+
+              <p id="hero-menu-desc-hot"
+                class="text-sm sm:text-base font-semibold text-[#3D3028] max-w-md leading-relaxed">
+                Velvety steamed microfoam over rich espresso — creamy, warm, and smoothly balanced.
+              </p>
+            </div>
+
+            <div id="hero-menu-pills-hot" onclick="event.stopPropagation()" style="touch-action: pan-x;"
+              class="w-full max-w-full overflow-x-auto no-scrollbar flex md:hidden items-center gap-1.5 py-0.5 pr-4"></div>
+
+            <div class="flex items-center justify-start gap-2">
+              <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('hot', -1)"
+                aria-label="Previous hot drink"
+                class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <button type="button" onclick="event.stopPropagation(); stepCollectionMenu('hot', 1)"
+                aria-label="Next hot drink"
+                class="tap-btn p-2.5 rounded-full bg-[#09090B]/85 hover:bg-[#1C1C1F] border border-[#27272A] text-[#E4E4E7] shadow-lg shadow-black/25">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C4B40] pl-1">
+                Scroll for Co-Founders
+              </span>
             </div>
           </div>
-          <span id="opening-menu-progress-label-hot"
-            class="num text-[11px] font-bold text-[#18181B] w-11 text-right">01/02</span>
+
+          <div class="flex items-center gap-3 pointer-events-none">
+            <div class="flex-1 h-1 bg-[#18181B]/20 rounded-full overflow-hidden">
+              <div id="opening-scroll-bar-hot" class="h-full bg-[#18181B] w-0 rounded-full transition-[width] duration-75">
+              </div>
+            </div>
+            <span id="opening-menu-progress-label-hot"
+              class="num text-[11px] font-bold text-[#18181B] w-11 text-right">01/02</span>
+          </div>
         </div>
       </div>
     </section>
@@ -4511,10 +4521,19 @@
 
     let isOpeningActive = true;
     let visibleOpeningSection = 'iced';
-    let openingSyncTimer = null;
+    let scrubRafId = null;
     let openingListenersBound = false;
     let scrollAnimRaf = null;
+    let openingWheelState = { targetTop: 0, rafId: null, active: false, lastFrameAt: 0 };
     let deferredInstallPrompt = null;
+
+    function stopOpeningWheelGlide() {
+      openingWheelState.active = false;
+      if (openingWheelState.rafId) {
+        cancelAnimationFrame(openingWheelState.rafId);
+        openingWheelState.rafId = null;
+      }
+    }
 
     function getVideoSegmentBounds(key, idx, total, duration, itemId) {
       const sec = OPENING_SECTIONS[key];
@@ -4689,7 +4708,12 @@
       const descEl = document.getElementById(`hero-menu-desc-${key}`);
       const stage = document.getElementById(`hero-menu-stage-${key}`);
 
-      if (bar) bar.style.width = `${pct}%`;
+      if (bar) {
+        const barPct = typeof sec.scrollProgress === 'number'
+          ? Math.max(4, Math.min(100, Math.round(sec.scrollProgress * 100)))
+          : pct;
+        bar.style.width = `${barPct}%`;
+      }
       if (progLbl) progLbl.textContent = `${padIdx}/${padTotal}`;
       if (catEl) catEl.textContent = `${padIdx} • ${item.category}${item.featured ? ' • Signature' : ''}`;
       if (titleEl) titleEl.textContent = item.name;
@@ -4707,55 +4731,154 @@
       }
     }
 
-    function syncAllShowcaseVideos() {
+    function getSectionScrollMetrics(key) {
+      const landing = document.getElementById('opening-landing');
+      const secEl = document.getElementById(`section-${key}`);
+      if (!landing || !secEl) return { progress: 0, secEl: null, landing };
+      const viewH = landing.clientHeight || window.innerHeight;
+      const scrollable = Math.max(1, secEl.offsetHeight - viewH);
+      const progress = Math.max(0, Math.min(1, (landing.scrollTop - secEl.offsetTop) / scrollable));
+      return { progress, scrollable, top: secEl.offsetTop, secEl, landing };
+    }
+
+    function pumpScrollScrubVideos() {
+      if (!isOpeningActive) {
+        scrubRafId = null;
+        return;
+      }
+
+      let needsMoreFrames = false;
+      ['iced', 'hot'].forEach((key) => {
+        const sec = OPENING_SECTIONS[key];
+        const video = document.getElementById(sec.videoId);
+        if (!video) return;
+        const target = typeof sec.targetTime === 'number' ? sec.targetTime : 0;
+        const diff = target - video.currentTime;
+
+        if (Math.abs(diff) <= 0.025) {
+          if (!video.paused) video.pause();
+          return;
+        }
+
+        needsMoreFrames = true;
+        if (video.readyState < 1) return;
+
+        // Smooth gradual forward scrub via proportional playbackRate (avoids H.264 keyframe seek stutter)
+        if (diff > 0.025 && diff < 2.2 && !video.seeking && video.readyState >= 2) {
+          const rate = Math.max(0.25, Math.min(4.0, diff * 7.2));
+          try {
+            video.playbackRate = rate;
+          } catch (e) { }
+          if (video.paused) {
+            video.play().catch(() => {
+              if (!video.seeking) {
+                try { video.currentTime = target; } catch (err) { }
+              }
+            });
+          }
+        } else {
+          // Reverse scrub or large jump: pause cleanly and serialize one seek at a time
+          if (!video.paused) video.pause();
+          if (!video.seeking) {
+            try {
+              video.currentTime = target;
+            } catch (e) { }
+          }
+        }
+      });
+
+      if (needsMoreFrames) {
+        scrubRafId = requestAnimationFrame(pumpScrollScrubVideos);
+      } else {
+        scrubRafId = null;
+      }
+    }
+
+    function ensureScrollScrubPump() {
+      if (!scrubRafId && isOpeningActive) {
+        scrubRafId = requestAnimationFrame(pumpScrollScrubVideos);
+      }
+    }
+
+    function syncVideosToScroll(forceSeek = false) {
       if (!isOpeningActive) return;
       ['iced', 'hot'].forEach((key) => {
         const sec = OPENING_SECTIONS[key];
-        if (sec.isSeeking) return;
         const video = document.getElementById(sec.videoId);
-        if (!video || video.seeking || video.paused) return;
         const items = getShowcaseMenuItems(key);
-        if (!items.length) return;
-        const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : sec.defaultDuration;
-        const timeIdx = resolveShowcaseIdxForTime(key, video.currentTime, items, dur);
-        if (timeIdx !== sec.activeIdx) {
+        const dur = video && isFinite(video.duration) && video.duration > 0 ? video.duration : sec.defaultDuration;
+        const safeMaxTime = Math.max(0.2, dur - 0.08);
+        const { progress } = getSectionScrollMetrics(key);
+
+        sec.scrollProgress = progress;
+        const targetTime = progress * safeMaxTime;
+        sec.targetTime = targetTime;
+
+        if (items.length) {
+          const timeIdx = resolveShowcaseIdxForTime(key, targetTime, items, dur);
+          const changed = timeIdx !== sec.activeIdx;
           sec.activeIdx = timeIdx;
-          renderCollectionUI(key, true);
+          renderCollectionUI(key, changed);
+        }
+
+        if (forceSeek && video && video.readyState >= 1) {
+          if (!video.paused) video.pause();
+          if (Math.abs(video.currentTime - targetTime) > 0.025 && !video.seeking) {
+            try { video.currentTime = targetTime; } catch (e) { }
+          }
         }
       });
+      ensureScrollScrubPump();
+    }
+
+    function scrollToDrinkSegment(key, idx) {
+      const sec = OPENING_SECTIONS[key];
+      const items = getShowcaseMenuItems(key);
+      if (!items.length) return;
+      const clampedIdx = ((idx % items.length) + items.length) % items.length;
+      const video = document.getElementById(sec.videoId);
+      const dur = video && isFinite(video.duration) && video.duration > 0 ? video.duration : sec.defaultDuration;
+      const safeMaxTime = Math.max(0.2, dur - 0.08);
+      const item = items[clampedIdx];
+      const bounds = getVideoSegmentBounds(key, clampedIdx, items.length, dur, item && item.id);
+      const anchorTime = clampedIdx === 0
+        ? 0
+        : Math.min(safeMaxTime, bounds.start + (bounds.end - bounds.start) * 0.25);
+      const targetProgress = anchorTime / safeMaxTime;
+      const { top, scrollable } = getSectionScrollMetrics(key);
+      if (typeof top === 'number' && typeof scrollable === 'number') {
+        smoothScrollLandingTo(top + targetProgress * scrollable, 560);
+      }
     }
 
     function stepCollectionMenu(key, delta = 1) {
       const sec = OPENING_SECTIONS[key];
       const items = getShowcaseMenuItems(key);
       if (!items.length) return;
-      sec.activeIdx = (sec.activeIdx + delta + items.length) % items.length;
-      renderCollectionUI(key, true);
-      const item = items[sec.activeIdx];
-      seekCollectionVideo(key, sec.activeIdx, items.length, item && item.id);
+      scrollToDrinkSegment(key, sec.activeIdx + delta);
     }
 
     function setCollectionMenuIndex(key, index) {
-      const sec = OPENING_SECTIONS[key];
       const items = getShowcaseMenuItems(key);
       if (!items.length) return;
-      sec.activeIdx = Math.max(0, Math.min(items.length - 1, index));
-      renderCollectionUI(key, true);
-      const item = items[sec.activeIdx];
-      seekCollectionVideo(key, sec.activeIdx, items.length, item && item.id);
+      scrollToDrinkSegment(key, Math.max(0, Math.min(items.length - 1, index)));
     }
 
     function smoothScrollLandingTo(targetTop, duration = 680) {
       const landing = document.getElementById('opening-landing');
       if (!landing) return;
+      stopOpeningWheelGlide();
       if (scrollAnimRaf) {
         cancelAnimationFrame(scrollAnimRaf);
         scrollAnimRaf = null;
       }
+      const maxScroll = Math.max(0, landing.scrollHeight - landing.clientHeight);
+      const clampedTarget = Math.max(0, Math.min(maxScroll, targetTop));
+      openingWheelState.targetTop = clampedTarget;
       const startTop = landing.scrollTop;
-      const distance = targetTop - startTop;
+      const distance = clampedTarget - startTop;
       if (Math.abs(distance) < 2) {
-        landing.scrollTop = targetTop;
+        landing.scrollTop = clampedTarget;
         return;
       }
       const startTime = performance.now();
@@ -4791,40 +4914,37 @@
       if (!landing || landing.dataset.scrollBound) return;
       landing.dataset.scrollBound = '1';
 
-      let wheelTargetTop = landing.scrollTop;
-      let wheelRafId = null;
-      let wheelActive = false;
-      let lastWheelFrameAt = 0;
-
-      const stopWheelGlide = () => {
-        wheelActive = false;
-        if (wheelRafId) {
-          cancelAnimationFrame(wheelRafId);
-          wheelRafId = null;
-        }
-      };
+      openingWheelState.targetTop = landing.scrollTop;
 
       const stepWheelGlide = (now) => {
-        if (!wheelActive || !isOpeningActive) {
-          wheelRafId = null;
-          wheelActive = false;
+        if (!openingWheelState.active || !isOpeningActive) {
+          openingWheelState.rafId = null;
+          openingWheelState.active = false;
           return;
         }
-        const dt = Math.min(0.05, Math.max(0.004, ((now - (lastWheelFrameAt || now)) * 0.001)));
-        lastWheelFrameAt = now;
-        const diff = wheelTargetTop - landing.scrollTop;
-        if (Math.abs(diff) < 0.6) {
-          landing.scrollTop = wheelTargetTop;
-          stopWheelGlide();
+        const dt = Math.min(0.05, Math.max(0.004, ((now - (openingWheelState.lastFrameAt || now)) * 0.001)));
+        openingWheelState.lastFrameAt = now;
+        const diff = openingWheelState.targetTop - landing.scrollTop;
+        if (Math.abs(diff) < 1.1) {
+          landing.scrollTop = openingWheelState.targetTop;
+          stopOpeningWheelGlide();
           return;
         }
-        landing.scrollTop += diff * (1 - Math.exp(-dt * 14));
-        wheelRafId = requestAnimationFrame(stepWheelGlide);
+        const prevTop = landing.scrollTop;
+        const rawStep = diff * (1 - Math.exp(-dt * 14));
+        const minStep = Math.sign(diff) * Math.min(Math.abs(diff), 0.75);
+        landing.scrollTop += Math.abs(rawStep) >= Math.abs(minStep) ? rawStep : minStep;
+        if (Math.abs(landing.scrollTop - prevTop) < 0.05) {
+          landing.scrollTop = openingWheelState.targetTop;
+          stopOpeningWheelGlide();
+          return;
+        }
+        openingWheelState.rafId = requestAnimationFrame(stepWheelGlide);
       };
 
       landing.addEventListener('scroll', () => {
-        if (!wheelActive) {
-          wheelTargetTop = landing.scrollTop;
+        if (!openingWheelState.active) {
+          openingWheelState.targetTop = landing.scrollTop;
         }
         const midY = landing.scrollTop + (landing.clientHeight || window.innerHeight) * 0.45;
         let nextSection = OPENING_SECTION_ORDER[0];
@@ -4839,6 +4959,7 @@
           visibleOpeningSection = nextSection;
           updateTopMenuCounter();
         }
+        syncVideosToScroll(false);
         updateFoundersParticlesLoopState();
       }, { passive: true });
 
@@ -4853,15 +4974,15 @@
           scrollAnimRaf = null;
         }
         const maxScroll = Math.max(0, landing.scrollHeight - landing.clientHeight);
-        if (!wheelActive) {
-          wheelTargetTop = landing.scrollTop;
+        if (!openingWheelState.active) {
+          openingWheelState.targetTop = landing.scrollTop;
         }
         const deltaPx = e.deltaMode === 1 ? e.deltaY * 36 : (e.deltaMode === 2 ? e.deltaY * landing.clientHeight : e.deltaY);
-        wheelTargetTop = Math.max(0, Math.min(maxScroll, wheelTargetTop + deltaPx));
-        if (!wheelActive) {
-          wheelActive = true;
-          lastWheelFrameAt = performance.now();
-          wheelRafId = requestAnimationFrame(stepWheelGlide);
+        openingWheelState.targetTop = Math.max(0, Math.min(maxScroll, openingWheelState.targetTop + deltaPx));
+        if (!openingWheelState.active) {
+          openingWheelState.active = true;
+          openingWheelState.lastFrameAt = performance.now();
+          openingWheelState.rafId = requestAnimationFrame(stepWheelGlide);
         }
       }, { passive: false });
 
@@ -4872,7 +4993,7 @@
             cancelAnimationFrame(scrollAnimRaf);
             scrollAnimRaf = null;
           }
-          stopWheelGlide();
+          stopOpeningWheelGlide();
         }
       }, { passive: true });
 
@@ -4881,7 +5002,7 @@
           cancelAnimationFrame(scrollAnimRaf);
           scrollAnimRaf = null;
         }
-        stopWheelGlide();
+        stopOpeningWheelGlide();
       }, { passive: true });
     }
 
@@ -4939,44 +5060,42 @@
         const video = document.getElementById(sec.videoId);
         if (!video) return;
         video.muted = true;
-        video.loop = true;
+        video.loop = false;
+        video.pause();
         if (!openingListenersBound) {
-          video.addEventListener('loadedmetadata', () => {
-            if (sec.pendingTarget !== null && isOpeningActive) {
-              const target = sec.pendingTarget;
-              sec.pendingTarget = null;
-              applyVideoSeek(key, video, target);
-            }
+          video.addEventListener('loadeddata', () => {
+            syncVideosToScroll(true);
           });
-          video.addEventListener('timeupdate', syncAllShowcaseVideos);
+          video.addEventListener('loadedmetadata', () => {
+            syncVideosToScroll(true);
+          });
           video.addEventListener('seeked', () => {
             sec.isSeeking = false;
             if (sec.seekTimer) {
               clearTimeout(sec.seekTimer);
               sec.seekTimer = null;
             }
+            if (isOpeningActive && Math.abs((sec.targetTime || 0) - video.currentTime) > 0.03) {
+              ensureScrollScrubPump();
+            }
           });
         }
-        video.play().catch(() => { });
       });
 
       if (!openingListenersBound) {
         openingListenersBound = true;
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden && isOpeningActive) {
-            ['iced', 'hot'].forEach((key) => {
-              const vid = document.getElementById(OPENING_SECTIONS[key].videoId);
-              if (vid && vid.paused) vid.play().catch(() => { });
-            });
+            syncVideosToScroll(true);
           }
           updateFoundersParticlesLoopState();
         });
+        window.addEventListener('resize', () => {
+          if (isOpeningActive) syncVideosToScroll(false);
+        }, { passive: true });
       }
 
-      if (openingSyncTimer) clearInterval(openingSyncTimer);
-      openingSyncTimer = setInterval(syncAllShowcaseVideos, 125);
-      renderCollectionUI('iced', false);
-      renderCollectionUI('hot', false);
+      syncVideosToScroll(true);
       initFoundersParticles();
       updateFoundersParticlesLoopState();
     }
@@ -4987,9 +5106,9 @@
         cancelAnimationFrame(scrollAnimRaf);
         scrollAnimRaf = null;
       }
-      if (openingSyncTimer) {
-        clearInterval(openingSyncTimer);
-        openingSyncTimer = null;
+      if (scrubRafId) {
+        cancelAnimationFrame(scrubRafId);
+        scrubRafId = null;
       }
       ['iced', 'hot'].forEach((key) => {
         const sec = OPENING_SECTIONS[key];
