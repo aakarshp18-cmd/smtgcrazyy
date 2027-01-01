@@ -467,22 +467,25 @@
         </h2>
       </div>
 
-      <!-- Interactive Three.js WebGL Liquid Distortion Stage (Left: Aakarsh P, Right: Eshaan Kalyankar) -->
-      <div id="founders-stage" class="relative flex-1 w-full min-h-0 overflow-hidden">
-        <!-- Static Fallback Layer (Automatically hidden once WebGL liquid planes initialize) -->
-        <div id="founders-fallback-layer"
-          class="absolute inset-0 pointer-events-none grid grid-cols-2 items-center justify-items-center px-4 sm:px-12 pb-16">
-          <img src="/founder-aakarsh.png" alt="Aakarsh P"
-            class="max-h-[58dvh] w-auto object-contain select-none" />
-          <img src="/founder-eshan.png" alt="Eshaan Kalyankar"
-            class="max-h-[58dvh] w-auto object-contain select-none" />
+      <!-- Centered Mobile Group / Full-Height Desktop Stage -->
+      <div class="relative flex-1 w-full min-h-0 flex flex-col justify-center sm:block">
+        <!-- Interactive Three.js WebGL Coffee Liquid Stage (Left: Aakarsh P, Right: Eshaan Kalyankar) -->
+        <div id="founders-stage" class="relative w-full h-[33dvh] min-h-[225px] max-h-[290px] sm:h-full sm:max-h-none overflow-hidden">
+          <!-- Static Fallback Layer (Automatically hidden once WebGL liquid planes initialize) -->
+          <div id="founders-fallback-layer"
+            class="absolute inset-0 pointer-events-none grid grid-cols-2 items-center justify-items-center px-3 sm:px-12 pb-2 sm:pb-16">
+            <img src="/founder-aakarsh.png" alt="Aakarsh P"
+              class="max-h-[28dvh] sm:max-h-[58dvh] w-auto object-contain select-none" />
+            <img src="/founder-eshan.png" alt="Eshaan Kalyankar"
+              class="max-h-[28dvh] sm:max-h-[58dvh] w-auto object-contain select-none" />
+          </div>
+          <canvas id="founders-particles-canvas" class="absolute inset-0 z-[5] w-full h-full block cursor-crosshair"></canvas>
         </div>
-        <canvas id="founders-particles-canvas" class="absolute inset-0 z-[5] w-full h-full block cursor-crosshair"></canvas>
 
         <!-- Clean Minimal Founder Labels + Scroll Cue -->
         <div
-          class="relative z-10 h-full max-w-6xl w-full mx-auto px-3 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-7 flex flex-col justify-end pointer-events-none">
-          <div class="grid grid-cols-2 gap-4 sm:gap-8 items-end">
+          class="relative sm:absolute sm:inset-x-0 sm:bottom-0 z-10 max-w-6xl w-full mx-auto px-3 sm:px-8 -mt-1 sm:mt-0 pt-0.5 sm:pt-0 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-7 flex flex-col justify-end pointer-events-none shrink-0">
+          <div class="grid grid-cols-2 gap-3 sm:gap-8 items-start sm:items-end">
             <div class="text-center">
               <div class="text-sm sm:text-base font-bold tracking-tight text-[#231A14]">Aakarsh P</div>
               <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7A4E2D] mt-0.5">
@@ -5151,37 +5154,89 @@
       uniform sampler2D uPhotoTex;
       uniform sampler2D uLiquidMap;
       uniform vec2 uTexelSize;
+      uniform float uTime;
       varying vec2 vUv;
+
+      vec4 samplePhotoSafe(vec2 uv) {
+        if (uv.x <= 0.002 || uv.x >= 0.998 || uv.y <= 0.002 || uv.y >= 0.998) {
+          return vec4(0.0);
+        }
+        return texture2D(uPhotoTex, uv);
+      }
 
       void main() {
         vec4 liq = texture2D(uLiquidMap, vUv);
         vec2 flow = (liq.rg - 0.5) * 2.0;
+        float waveH = (liq.b - 0.5) * 2.0;
 
         float hL = texture2D(uLiquidMap, clamp(vUv - vec2(uTexelSize.x, 0.0), 0.0, 1.0)).b;
         float hR = texture2D(uLiquidMap, clamp(vUv + vec2(uTexelSize.x, 0.0), 0.0, 1.0)).b;
         float hD = texture2D(uLiquidMap, clamp(vUv - vec2(0.0, uTexelSize.y), 0.0, 1.0)).b;
         float hU = texture2D(uLiquidMap, clamp(vUv + vec2(0.0, uTexelSize.y), 0.0, 1.0)).b;
-        vec2 grad = vec2(hL - hR, hD - hU) * 2.2;
+        vec2 grad = vec2(hL - hR, hD - hU) * 2.4;
 
-        vec2 totalDisp = flow * 0.115 + grad * 0.068;
+        vec2 totalDisp = flow * 0.13 + grad * 0.075;
         float dispMag = length(totalDisp);
+        float gradMag = length(grad);
+        float coffeeEnergy = clamp(dispMag * 9.5 + abs(waveH) * 1.45 + gradMag * 2.2, 0.0, 1.0);
 
-        vec2 rUv = clamp(vUv - totalDisp * (1.0 + dispMag * 0.035), 0.001, 0.999);
-        vec2 gUv = clamp(vUv - totalDisp, 0.001, 0.999);
-        vec2 bUv = clamp(vUv - totalDisp * (1.0 - dispMag * 0.035), 0.001, 0.999);
+        vec2 basePhotoUv = (vUv - 0.5) * 1.24 + 0.5;
+        vec2 rUv = basePhotoUv - totalDisp * (1.0 + dispMag * 0.03);
+        vec2 gUv = basePhotoUv - totalDisp;
+        vec2 bUv = basePhotoUv - totalDisp * (1.0 - dispMag * 0.03);
 
-        vec4 centerTex = texture2D(uPhotoTex, gUv);
-        if (centerTex.a < 0.02) discard;
+        vec4 centerTex = samplePhotoSafe(gUv);
 
-        float rCol = texture2D(uPhotoTex, rUv).r;
-        float bCol = texture2D(uPhotoTex, bUv).b;
-        vec3 refracted = vec3(rCol, centerTex.g, bCol);
+        // Domain-warped organic coffee & crema swirl patterns (sharp espresso & golden crema ribbons)
+        vec2 swirlUv = vUv * 7.2 + flow * 5.2 + grad * 2.1;
+        float swirlA = sin(swirlUv.x + sin(swirlUv.y * 1.45 + uTime * 1.5) + waveH * 7.0);
+        float swirlB = cos(swirlUv.y * 1.2 - sin(swirlUv.x * 1.1 - uTime * 1.1) + (flow.x - flow.y) * 5.0);
+        float swirlWave = (swirlA * 0.55 + swirlB * 0.45) * 0.5 + 0.5;
+        float cremaRibbon = smoothstep(0.46, 0.82, swirlWave + abs(waveH) * 0.28);
 
-        vec3 normal = normalize(vec3(grad * 4.5, 1.0));
-        vec3 lightDir = normalize(vec3(-0.32, 0.58, 0.75));
-        float spec = pow(max(0.0, dot(normal, lightDir)), 22.0);
-        float sheen = spec * smoothstep(0.002, 0.022, dispMag);
-        vec3 finalCol = mix(refracted, vec3(1.0, 0.975, 0.93), clamp(sheen * 0.55, 0.0, 0.35));
+        vec3 espressoDark = vec3(0.085, 0.038, 0.018);
+        vec3 roastedMocha = vec3(0.220, 0.105, 0.048);
+        vec3 goldenCrema  = vec3(0.710, 0.470, 0.245);
+        vec3 warmFoam     = vec3(0.955, 0.840, 0.675);
+
+        vec3 coffeeCol = mix(espressoDark, roastedMocha, clamp(0.42 + waveH * 0.9, 0.0, 1.0));
+        coffeeCol = mix(coffeeCol, goldenCrema, cremaRibbon * smoothstep(0.08, 0.55, coffeeEnergy));
+
+        // Glossy wet roasted-coffee surface specular glint
+        vec3 normal = normalize(vec3(grad * 5.6, 1.0));
+        vec3 lightDir = normalize(vec3(-0.34, 0.58, 0.74));
+        float spec = pow(max(0.0, dot(normal, lightDir)), 38.0);
+        float rim = smoothstep(0.05, 0.22, gradMag) * (1.0 - smoothstep(0.22, 0.50, gradMag));
+        coffeeCol += warmFoam * clamp(spec * 0.85 + rim * 0.24, 0.0, 0.72) * smoothstep(0.08, 0.35, coffeeEnergy);
+
+        // Organic marbled coffee & crema swirl wisps along actual fluid drag (no bullseye halo)
+        vec2 edgeDist = abs(vUv - 0.5) * 2.0;
+        float borderFade = 1.0 - smoothstep(0.68, 0.94, length(edgeDist));
+        float flowMag = length(flow);
+        float wispMask = smoothstep(0.035, 0.19, flowMag) * (0.35 + 0.65 * cremaRibbon);
+        vec3 splashCol = mix(roastedMocha, goldenCrema, cremaRibbon);
+        splashCol = mix(espressoDark, splashCol, clamp(0.4 + flowMag * 2.0, 0.0, 1.0));
+        splashCol += warmFoam * clamp(spec * 0.8 + rim * 0.2, 0.0, 0.6);
+        float splashAlpha = wispMask * 0.72 * borderFade;
+
+        if (centerTex.a < 0.02) {
+          if (splashAlpha < 0.015) discard;
+          gl_FragColor = vec4(splashCol, splashAlpha);
+          return;
+        }
+
+        float rCol = samplePhotoSafe(rUv).r;
+        float bCol = samplePhotoSafe(bUv).b;
+        vec3 refracted = vec3(
+          mix(centerTex.r, rCol, step(0.002, rUv.x) * step(rUv.x, 0.998)),
+          centerTex.g,
+          mix(centerTex.b, bCol, step(0.002, bUv.x) * step(bUv.x, 0.998))
+        );
+
+        // Rich espresso & crema wave refraction over disturbed pixels, settling to crystal-clear portrait
+        float tintWeight = smoothstep(0.06, 0.72, coffeeEnergy) * 0.52;
+        vec3 finalCol = mix(refracted, coffeeCol, tintWeight);
+        finalCol += warmFoam * clamp(spec * 0.62, 0.0, 0.42) * smoothstep(0.05, 0.28, coffeeEnergy);
 
         gl_FragColor = vec4(finalCol, centerTex.a);
       }
@@ -5218,30 +5273,35 @@
       const worldW = foundersParticleState.worldW;
       const worldH = foundersParticleState.worldH;
       const imgAspect = 935 / 1024;
-      const isNarrow = foundersParticleState.stageW < 640;
+      const isNarrow = window.innerWidth < 640;
 
-      const maxHByHeight = worldH * (isNarrow ? 0.62 : 0.72);
-      const maxHByWidth = (worldW * 0.43) / imgAspect;
+      const maxHByHeight = worldH * (isNarrow ? 0.90 : 0.72);
+      const maxHByWidth = (worldW * (isNarrow ? 0.48 : 0.43)) / imgAspect;
       const portraitH = Math.min(maxHByHeight, maxHByWidth);
       const portraitW = portraitH * imgAspect;
-      const centerOffsetX = Math.max(portraitW * 0.56, worldW * 0.235);
-      const centerY = worldH * (isNarrow ? 0.09 : 0.075);
+      const centerOffsetX = isNarrow
+        ? Math.max(portraitW * 0.52, worldW * 0.245)
+        : Math.max(portraitW * 0.56, worldW * 0.235);
+      const centerY = isNarrow ? -worldH * 0.075 : worldH * 0.075;
 
       return { portraitW, portraitH, centerOffsetX, centerY };
     }
 
     function applyCloudLayout(cloud, snapLiquid = false) {
       const { portraitW, portraitH, centerOffsetX, centerY } = getFoundersPortraitLayout();
+      const padScale = 1.24;
       const cx = cloud.side === 'left' ? -centerOffsetX : centerOffsetX;
       const cy = centerY;
       cloud.centerX = cx;
       cloud.centerY = cy;
       cloud.portraitH = portraitH;
       cloud.portraitW = portraitW;
+      cloud.planeW = portraitW * padScale;
+      cloud.planeH = portraitH * padScale;
 
       if (cloud.hdMesh) {
         cloud.hdMesh.position.set(cx, cy, 0);
-        cloud.hdMesh.scale.set(portraitW, portraitH, 1);
+        cloud.hdMesh.scale.set(cloud.planeW, cloud.planeH, 1);
       }
       if (snapLiquid && cloud.liquidTex) {
         cloud.ux.fill(0);
@@ -5339,7 +5399,8 @@
         uniforms: {
           uPhotoTex: { value: photoTex },
           uLiquidMap: { value: liquidTex },
-          uTexelSize: { value: new THREE.Vector2(1 / gridW, 1 / gridH) }
+          uTexelSize: { value: new THREE.Vector2(1 / gridW, 1 / gridH) },
+          uTime: { value: 0 }
         }
       });
       const hdMesh = new THREE.Mesh(hdGeo, hdMat);
@@ -5363,7 +5424,9 @@
         centerX: 0,
         centerY: 0,
         portraitW: 2,
-        portraitH: 2.2
+        portraitH: 2.2,
+        planeW: 2.48,
+        planeH: 2.72
       };
 
       applyCloudLayout(cloud, true);
@@ -5458,31 +5521,33 @@
       }
       ptr.speed = Math.hypot(ptr.vx, ptr.vy);
 
-      const springK = 14.0;
-      const flowDamp = Math.exp(-dt * 3.8);
-      const waveDamp = Math.exp(-dt * 2.2);
+      const springK = 12.5;
+      const flowDamp = Math.exp(-dt * 3.1);
+      const waveDamp = Math.exp(-dt * 1.95);
 
       foundersParticleState.clouds.forEach((cloud) => {
         const gw = cloud.gridW;
         const gh = cloud.gridH;
         const { ux, uy, vx, vy, h, hv, uxNext, uyNext, liquidBytes } = cloud;
+        const effW = cloud.planeW || cloud.portraitW;
+        const effH = cloud.planeH || cloud.portraitH;
 
-        // 1. Inject smooth fluid drag & shallow-water ripple impulse near cursor
-        const pu = 0.5 + (ptr.wx - cloud.centerX) / Math.max(0.01, cloud.portraitW);
-        const pv = 0.5 + (ptr.wy - cloud.centerY) / Math.max(0.01, cloud.portraitH);
+        // 1. Inject smooth viscous coffee swirl drag & ripple impulse near cursor
+        const pu = 0.5 + (ptr.wx - cloud.centerX) / Math.max(0.01, effW);
+        const pv = 0.5 + (ptr.wy - cloud.centerY) / Math.max(0.01, effH);
         const hasEnergy = ptr.hoverStrength > 0.02 || ptr.speed > 0.02;
 
         if (hasEnergy && pu > -0.25 && pu < 1.25 && pv > -0.25 && pv < 1.25) {
-          const rad = 0.19 + Math.min(ptr.speed * 0.008, 0.09);
+          const rad = 0.17 + Math.min(ptr.speed * 0.008, 0.09);
           const radSq = rad * rad;
           const xStart = Math.max(1, Math.floor((pu - rad) * gw));
           const xEnd = Math.min(gw - 2, Math.ceil((pu + rad) * gw));
           const yStart = Math.max(1, Math.floor((pv - rad) * gh));
           const yEnd = Math.min(gh - 2, Math.ceil((pv + rad) * gh));
 
-          const dragScale = Math.max(0.85, Math.min(5.5, ptr.speed * 0.65));
-          const dirVx = (ptr.vx / Math.max(0.01, cloud.portraitW)) * 0.85;
-          const dirVy = (ptr.vy / Math.max(0.01, cloud.portraitH)) * 0.85;
+          const dragScale = Math.max(0.95, Math.min(5.8, ptr.speed * 0.72));
+          const dirVx = (ptr.vx / Math.max(0.01, effW)) * 0.92;
+          const dirVy = (ptr.vy / Math.max(0.01, effH)) * 0.92;
 
           for (let gy = yStart; gy <= yEnd; gy++) {
             const cellV = (gy + 0.5) / gh;
@@ -5496,11 +5561,12 @@
               const fall = Math.pow(1 - Math.sqrt(dSq) / rad, 2.0);
               const idx = gy * gw + gx;
               const dist = Math.max(0.004, Math.sqrt(dSq));
-              const radialForce = (0.60 * ptr.hoverStrength + Math.min(ptr.speed * 0.45, 2.8)) * fall;
+              const radialForce = (0.62 * ptr.hoverStrength + Math.min(ptr.speed * 0.45, 2.8)) * fall;
+              const swirlForce = (0.34 * ptr.hoverStrength + Math.min(ptr.speed * 0.25, 1.4)) * fall;
 
-              vx[idx] += (dirVx * fall * 3.0 + (dx / dist) * radialForce * 0.72) * dt * 42.0;
-              vy[idx] += (dirVy * fall * 3.0 + (dy / dist) * radialForce * 0.72) * dt * 42.0;
-              hv[idx] -= fall * dragScale * dt * 52.0;
+              vx[idx] += (dirVx * fall * 3.1 + (dx / dist) * radialForce * 0.65 - (dy / dist) * swirlForce) * dt * 42.0;
+              vy[idx] += (dirVy * fall * 3.1 + (dy / dist) * radialForce * 0.65 + (dx / dist) * swirlForce) * dt * 42.0;
+              hv[idx] -= fall * dragScale * dt * 56.0;
             }
           }
         }
@@ -5569,6 +5635,12 @@
       foundersParticleState.lastTime = nowMs;
 
       stepFoundersParticlesPhysics(dt);
+      const tSec = nowMs * 0.001;
+      foundersParticleState.clouds.forEach((cloud) => {
+        if (cloud.hdMesh && cloud.hdMesh.material && cloud.hdMesh.material.uniforms && cloud.hdMesh.material.uniforms.uTime) {
+          cloud.hdMesh.material.uniforms.uTime.value = tSec;
+        }
+      });
       if (foundersParticleState.renderer && foundersParticleState.scene && foundersParticleState.camera) {
         foundersParticleState.renderer.render(foundersParticleState.scene, foundersParticleState.camera);
       }
