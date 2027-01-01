@@ -159,31 +159,35 @@
       border-radius: 9999px;
     }
 
+    @supports (-moz-appearance: none) {
+      #opening-landing {
+        scrollbar-width: thin;
+        scrollbar-color: #6E5849 #F2EDE3;
+      }
+    }
+
     #opening-landing {
-      scrollbar-width: auto;
-      scrollbar-color: #3D3028 #E8E4DC;
+      color-scheme: light;
     }
 
     #opening-landing::-webkit-scrollbar {
-      width: 12px;
+      width: 10px;
     }
 
     #opening-landing::-webkit-scrollbar-track {
-      background: rgba(245, 242, 235, 0.72);
-      border-left: 1px solid rgba(35, 26, 20, 0.12);
+      background: #F2EDE3;
+      border-left: 1px solid rgba(35, 26, 20, 0.08);
     }
 
     #opening-landing::-webkit-scrollbar-thumb {
-      background: #3D3028;
+      background: #6E5849;
       border-radius: 9999px;
-      border: 2px solid transparent;
-      background-clip: content-box;
+      border: 2px solid #F2EDE3;
     }
 
     #opening-landing::-webkit-scrollbar-thumb:hover {
-      background: #231A14;
-      border: 2px solid transparent;
-      background-clip: content-box;
+      background: #3D3028;
+      border: 2px solid #F2EDE3;
     }
 
     input[type="date"] {
@@ -229,8 +233,8 @@
   <!-- ===================================================================== -->
   <!-- SMOOTH 4-SECTION SHOWCASE (ICED -> HOT -> CO-FOUNDERS -> ABOUT US)   -->
   <!-- ===================================================================== -->
-  <div id="opening-landing" style="height: 100dvh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch;"
-    class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#09090B] text-[#FAFAFA] select-none">
+  <div id="opening-landing" style="height: 100dvh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; color-scheme: light;"
+    class="fixed inset-0 z-40 w-full h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#F5F2EB] text-[#231A14] select-none">
 
     <!-- Fixed Top Brand Bar (Always Visible Across Iced & Hot Sections) -->
     <div
